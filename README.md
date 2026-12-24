@@ -1,29 +1,20 @@
 # Who is Ec
 
-A personal portfolio for Ec (GitHub [`Ethancatepete`](https://github.com/Ethancatepete)): a single-page
-dossier of selected projects, a technical stack, a short timeline, and an interactive cellular-automaton
-lab. It is a Matrix-themed terminal console — black field, green phosphor, falling glyph rain — and it
-is built from scratch with no framework, no build step and no npm dependencies.
+Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no framework, build step or npm dependencies.
 
 ## What it is
 
-The page reads as a working file rather than a landing page:
-
-- **Hero** — the "Who is Ec" wordmark and a short tagline over the Matrix rain, with a CTA row into the
-  project index and the GitHub profile.
-- **Matrix rain** — a fixed, full-viewport canvas behind all content with dim trails and a bright
-  leading glyph. It pauses when the tab is hidden and renders a static frame under reduced motion.
-- **Project ledger** — every project as a ruled row with index, year, kind and stack. The two featured
-  projects (CYOU, ToWin) are open by default; the rest expand on click. Hover and keyboard focus reveal
-  the summary.
-- **Dossier, stack, trace** — a statement and bio with a count-up stats strip, a spec-sheet stack, and a
-  vertical timeline.
+- **Cover** — a rotating glyph sphere sits beside the introduction, with a five-cell animation beneath the links. On narrow screens the sphere moves below the text. Reduced motion keeps both still.
+- **Projects** — CYOU and ToWin are expanded. The other projects have a Details button.
+- **CTF writeups** — competition results and Ec’s own notebook summaries only. Events without a personal note have no writeup link. Full solutions remain private.
+- **About, skills and timeline** — Ec’s CTF and AI safety interests, practical examples by skill group and project history.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
   motion.
-- **Shell** — sticky nav with a mobile menu, a scroll progress bar, a desktop section rail, a theme
-  toggle (dark Matrix default, light "phosphor paper" alternative, stored in `localStorage`), a quiet
-  trailing cursor on fine pointers, and reveal-on-scroll motion.
+- **Navigation** — a white ring expands from the click point, erasing the outgoing page inside its edge. Staggered rows of simulated Unix errors span the viewport and fade before the green glyphs dissolve into the destination. Keyboard navigation starts at the center; reduced motion uses native links.
+- **Scrolling** — content scrolls natively. A mint light tracks scroll position along each section divider. Reduced motion and browsers without view timelines use static dividers.
+- **Terminal** — open the right-side panel with `>_` or backtick. The prompt tracks the visible section. Try `whoami`, `ls`, `pwd`, `cd lab`, `cd ~`, `history`, `help`, `clear` or `exit`. Tab completes a unique command or destination, arrow keys recall commands, Ctrl+L clears the screen and Escape closes the panel. No system shell runs.
+- **Pointer** — the system cursor stays unchanged. Mouse clicks emit a short ring of sparks unless reduced motion is enabled.
 
 ## Run it
 
@@ -47,39 +38,44 @@ assets/favicon.svg    pixel "E" mark (32x32 grid)
 css/
   tokens.css          palette, type scale, spacing, motion and z tokens (dark + light)
   base.css            reset, layout wrapper, shared classes, section scaffolding
-  shell.css           nav, mobile menu, section rail, scroll progress, footer
+  shell.css           orbital navigation, mobile menu and footer
+  terminal.css        terminal dialog and prompt
   hero.css            hero composition
   projects.css        project ledger
+  ctf.css             archive figure and pixel flag
   dossier.css         about, stack, trace, contact
   lab.css             cellular-automaton lab
-  rain.css            global Matrix rain canvas
-  motion.css          reveal, magnetic, parallax and cursor transitions
+  rain.css            cover illustration bounds and mobile strip
+  motion.css          time barrier, reveals and pointer effects
 js/
   main.js             boots the sections in order
-  data.js             all site content (single source of truth)
-  rain.js             global Matrix rain canvas
-  motion.js           IntersectionObserver reveals and pointer effects
-  shell.js            nav, menu, theme toggle, section rail, progress
+  data.js             profile, project and timeline data
+  rain.js             glyph sphere and rain simulation
+  motion.js           section navigation, reveals and pointer effects
+  shell.js            orbital timeline, menu and theme toggle
+  terminal.js         local section commands and history
   sections/
     hero.js           hero section
     projects.js       project ledger
     dossier.js        about, stack, trace, contact
     lab.js            cellular-automaton lab
-docs/CONCEPT.md       the build contract and theme history
+docs/CONCEPT.md       original design brief (historical)
 package.json          scripts only; no dependencies
 ```
 
 ## Editing content
 
-All copy, projects, stats, stack, timeline and contact links live in `js/data.js` as one exported
-object, `site`. Sections read it synchronously; there is nothing to fetch and nothing to rebuild.
+Edit the cover in `js/sections/hero.js`. The timeline and terminal use each section’s ID and `data-label`; `data-index` supplies the section number.
 
-- `site.identity` — name, handle, tagline, statement, bio, first-repo year and GitHub link.
-- `site.stats` — the four numbers shown in the dossier strip.
+Edit competition results in `.ctf-results` and update the event count in the figure. Only link an event to a matching personal note in `.ctf-index`. Update the notebook heading count when adding entries. Use the earliest author date in UTC for each source file, newest first. Keep private files, flags and solution details out of the published repository.
+
+`js/data.js` exports the rest of the portfolio content as `site`:
+
+- `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
 - `site.projects` — one entry per project: `id`, `name`, `year`, `kind`, `summary`, `description`,
   `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
   `featured`. Exactly two entries are featured and they come first. The `cyou` id is required.
-- `site.stack` — grouped technology lists.
+- `site.stack` — grouped skills with an optional `experience` paragraph.
 - `site.trace` — timeline entries in ascending year order.
 - `site.contact` — heading, note and link list.
 
@@ -95,8 +91,8 @@ source; the `// source:` comments above each project record where.
 - Fonts: IBM Plex Mono and Inter Tight via Google Fonts, with system monospace/sans fallbacks if the
   request fails.
 - Accessibility: one `h1`, a labelled `h2` per section, visible focus styles, ARIA state on the menu
-  and ledger rows, contrast checked in both themes, and full `prefers-reduced-motion` handling (reveals
-  shown immediately, rain static, lab not autoplaying, cursor and pointer effects off).
+  and ledger rows, and `prefers-reduced-motion` handling (reveals
+  shown immediately, rain static, lab not autoplaying, pointer effects off).
 
 ## Browser support
 

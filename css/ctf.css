@@ -1,0 +1,154 @@
+#ctf {
+  background: var(--bg-elev);
+  border-block: 1px solid var(--line);
+}
+
+.ctf-layout {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: clamp(var(--s-6), 5vw, var(--s-8));
+}
+
+#ctf-title {
+  margin-block: var(--s-4) var(--s-5);
+}
+
+#ctf .lede {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.ctf-archive {
+  --grid-step: clamp(10px, 1.25vw, 18px);
+  display: grid;
+  grid-template-columns: minmax(0, calc(14 * var(--grid-step))) auto;
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(var(--s-3), 2vw, var(--s-6));
+}
+
+/* A fading graph-paper field shares the flag’s grid cell. */
+.ctf-archive::before {
+  content: "";
+  grid-area: 1 / 1;
+  height: calc(12 * var(--grid-step));
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--grid-step) var(--grid-step);
+  mask-image: radial-gradient(ellipse closest-side, black 36%, transparent 100%);
+}
+
+.ctf-flag {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: 58%;
+  color: var(--accent);
+  filter: drop-shadow(3px 3px 0 rgb(var(--accent-rgb) / 0.16));
+  shape-rendering: crispEdges;
+}
+
+.ctf-archive figcaption {
+  font: 400 var(--step--1)/1.4 var(--font-mono);
+  color: var(--fg-muted);
+}
+
+.ctf-archive strong {
+  display: block;
+  margin-bottom: var(--s-2);
+  font: 500 var(--step-4)/0.95 var(--font-display);
+  letter-spacing: -0.055em;
+  color: var(--fg);
+}
+
+.ctf-archive span {
+  display: block;
+  margin-top: var(--s-3);
+  color: var(--fg-faint);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctf-archive:hover .ctf-cloth {
+    transform-origin: 16px 0;
+    animation: flag-wave 850ms steps(5) 2;
+  }
+
+  @keyframes flag-wave {
+    25% { transform: skewY(-5deg) scaleX(0.9); }
+    75% { transform: skewY(4deg) scaleX(0.96); }
+  }
+}
+
+@media (max-width: 720px) {
+  .ctf-layout { grid-template-columns: 1fr; gap: var(--s-6); }
+  .ctf-archive { justify-content: start; }
+}
+
+.ctf-results { grid-column: 1 / -1; }
+.ctf-results dl { margin-top: var(--s-4); }
+.ctf-results dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+.ctf-results dd { font: 500 .875rem var(--font-mono); color: var(--fg-muted); }
+.ctf-results a { color: var(--accent); text-decoration: underline; }
+#personal-blog { scroll-margin-top: calc(var(--nav-h) + var(--s-4)); }
+#personal-blog:target h3 { color: var(--accent); }
+
+.ctf-index {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--line);
+}
+
+.ctf-index li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr) minmax(14rem, 2fr);
+  align-items: baseline;
+  gap: var(--s-5);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.ctf-index h3 {
+  font: 500 var(--step-1)/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.ctf-index p {
+  max-width: 57ch;
+  margin-top: var(--s-2);
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+.ctf-index time,
+.ctf-index span {
+  font: 400 var(--step--1)/1.5 var(--font-mono);
+  color: var(--fg-faint);
+}
+
+.ctf-index span {
+  color: var(--accent);
+  text-align: right;
+}
+
+@media (max-width: 840px) {
+  .ctf-index li {
+    grid-template-columns: auto 1fr;
+    gap: var(--s-3);
+  }
+
+  .ctf-index li > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

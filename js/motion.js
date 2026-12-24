@@ -5,10 +5,11 @@
  * It is idempotent and no-op-safe when called twice or when the DOM is missing.
  *
  * Responsibilities:
+ *   - Navigation: freeze the scene until the expanding barrier covers it.
  *   - Reveal: IntersectionObserver adds .is-inview to [data-reveal] containers.
  *   - Magnetic: [data-magnetic] elements follow the pointer (max 6px, lerped).
  *   - Parallax: [data-parallax="strength"] elements translate on scroll.
- *   - Cursor: trailing dot + ring (fine pointers only, native cursor stays visible).
+ *   - Mouse clicks emit temporary sparks without replacing the system cursor.
  *
  * All visual states live in css/motion.css and are gated on `html.js-motion`,
  * so nothing is hidden when this module never runs.
@@ -21,7 +22,6 @@ const FINE_QUERY = '(pointer: fine)';
 const REVEAL_SELECTOR = '[data-reveal]';
 const MAGNET_SELECTOR = '[data-magnetic]';
 const PARALLAX_SELECTOR = '[data-parallax]';
-const HOVER_SELECTOR = '[data-cursor="grow"], a, button, [role="button"], input, select, textarea';
 
 const REVEAL_THRESHOLD = 0.12;
 const REVEAL_MARGIN = '0px 0px -8% 0px';
@@ -34,9 +34,6 @@ const MAGNET_MAX = 6;
 const MAGNET_STRENGTH = 0.25;
 const MAGNET_EASE = 0.16;
 
-const RING_EASE = 0.18;
-const DOT_EASE = 0.5;
-
 const PARALLAX_DEFAULT = 0.15;
 
 const HAS_IO = typeof window !== 'undefined' && typeof window.IntersectionObserver === 'function';
@@ -45,6 +42,215 @@ let started = false;
 
 function clamp(value, min, max) {
   return value < min ? min : value > max ? max : value;
+}
+
+const CODE = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>/{}#';
+const EXPAND_MS = 1150;
+const RELEASE_MS = 700;
+const ERRORS = [
+  'read: EIO', 'open: ENOENT', 'mmap: ENOMEM', 'write: ENOSPC',
+  'execve: EACCES', 'recv: ECONNRESET', 'fork: EAGAIN', 'close: EBADF',
+  'stat: ELOOP', 'send: EPIPE', 'ioctl: ENOTTY', 'rename: EXDEV',
+  'mount: EPERM', 'mkdir: EROFS', 'poll: EINTR', 'lseek: ESPIPE',
+  'unlink: EBUSY', 'socket: EMFILE', 'bind: EINVAL',
+];
+const STEPS = [0, -12, 5, -5, 14, 2, 10];
+
+// Cache the settled glyphs once. The growing clip reveals them without
+// repainting thousands of individual characters every frame.
+function makeCodeField(width, height, font, ink) {
+  const field = document.createElement('canvas');
+  field.width = width;
+  field.height = height;
+  const ctx = field.getContext('2d');
+  ctx.fillStyle = ink;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let x = 0; x < width; x += 14) {
+    const offset = Math.random() * 12;
+    for (let y = 8; y < height; y += 16) {
+      const trail = (y / 16 + offset) % 12;
+      ctx.globalAlpha = .32 + .62 * (1 - trail / 12) ** 2;
+      ctx.fillText(CODE[Math.floor(Math.random() * CODE.length)], x, y);
+    }
+  }
+  return field;
+}
+
+// Only visit the two spans where each text row intersects the moving shell.
+function drawCode(ctx, x, y, radius, tick, width, height) {
+  const band = Math.min(radius * .62, 112);
+  if (band < 12) return;
+  const inner = radius - band;
+  for (let row = 8; row < height; row += 16) {
+    const dy = row - y;
+    if (Math.abs(dy) >= radius) continue;
+    const outerX = Math.sqrt(radius * radius - dy * dy);
+    const innerX = Math.sqrt(Math.max(0, inner * inner - dy * dy));
+    for (let side = -1; side <= 1; side += 2) {
+      const left = Math.max(0, x + (side < 0 ? -outerX : innerX));
+      const right = Math.min(width, x + (side < 0 ? -innerX : outerX));
+      for (let col = Math.ceil(left / 14); col * 14 < right; col++) {
+        const px = col * 14;
+        const age = (radius - Math.hypot(px - x, dy)) / band;
+        const seed = (col * 71 + row * 13 + col * row) >>> 0;
+        if (seed % 11 < age * 9) continue;
+        ctx.globalAlpha = (1 - age) * .95;
+        ctx.fillText(CODE[(seed + tick * 7) % CODE.length], px, row);
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function smoothStep(value) {
+  const t = clamp(value, 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function drawGlitch(ctx, width, height, elapsed, errorFont) {
+  const tick = Math.floor(elapsed / 180);
+  const columns = Math.max(1, Math.floor(width / 160));
+  const rows = Math.max(1, Math.round(height / 104));
+  const cellWidth = width / columns;
+  const cellHeight = height / rows;
+  ctx.font = errorFont;
+  ctx.globalAlpha = smoothStep(elapsed / 120) * smoothStep((EXPAND_MS * .75 - elapsed) / 300);
+  for (let row = 0; row < rows; row++) {
+    const y = (row + .5) * cellHeight;
+    for (let col = 0; col < columns; col++) {
+      const index = row * columns + col;
+      const jitter = (tick + col * 3 + row) % 5 - 2;
+      const px = (col + .5) * cellWidth + jitter * 2;
+      const py = y + STEPS[(row * 3 + col) % STEPS.length] + jitter;
+      const code = ERRORS[(index * 7) % ERRORS.length];
+      ctx.fillStyle = '#39000b';
+      ctx.fillText(code, px + 1, py + 2, cellWidth - 16);
+      ctx.fillStyle = '#ff4056';
+      ctx.fillText(code, px, py, cellWidth - 16);
+    }
+  }
+}
+
+function drawWave(ctx, x, y, radius, ink) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 7;
+  ctx.shadowColor = ink;
+  ctx.shadowBlur = 14;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function initSectionNavigation(reduceQuery) {
+  let pending = null;
+
+  function cancel() {
+    if (!pending) return;
+    cancelAnimationFrame(pending.frame);
+    pending.overlay.remove();
+    document.body.style.removeProperty('clip-path');
+    document.body.classList.remove('time-stopped');
+    pending = null;
+  }
+
+  function jump(target) {
+    const hash = `#${target.id}`;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('popstate', cancel);
+  window.addEventListener('pagehide', cancel);
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]:not([download]):not([target])');
+    if (!link) return;
+    cancel();
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target?.matches('main [data-section]') || reduceQuery.matches) return;
+
+    const overlay = document.createElement('canvas');
+    const ctx = overlay.getContext('2d');
+    if (!ctx) return;
+    overlay.className = 'time-barrier';
+    const x = event.detail ? event.clientX : innerWidth / 2;
+    const y = event.detail ? event.clientY : innerHeight / 2;
+    const scale = Math.min(devicePixelRatio, 2);
+    overlay.width = Math.ceil(innerWidth * scale);
+    overlay.height = Math.ceil(innerHeight * scale);
+    ctx.scale(scale, scale);
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 6;
+    overlay.setAttribute('aria-hidden', 'true');
+    // Keep the glyphs outside the hole cut in the outgoing page.
+    document.documentElement.append(overlay);
+    const style = getComputedStyle(overlay);
+    const ink = style.color;
+    ctx.font = `500 13px ${style.fontFamily}`;
+    const errorFont = `700 15px ${style.fontFamily}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = ink;
+    const field = makeCodeField(innerWidth, innerHeight, ctx.font, ink);
+    const start = performance.now();
+    event.preventDefault();
+    document.body.classList.add('time-stopped');
+    pending = { overlay, frame: 0 };
+    const background = getComputedStyle(document.documentElement).backgroundColor;
+    function sync(now) {
+      const elapsed = Math.max(0, now - start);
+      if (elapsed >= EXPAND_MS || reduceQuery.matches) {
+        // Hold the last code field still and reveal the new section underneath.
+        // Matching the empty page background prevents a flash at the jump.
+        ctx.clearRect(0, 0, field.width, field.height);
+        ctx.drawImage(field, 0, 0);
+        overlay.style.backgroundColor = background;
+        document.body.style.removeProperty('clip-path');
+        jump(target);
+        if (reduceQuery.matches) return cancel();
+        pending.frame = requestAnimationFrame(release);
+        return;
+      }
+      const progress = elapsed / EXPAND_MS;
+      const radius = reach * (progress * .65 + smoothStep(progress) * .35);
+      if (radius > 0) {
+        const cy = y + scrollY;
+        const diameter = radius * 2;
+        const arc = `a${radius} ${radius} 0 1 0`;
+        const hole = `M${x - radius} ${cy} ${arc} ${diameter} 0 ${arc} ${-diameter} 0Z`;
+        const viewport = `M0 ${scrollY}h${innerWidth}v${innerHeight}H0Z`;
+        document.body.style.clipPath = `path(evenodd, '${viewport} ${hole}')`;
+      }
+      ctx.clearRect(0, 0, overlay.width / scale, overlay.height / scale);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(field, 0, 0);
+      const tearTime = elapsed - EXPAND_MS * .25;
+      if (tearTime > 0) drawGlitch(ctx, field.width, field.height, tearTime, errorFont);
+      ctx.restore();
+      drawCode(ctx, x, y, radius, Math.floor(elapsed / 55), field.width, field.height);
+      drawWave(ctx, x, y, radius, ink);
+      pending.frame = requestAnimationFrame(sync);
+    }
+
+    function release(now) {
+      const progress = (now - start - EXPAND_MS) / RELEASE_MS;
+      if (progress >= 1 || reduceQuery.matches) return cancel();
+      overlay.style.opacity = 1 - smoothStep(progress);
+      pending.frame = requestAnimationFrame(release);
+    }
+    pending.frame = requestAnimationFrame(sync);
+  });
 }
 
 export function initMotion() {
@@ -56,6 +262,7 @@ export function initMotion() {
   const root = document.documentElement;
   const reduceQuery = window.matchMedia(REDUCE_QUERY);
   const fineQuery = window.matchMedia(FINE_QUERY);
+  initSectionNavigation(reduceQuery);
 
   let reduced = reduceQuery.matches;
   let installed = false;
@@ -286,125 +493,29 @@ export function initMotion() {
     parallaxDirty = true;
   }
 
-  /* ------------------------------------------------------------------ *
-   * Cursor
-   * ------------------------------------------------------------------ */
-
-  let cursor = null;
-
-  function setupCursor() {
-    if (!fineQuery.matches || cursor) return;
-
-    const dot = document.createElement('div');
-    dot.className = 'cursor-dot';
-    dot.setAttribute('aria-hidden', 'true');
-
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-
-    document.body.append(ring, dot);
-
-    const state = {
-      dot,
-      ring,
-      tx: 0,
-      ty: 0,
-      dx: 0,
-      dy: 0,
-      rx: 0,
-      ry: 0,
-      visible: false,
-    };
-    cursor = state;
-
-    const show = () => {
-      if (state.visible) return;
-      state.visible = true;
-      dot.classList.add('is-visible');
-      ring.classList.add('is-visible');
-    };
-
-    const hide = () => {
-      if (!state.visible) return;
-      state.visible = false;
-      dot.classList.remove('is-visible');
-      ring.classList.remove('is-visible');
-      ring.classList.remove('is-hover', 'is-down');
-    };
-
-    const onMove = (event) => {
-      if (reduced || event.pointerType === 'touch') return;
-      state.tx = event.clientX;
-      state.ty = event.clientY;
-      if (!state.visible) {
-        state.dx = state.rx = state.tx;
-        state.dy = state.ry = state.ty;
-        dot.style.setProperty('--cx', `${state.tx}px`);
-        dot.style.setProperty('--cy', `${state.ty}px`);
-        ring.style.setProperty('--cx', `${state.tx}px`);
-        ring.style.setProperty('--cy', `${state.ty}px`);
-        show();
+  function setupBursts() {
+    const burst = (event) => {
+      if (reduced || event.detail === 0 || event.pointerType === 'touch') return;
+      const sparks = document.createElement('div');
+      sparks.className = 'click-burst';
+      sparks.setAttribute('aria-hidden', 'true');
+      sparks.style.left = `${event.clientX}px`;
+      sparks.style.top = `${event.clientY}px`;
+      for (let i = 0; i < 16; i++) {
+        const spark = document.createElement('i');
+        spark.style.setProperty('--angle', `${(i + Math.random() * .7) / 16}turn`);
+        spark.style.setProperty('--distance', `${32 + Math.random() * 52}px`);
+        sparks.append(spark);
       }
-      schedule();
+      document.body.append(sparks);
+      const fade = sparks.getAnimations?.().find(a => a.animationName === 'spark-fade');
+      if (fade) fade.finished.then(() => sparks.remove(), () => sparks.remove());
+      else sparks.remove();
     };
 
-    const onOver = (event) => {
-      if (reduced) return;
-      const target = event.target;
-      const match = target instanceof Element ? target.closest(HOVER_SELECTOR) : null;
-      ring.classList.toggle('is-hover', Boolean(match));
-    };
-
-    const onDown = () => {
-      if (!reduced) ring.classList.add('is-down');
-    };
-
-    const onUp = () => ring.classList.remove('is-down');
-
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerover', onOver, { passive: true });
-    document.addEventListener('pointerdown', onDown, { passive: true });
-    document.addEventListener('pointerup', onUp, { passive: true });
-    document.addEventListener('pointercancel', onUp, { passive: true });
-    root.addEventListener('pointerleave', hide, { passive: true });
-    window.addEventListener('blur', hide);
+    document.addEventListener('click', burst, { passive: true });
   }
 
-  function updateCursor() {
-    if (!cursor || !cursor.visible) return false;
-    const c = cursor;
-
-    c.dx += (c.tx - c.dx) * DOT_EASE;
-    c.dy += (c.ty - c.dy) * DOT_EASE;
-    c.rx += (c.tx - c.rx) * RING_EASE;
-    c.ry += (c.ty - c.ry) * RING_EASE;
-
-    const dotSettled = Math.abs(c.tx - c.dx) < 0.1 && Math.abs(c.ty - c.dy) < 0.1;
-    const ringSettled = Math.abs(c.tx - c.rx) < 0.1 && Math.abs(c.ty - c.ry) < 0.1;
-    if (dotSettled) {
-      c.dx = c.tx;
-      c.dy = c.ty;
-    }
-    if (ringSettled) {
-      c.rx = c.tx;
-      c.ry = c.ty;
-    }
-
-    c.dot.style.setProperty('--cx', `${c.dx.toFixed(2)}px`);
-    c.dot.style.setProperty('--cy', `${c.dy.toFixed(2)}px`);
-    c.ring.style.setProperty('--cx', `${c.rx.toFixed(2)}px`);
-    c.ring.style.setProperty('--cy', `${c.ry.toFixed(2)}px`);
-
-    return !(dotSettled && ringSettled);
-  }
-
-  function resetCursor() {
-    if (!cursor) return;
-    cursor.visible = false;
-    cursor.dot.classList.remove('is-visible');
-    cursor.ring.classList.remove('is-visible', 'is-hover', 'is-down');
-  }
 
   /* ------------------------------------------------------------------ *
    * Shared animation loop
@@ -414,11 +525,10 @@ export function initMotion() {
     rafId = 0;
     if (reduced) return;
 
-    const cursorMoving = updateCursor();
     const magnetsMoving = updateMagnets();
     if (parallaxDirty) updateParallax();
 
-    if (cursorMoving || magnetsMoving) schedule();
+    if (magnetsMoving) schedule();
   }
 
   function schedule() {
@@ -446,12 +556,12 @@ export function initMotion() {
   window.addEventListener('resize', onResize, { passive: true });
 
   function install() {
+    root.classList.add('js-motion');
     if (installed) return;
     installed = true;
-    root.classList.add('js-motion');
     setupMagnets();
     setupParallax();
-    setupCursor();
+    setupBursts();
   }
 
   function applyReduced() {
@@ -460,7 +570,6 @@ export function initMotion() {
     revealAll();
     resetMagnets();
     resetParallax();
-    resetCursor();
   }
 
   function onReduceChange() {

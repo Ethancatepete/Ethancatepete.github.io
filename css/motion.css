@@ -1,24 +1,71 @@
 /* ==========================================================================
-   motion.css — reveal states, magnetic + parallax translate, trailing cursor
-   and reduced-motion guards.
+   motion.css — time barrier, reveals, magnetic + parallax translate,
+   click bursts and reduced-motion guards.
 
    Every hidden initial state is gated on `html.js-motion`, which js/motion.js
    adds only when it is running and motion is allowed. Without JS, or with
    reduced motion, all content renders visible.
    ========================================================================== */
 
+.time-stopped main * {
+  animation-play-state: paused !important;
+}
+
+/* The light travels along the section seam, never over the copy. */
+#main > [data-section]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0 var(--gutter) auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #main > [data-section]::before {
+      height: 30px;
+      top: -15px;
+      background:
+        radial-gradient(circle, var(--accent) 0 2px, transparent 3px) no-repeat,
+        radial-gradient(ellipse, rgb(var(--accent-rgb) / .19), transparent 70%) no-repeat,
+        linear-gradient(90deg, transparent, var(--accent) 92%, transparent) no-repeat,
+        linear-gradient(90deg, transparent, var(--line-strong), transparent) center / 100% 1px no-repeat;
+      background-size: 10px 10px, 18% 100%, 24% 1px, 100% 1px;
+      animation: orbit-cross linear both;
+      animation-timeline: view();
+    }
+    #main > [data-section]:nth-child(odd)::before { transform: scaleX(-1); }
+    @keyframes orbit-cross {
+      from { background-position: 0% 50%, -11% 50%, -29% 50%, center; opacity: 0; }
+      25%, 70% { opacity: 1; }
+      to { background-position: 100% 50%, 111% 50%, 103% 50%, center; opacity: 0; }
+    }
+  }
+}
+
+.time-barrier {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: calc(var(--z-cursor) + 1);
+  pointer-events: none;
+  color: var(--accent);
+  font: 500 13px var(--font-mono);
+}
+
 /* --------------------------------------------------------------------------
    Reveal — [data-reveal] container, [data-reveal-item] children
    -------------------------------------------------------------------------- */
 
-/* Transition lives on the visible state so items animate when the container
-   gains .is-inview. Stagger comes from an inline `--i` (0-based). */
-html.js-motion [data-reveal] [data-reveal-item] {
+/* Cap the stagger so later rows are readable even on a fast scroll. */
+html.js-motion [data-reveal].is-inview [data-reveal-item] {
   transition:
-    opacity var(--dur-3) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out),
     transform var(--dur-3) var(--ease-out),
     clip-path var(--dur-3) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * var(--stagger));
+  transition-delay: min(180ms, calc(var(--i, 0) * var(--stagger)));
 }
 
 /* Variant end states that need to persist after reveal. */
@@ -32,8 +79,8 @@ html.js-motion [data-reveal] [data-reveal-item="clip"] {
 
 /* Initial hidden states. */
 html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item] {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  opacity: 0.65;
+  transform: translate3d(0, 10px, 0);
 }
 
 html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="rule"] {
@@ -44,7 +91,7 @@ html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="rule"] {
 html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="clip"] {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 100% 0);
+  clip-path: inset(6% 0);
 }
 
 html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="mask"] {
@@ -68,66 +115,51 @@ html.js-motion [data-parallax] {
   translate: 0px var(--py, 0px);
 }
 
-/* --------------------------------------------------------------------------
-   Terminal cursor — created by js/motion.js on fine pointers only.
-   A sharp-cornered hollow block outline with a tiny solid cell dot, echoing a
-   terminal caret. The native cursor stays visible.
-   -------------------------------------------------------------------------- */
-
-.cursor-dot,
-.cursor-ring {
+.click-burst {
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: var(--z-cursor);
+  z-index: calc(var(--z-cursor) + 2);
   pointer-events: none;
-  border-radius: 0;
-  opacity: 0;
-  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) translate(-50%, -50%);
-  transition:
-    opacity 200ms ease-out,
-    scale 200ms var(--ease-out);
-  will-change: transform;
+  color: var(--accent);
+  animation: spark-fade 520ms ease-out both;
 }
 
-.cursor-dot {
-  width: 3px;
-  height: 3px;
-  background: var(--accent);
+.click-burst::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: shock-ring 350ms ease-out both;
 }
 
-.cursor-ring {
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--accent);
-  background: transparent;
-  scale: 1;
+.click-burst i {
+  position: absolute;
+  width: 13px;
+  height: 2px;
+  border-radius: 100%;
+  transform-origin: left;
+  rotate: var(--angle);
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+  animation: eject 490ms cubic-bezier(.12,.65,.3,1) both;
 }
 
-.cursor-dot.is-visible,
-.cursor-ring.is-visible {
-  opacity: 1;
+.click-burst i:nth-child(3n) { color: var(--fg); }
+.click-burst i:nth-child(4n) { color: #ad8aff; }
+@keyframes eject {
+  from { transform: translateX(3px) scaleX(.4); }
+  32% { transform: translateX(calc(var(--distance) * .52)) scaleX(1); }
+  to { transform: translateX(var(--distance)) scaleX(0); }
+}
+@keyframes shock-ring {
+  from { scale: .1; }
+  to { scale: 2.4; opacity: 0; }
+}
+@keyframes spark-fade {
+  0%, 32% { opacity: 1; }
+  to { opacity: 0; }
 }
 
-/* Over interactive elements: the block swells into a larger outline with a
-   faint accent wash (an inverse-video caret). */
-.cursor-ring.is-hover {
-  scale: 1.45;
-  background: rgb(var(--accent-rgb) / 0.16);
-}
-
-/* Pointer down: the block contracts slightly. */
-.cursor-ring.is-down {
-  scale: 0.82;
-  background: var(--accent);
-}
-
-@media (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-}
 
 /* --------------------------------------------------------------------------
    Reduced motion — html.has-reduced-motion (runtime toggle) and the media
@@ -138,8 +170,9 @@ html.has-reduced-motion {
   scroll-behavior: auto;
 }
 
-html.has-reduced-motion .grain {
-  animation: none !important;
+html.has-reduced-motion .time-barrier {
+  display: none;
+  animation: none;
 }
 
 html.has-reduced-motion [data-reveal] [data-reveal-item],
@@ -157,11 +190,6 @@ html.has-reduced-motion [data-reveal]:not(.is-inview) [data-reveal-item="mask"] 
 html.has-reduced-motion [data-magnetic],
 html.has-reduced-motion [data-parallax] {
   translate: none !important;
-}
-
-html.has-reduced-motion .cursor-dot,
-html.has-reduced-motion .cursor-ring {
-  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,12 +214,9 @@ html.has-reduced-motion .cursor-ring {
     translate: none !important;
   }
 
-  html .grain {
-    animation: none !important;
-  }
-
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
+  .click-burst,
+  .time-barrier {
+    display: none;
+    animation: none;
   }
 }

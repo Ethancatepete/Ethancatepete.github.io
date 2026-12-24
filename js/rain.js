@@ -1,8 +1,4 @@
-/* Who is Ec — global Matrix digital rain.
-   Renders onto the fixed #matrix-rain canvas behind all page content.
-   Moderate density: ~28–40px column pitch, dim trails under a bright leading
-   glyph, ~30 fps, pauses when hidden, renders a single static frame under
-   prefers-reduced-motion / html.has-reduced-motion. */
+/* The cover projects the rain onto a sphere or a narrow mobile strip. */
 
 const KATAKANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
 const LATIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -10,15 +6,14 @@ const DIGITS = '0123456789';
 const GLYPHS = KATAKANA + KATAKANA + DIGITS + LATIN;
 
 const FALLBACK = {
-  accent: [57, 255, 20],
-  fg: [0, 255, 0],
-  bg: [0, 0, 0],
+  accent: [112, 246, 162],
+  bg: [8, 12, 11],
 };
 
 const FRAME_MS = 1000 / 30; // ~30 fps throttle
 const INIT_FLAG = '__ecRain';
 
-/* Column pitch: ~28px at 1440, clamped to 28–40px at every width. */
+/* Mobile strip metrics. */
 const TARGET_COLUMNS = 52;
 const SPACING_MIN = 28;
 const SPACING_MAX = 40;
@@ -31,24 +26,17 @@ const TRAIL_MIN = 3;
 const TRAIL_MAX = 24;
 const SPARSE_CHANCE = 0.3;
 const SPARSE_TRAIL_MAX = 8;
-const SPEED_SPARSE_MIN = 4;
-const SPEED_SPARSE_MAX = 8;
-const SPEED_MIN = 8;
-const SPEED_MAX = 20;
+const SPEED_SPARSE_MIN = 2;
+const SPEED_SPARSE_MAX = 4;
+const SPEED_MIN = 4;
+const SPEED_MAX = 10;
 
-function metrics(width, height) {
+function metrics(width) {
   const w = Math.max(1, width);
-  const h = Math.max(1, height);
   const spacing = clamp(w / TARGET_COLUMNS, SPACING_MIN, SPACING_MAX);
   const fontSize = Math.round(clamp(spacing * FONT_RATIO, FONT_MIN, FONT_MAX));
   const lineH = Math.max(1, Math.round(fontSize * LINE_RATIO));
-  return { spacing, fontSize, lineH, rows: Math.max(1, Math.floor(h / lineH)) };
-}
-
-/* Visible row count for a viewport — shared with the hero's RAIN annotation so
-   the readout matches what is actually drawn. */
-export function rainRows(width, height) {
-  return metrics(width, height).rows;
+  return { spacing, fontSize, lineH };
 }
 
 function clamp(v, lo, hi) {
@@ -122,16 +110,14 @@ function readPalette() {
   try {
     style = getComputedStyle(document.documentElement);
   } catch {
-    return { accent: FALLBACK.accent, fg: FALLBACK.fg, bg: FALLBACK.bg, head: headColor(FALLBACK.accent, FALLBACK.bg), font: 'monospace' };
+    return { ...FALLBACK, head: headColor(FALLBACK.accent, FALLBACK.bg), font: 'monospace' };
   }
   const get = (name) => style.getPropertyValue(name);
   const accent = parseColor(get('--accent'), FALLBACK.accent);
-  const fg = parseColor(get('--fg'), FALLBACK.fg);
   const bg = parseColor(get('--bg'), FALLBACK.bg);
   const font = get('--font-mono').trim() || 'monospace';
   return {
     accent,
-    fg,
     bg,
     head: headColor(accent, bg),
     font,
@@ -164,6 +150,7 @@ export function initRain(canvas) {
   canvas[INIT_FLAG] = true;
 
   let palette = readPalette();
+  let planet = null;
   let columns = [];
   let spacing = 34;
   let fontSize = 16;
@@ -193,14 +180,111 @@ export function initRain(canvas) {
     canvas.height = Math.round(cssH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const m = metrics(cssW, cssH);
-    spacing = m.spacing;
-    fontSize = m.fontSize;
-    lineH = m.lineH;
+    const strip = getComputedStyle(canvas).getPropertyValue('--rain-layout').trim() === 'strip';
+    planet = strip ? null : buildPlanet();
+    if (planet) {
+      fontSize = planet.fontSize;
+    } else {
+      ({ spacing, fontSize, lineH } = metrics(cssW));
+      buildColumns();
+    }
 
     ctx.font = `500 ${fontSize}px ${palette.font}`;
-    ctx.textBaseline = 'top';
+    ctx.textBaseline = planet ? 'middle' : 'top';
     ctx.textAlign = 'center';
+  }
+
+  /* Each stream follows a meridian. Compress the latitude spacing at the
+     poles, and light the surface from the upper left, not from the centre. */
+  function buildPlanet() {
+    const x = cssW / 2;
+    const y = cssH * 0.46;
+    const radius = Math.min(cssW * 0.35, cssH * 0.37);
+    const size = clamp(Math.round(radius / 16), 9, 14);
+    const rows = Math.max(3, Math.round(Math.PI * radius / (size * 1.32)));
+    const streams = [];
+    const count = Math.max(8, Math.round(2 * Math.PI * radius / (size * 1.22)));
+    for (let i = 0; i < count; i += 1) {
+      const longitude = 2 * Math.PI * i / count;
+      const cells = [];
+      let lastY = -Infinity;
+      for (let j = 0; j < rows; j += 1) {
+        const latitude = ((j + 0.5) / rows - 0.5) * Math.PI;
+        const v = Math.sin(latitude);
+        const scale = Math.cos(latitude);
+        const cy = y + v * radius;
+        if (cy - lastY < size || scale < 0.25) continue;
+        const stride = Math.ceil(0.66 / scale);
+        if (i % stride !== 0) continue;
+        lastY = cy;
+        cells.push({
+          radial: scale * radius, y: cy, row: j, glyph: pickGlyph(),
+          scale, latitudeLight: -0.45 * v, brightness: rand(0.65, 1),
+        });
+      }
+      streams.push({ longitude, cells, head: rand(0, rows), speed: rand(1.6, 4.5) });
+    }
+
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.2);
+    halo.addColorStop(0, rgba(palette.accent, 0.035));
+    halo.addColorStop(0.72, rgba(palette.accent, 0.07));
+    halo.addColorStop(1 / 1.2, rgba(palette.accent, 0.19));
+    halo.addColorStop(0.85, rgba(palette.accent, 0.055));
+    halo.addColorStop(1, rgba(palette.accent, 0));
+    return { x, y, radius, fontSize: size, rows, streams, halo, rotation: 0 };
+  }
+
+  function drawPlanet() {
+    const { x, y, radius, rows, streams, halo } = planet;
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, cssW, cssH);
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.strokeStyle = rgba(palette.accent, 0.47);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    const ink = rgba(palette.accent, 1);
+    const hot = rgba(palette.head, 1);
+    for (const stream of streams) {
+      const angle = stream.longitude + planet.rotation;
+      const depth = Math.cos(angle);
+      if (depth <= 0) continue;
+      const lateral = Math.sin(angle);
+      const illumination = 0.62 * depth - 0.64 * lateral;
+      const width = fontSize * Math.sqrt(depth);
+      for (const cell of stream.cells) {
+        const trail = (stream.head - cell.row + rows) % rows;
+        const pulse = Math.max(0, 1 - trail / 10);
+        const light = Math.max(0, illumination * cell.scale + cell.latitudeLight);
+        const brightness = (0.18 + 0.77 * light) * cell.brightness;
+        ctx.globalAlpha = Math.min(1, depth * 5) * Math.min(1, brightness * (0.53 + pulse * pulse) + (trail < 1 ? 0.25 : 0));
+        ctx.fillStyle = trail < 1 ? hot : ink;
+        ctx.fillText(cell.glyph, x + lateral * cell.radial, cell.y, width);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Hide the far side of the orbit between its intersections with the limb.
+    const a = 1.43;
+    const b = 0.32;
+    const tilt = -0.36;
+    const end = Math.acos(Math.sqrt((1 - b * b) / (a * a - b * b)));
+    ctx.beginPath();
+    ctx.ellipse(x, y, radius * a, radius * b, tilt, -end, Math.PI + end);
+    ctx.strokeStyle = rgba(palette.head, 0.72);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    const phase = (planet.rotation * 3) % (2 * Math.PI);
+    if (phase <= Math.PI + end || phase >= 2 * Math.PI - end) {
+      const u = radius * a * Math.cos(phase);
+      const v = radius * b * Math.sin(phase);
+      ctx.beginPath();
+      ctx.arc(x + u * Math.cos(tilt) - v * Math.sin(tilt),
+        y + u * Math.sin(tilt) + v * Math.cos(tilt), 2.6, 0, 2 * Math.PI);
+      ctx.fillStyle = hot;
+      ctx.fill();
+    }
   }
 
   function visibleRows() {
@@ -223,7 +307,7 @@ export function initRain(canvas) {
     const sparse = Math.random() < SPARSE_CHANCE;
     const col = {
       x: (index + 0.5) * spacing,
-      row: randInt(-rows, Math.round(rows * 0.85)),
+      row: randInt(0, rows),
       frac: Math.random(),
       trailLen: 0,
       speed: SPEED_MIN,
@@ -259,8 +343,7 @@ export function initRain(canvas) {
   function resize() {
     if (destroyed) return;
     measure();
-    buildColumns();
-    if (prefersReduced() || !running) renderStatic();
+    render(visibleRows());
   }
 
   /* ---------- Drawing ---------- */
@@ -289,25 +372,30 @@ export function initRain(canvas) {
 
   function render(rows) {
     ctx.clearRect(0, 0, cssW, cssH);
+    if (planet) return drawPlanet();
     for (let c = 0; c < columns.length; c += 1) drawColumn(columns[c], rows);
   }
 
   function renderStatic() {
     if (destroyed) return;
-    measure();
-    buildColumns();
-    const rows = visibleRows();
-    for (let c = 0; c < columns.length; c += 1) {
-      const col = columns[c];
-      // A static frame still shows full columns distributed over the viewport.
-      col.row = randInt(0, rows);
-      col.frac = 0;
-    }
-    render(rows);
+    render(visibleRows());
   }
 
   /* ---------- Simulation ---------- */
   function step(dt, rows) {
+    if (planet) {
+      planet.rotation = (planet.rotation + dt * Math.PI / 16) % (2 * Math.PI);
+      for (const stream of planet.streams) {
+        const prev = Math.floor(stream.head);
+        stream.head = (stream.head + dt * stream.speed) % planet.rows;
+        const next = Math.floor(stream.head);
+        if (prev !== next) {
+          const cell = stream.cells.find((entry) => entry.row === next);
+          if (cell) cell.glyph = pickGlyph();
+        }
+      }
+      return;
+    }
     for (let c = 0; c < columns.length; c += 1) {
       const col = columns[c];
       col.frac += col.speed * dt;
@@ -336,6 +424,10 @@ export function initRain(canvas) {
     rafId = 0;
     if (destroyed || !running) return;
     if (document.hidden || !visible || prefersReduced()) {
+      lastTime = 0;
+      return;
+    }
+    if (document.body.classList.contains('time-stopped')) {
       lastTime = now;
       rafId = requestAnimationFrame(frame);
       return;
@@ -405,19 +497,13 @@ export function initRain(canvas) {
   }
 
   function onVisibility() {
-    if (document.hidden) {
-      // rAF throttles itself, but drop the frame timer so dt does not spike.
-      lastTime = 0;
-      accumulator = 0;
-    }
+    if (!document.hidden && running && visible && !rafId) start();
   }
 
   function onTheme() {
     palette = readPalette();
-    measure();
-    buildColumns();
-    if (prefersReduced() || !running) renderStatic();
-    else if (running && !rafId) {
+    resize();
+    if (running && !rafId && !prefersReduced()) {
       lastTime = 0;
       rafId = requestAnimationFrame(frame);
     }
@@ -450,7 +536,8 @@ export function initRain(canvas) {
   if (typeof IntersectionObserver === 'function') {
     io = new IntersectionObserver(
       (entries) => {
-        for (let i = 0; i < entries.length; i += 1) visible = entries[i].isIntersecting;
+        visible = entries[entries.length - 1].isIntersecting;
+        if (visible && running && !rafId && !prefersReduced()) start();
       },
       { threshold: 0 }
     );
@@ -484,10 +571,8 @@ export function initRain(canvas) {
   }
 
   /* ---------- Boot ---------- */
-  measure();
-  buildColumns();
-  if (prefersReduced()) renderStatic();
-  else start();
+  resize();
+  start();
 
   return { start, stop, destroy };
 }

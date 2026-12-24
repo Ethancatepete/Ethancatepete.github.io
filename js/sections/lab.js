@@ -67,14 +67,12 @@ export function init() {
   root.innerHTML = `
     <div class="wrap">
       <header class="lab-head" data-reveal>
-        <p class="kicker" data-reveal-item style="--i:0">05 — Lab</p>
-        <h2 id="lab-title" class="h2 lab-title" data-reveal-item style="--i:1">A universe, in a canvas</h2>
-        <p class="lede lab-lede" data-reveal-item style="--i:2">A live two-dimensional cellular automaton, seeded like CYOU — my Rust cellular-automata sandbox. Paint cells, pick a rule, and let it run.</p>
+        <p class="kicker" data-reveal-item style="--i:0">${root.dataset.index} — ${root.dataset.label}</p>
+        <h2 id="lab-title" class="h2 lab-title" data-reveal-item style="--i:1">A universe of cells</h2>
+        <p class="lede lab-lede" data-reveal-item style="--i:2">Draw a pattern, then switch rules to see what survives. This is a small browser experiment inspired by my Rust project, CYOU.</p>
       </header>
 
       <div class="lab-panel" data-reveal>
-        <span class="lab-mark lab-mark--tl" aria-hidden="true"></span>
-        <span class="lab-mark lab-mark--tr" aria-hidden="true"></span>
         <div class="lab-ui" role="group" aria-label="Simulation controls" data-reveal-item style="--i:0">
           <div class="lab-field">
             <label class="lab-label mono" for="lab-preset">Rule</label>
@@ -105,8 +103,6 @@ export function init() {
         <div class="lab-stage" data-reveal-item="clip" style="--i:1">
           <canvas class="lab-canvas" id="lab-canvas" role="img"
             aria-label="Interactive cellular automaton grid. Click or drag cells to paint them."></canvas>
-          <span class="lab-mark lab-mark--bl" aria-hidden="true"></span>
-          <span class="lab-mark lab-mark--br" aria-hidden="true"></span>
         </div>
 
         <p class="lab-caption mono" data-reveal-item style="--i:2">
@@ -452,6 +448,11 @@ export function init() {
   function tick(now) {
     rafId = 0;
     if (!playing || !isVisible()) return;
+    if (document.body.classList.contains('time-stopped')) {
+      lastTime = now;
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
     if (!lastTime) lastTime = now;
     const delta = Math.min(now - lastTime, 250);
     lastTime = now;

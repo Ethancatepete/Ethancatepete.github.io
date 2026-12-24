@@ -4,22 +4,21 @@
    Hex values live here (and in assets/favicon.svg) only. */
 
 :root {
-  /* Colour — dark (default): terminal phosphor on black */
-  --bg: #000000;
-  --bg-elev: #020A02;
-  --bg-elev-2: #051005;
-  --fg: #00FF00;
-  --fg-muted: #4FBF6A;
-  --fg-faint: #48AD60;
-  --line: rgb(0 255 0 / 0.16);
-  --line-strong: rgb(0 255 0 / 0.36);
-  --accent: #39FF14;
-  --accent-ink: #000000;
-  --accent-rgb: 57 255 20;
-  --fg-rgb: 0 255 0;
+  /* Green is reserved for focus, controls and live graphics. */
+  --bg: #080C0B;
+  --bg-elev: #101614;
+  --bg-elev-2: #18221E;
+  --fg: #F1F1E9;
+  --fg-muted: #C1CBC5;
+  --fg-faint: #94A69D;
+  --line: rgb(194 222 207 / 0.16);
+  --line-strong: rgb(194 222 207 / 0.36);
+  --accent: #70F6A2;
+  --accent-ink: #080C0B;
+  --accent-rgb: 112 246 162;
+  --fg-rgb: 241 241 233;
 
-  /* Type families — monospace dominant; sans only for long-form paragraphs */
-  --font-display: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -46,8 +45,6 @@
   --s-9: clamp(96px, 8vw, 128px);
   --wrap-max: 1440px;
   --gutter: clamp(20px, 4vw, 64px);
-  /* Right-hand clearance reserved for the fixed section rail (shown ≥1100px). */
-  --rail-gutter: 112px;
   --nav-h: 72px;
   --radius: 2px;
 
@@ -60,9 +57,7 @@
   --stagger: 60ms;
 
   /* Stacking */
-  --z-rail: 30;
   --z-nav: 40;
-  --z-progress: 50;
   --z-grain: 70;
   --z-cursor: 100;
 

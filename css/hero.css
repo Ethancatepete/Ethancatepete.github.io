@@ -1,66 +1,17 @@
-/* Who is Ec — hero: terminal-console cover over the global rain.
-   Transparent section; only a soft scrim is painted so foreground text stays
-   legible while the rain shows through. All rules scoped under #hero. */
+/* Who is Ec — hero: a quiet cover next to the rain panel.
+   Desktop: copy lives on the dark left; the right ~42% is left open for the
+   sibling rain canvas. Mobile: the rain sits in a bottom strip, so the hero
+   reserves that band. All rules scoped under #hero. */
 
 #hero {
-  --hero-annot-bottom: clamp(16px, 2.5vh, 28px);
-  --hero-glow-1: 0.6;
-  --hero-glow-2: 0.26;
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  align-items: center;
   min-height: 100svh;
-  padding-top: calc(var(--nav-h) + var(--s-5));
-  /* Reserves the bottom band that holds the SCROLL cue + RAIN annotation. */
-  padding-bottom: clamp(104px, 13vh, 124px);
+  padding-top: calc(var(--nav-h) + var(--s-7));
+  padding-bottom: clamp(100px, 14vh, 140px);
   overflow: hidden;
   background: transparent;
-}
-
-html[data-theme="light"] #hero {
-  --hero-glow-1: 0.32;
-  --hero-glow-2: 0.12;
-}
-
-/* Scrim — darkens the left / bottom where the text sits, leaves the right open
-   so the rain reads through. The bottom stop fades back to transparent at the
-   hero edge so there is no seam against the section below. */
-#hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 78%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 52%, transparent) 44%,
-      transparent 100%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 52%,
-      color-mix(in srgb, var(--bg) 44%, transparent) 84%,
-      transparent 100%
-    );
-}
-
-html[data-theme="light"] #hero::before {
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 72%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 42%, transparent) 44%,
-      transparent 100%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 52%,
-      color-mix(in srgb, var(--bg) 34%, transparent) 84%,
-      transparent 100%
-    );
 }
 
 #hero .hero-inner {
@@ -72,203 +23,59 @@ html[data-theme="light"] #hero::before {
   min-width: 0;
 }
 
-/* ---------- Annotations ---------- */
-#hero .hero-annot {
-  position: absolute;
-  z-index: 1;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  white-space: nowrap;
-  pointer-events: none;
+/* Keep the copy clear of the right-hand rain panel. */
+#hero .hero-inner > * {
+  max-width: min(100%, 54ch, 50vw);
 }
 
-#hero .hero-annot--fig {
-  top: calc(var(--nav-h) + var(--s-5));
-  right: var(--gutter);
-  padding-left: var(--s-4);
-  border-left: 1px solid var(--line-strong);
-}
-
-#hero .hero-annot--status {
-  right: var(--gutter);
-  bottom: var(--hero-annot-bottom);
-  color: var(--fg-faint);
-}
-
-#hero .hero-scroll {
-  position: absolute;
-  left: var(--gutter);
-  bottom: var(--hero-annot-bottom);
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: 6px 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--fg-muted);
-  transition: color var(--dur-1) var(--ease-out);
-}
-
-#hero .hero-scroll:hover,
-#hero .hero-scroll:focus-visible {
-  color: var(--accent);
-}
-
-#hero .hero-scroll-line {
-  display: block;
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
-  transform-origin: top;
-  animation: hero-scroll-pulse 2.4s var(--ease-in-out) infinite;
-}
-
-@keyframes hero-scroll-pulse {
-  0% {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  35% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  70% {
-    transform: scaleY(1);
-    opacity: 0.2;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
-  }
-}
-
-/* ---------- Head: kicker + prompt ---------- */
-#hero .hero-head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) both;
-}
-
-#hero .hero-prompt {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  color: var(--fg);
-  text-transform: none;
-}
-
-#hero .hero-prompt-id {
-  color: var(--accent);
-}
-
-#hero .hero-prompt-cmd {
-  color: var(--fg-muted);
-}
-
-/* ---------- Wordmark ---------- */
+/* ---------- Title ---------- */
 #hero .hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: var(--s-5) 0 0;
-  padding: 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 0.86;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-size: clamp(2.75rem, 5.8vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  text-transform: none;
   color: var(--fg);
-  max-width: 100%;
+  text-shadow: none;
+  animation: hero-fade-up var(--dur-3) var(--ease-out) 80ms both;
 }
 
-/* The reveal mask is a clip-path that rests *outside* the line box (negative
-   insets) so the text glow falls off cleanly instead of being cut into a
-   rectangle by an overflow-hidden box. */
-#hero .hero-line {
-  display: block;
-  max-width: 100%;
-  padding-block: 0.06em;
-  clip-path: inset(-96px -72px);
-  animation: hero-mask-rise 1s var(--ease-out) both;
-}
-
-#hero .hero-line-inner {
-  display: inline-block;
-}
-
-#hero .hero-line--top .hero-line-inner {
-  font-size: var(--step-5);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-}
-
-#hero .hero-line--top {
-  animation-delay: 120ms;
-}
-
-#hero .hero-line--name .hero-line-inner {
-  font-size: clamp(7rem, 24vw, 22rem);
-  line-height: 0.82;
-  letter-spacing: -0.05em;
+#hero .hero-name {
   color: var(--accent);
-  text-shadow:
-    0 0 0.07em rgba(var(--accent-rgb) / var(--hero-glow-1)),
-    0 0 0.2em rgba(var(--accent-rgb) / var(--hero-glow-2));
+  font-weight: 700;
 }
 
-#hero .hero-line--name {
-  animation-delay: 220ms;
-}
-
-#hero .hero-cursor {
+/* Small slow underscore caret — no glow. */
+#hero .hero-caret {
   display: inline-block;
-  width: 0.46em;
-  height: 0.72em;
-  margin-left: 0.08em;
-  vertical-align: -0.04em;
+  width: 0.41em;
+  height: 0.065em;
+  min-height: 2px;
+  margin-left: 0.12em;
+  vertical-align: baseline;
   background: var(--accent);
-  box-shadow: 0 0 0.14em rgba(var(--accent-rgb) / 0.5);
-  animation: hero-blink 1.05s steps(1, end) 1.1s infinite both;
+  animation: hero-caret 3.6s ease-in-out 900ms infinite both;
 }
 
-@keyframes hero-mask-rise {
-  from {
-    clip-path: inset(100% -72px -96px -72px);
-  }
-  to {
-    clip-path: inset(-96px -72px);
-  }
-}
-
-@keyframes hero-blink {
+@keyframes hero-caret {
   0%,
-  55% {
-    opacity: 1;
-  }
-  56%,
+  46%,
   100% {
-    opacity: 0;
+    opacity: 0.8;
+  }
+  68%,
+  78% {
+    opacity: 0.16;
   }
 }
 
 @keyframes hero-fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -276,167 +83,135 @@ html[data-theme="light"] #hero::before {
   }
 }
 
-@keyframes hero-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* ---------- Rule, meta, tagline, CTAs ---------- */
-#hero .hero-rule {
-  width: 100%;
-  margin: var(--s-5) 0 0;
-  background: var(--line-strong);
-  transform-origin: left center;
-  animation: hero-draw 1.1s var(--ease-out) 360ms both;
-}
-
-#hero .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5em 0.85em;
-  margin: var(--s-4) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+/* ---------- Intro ---------- */
+#hero .hero-lede {
+  margin-top: var(--s-5);
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
   line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.008em;
   color: var(--fg-muted);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 480ms both;
+  animation: hero-fade-up var(--dur-3) var(--ease-out) 200ms both;
 }
 
-#hero .hero-meta-item {
-  overflow-wrap: anywhere;
+#hero .hero-lede-line {
+  margin: 0;
+  max-width: 46ch;
+  text-wrap: balance;
 }
 
-#hero .hero-meta-sep {
+#hero .hero-lede-line:first-child {
+  font-weight: 600;
+  font-size: 1.14em;
+  color: var(--fg);
+}
+
+#hero .hero-handle {
+  display: inline-block;
+  margin-top: var(--s-4);
+  font: 500 .9rem var(--font-mono);
   color: var(--accent);
 }
+#hero .hero-handle:hover { text-decoration: underline; }
 
-#hero .hero-lede {
-  margin: var(--s-5) 0 0;
-  max-width: 48ch;
-  font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
-  line-height: 1.5;
-  color: var(--fg);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 560ms both;
-}
-
+/* ---------- Actions ---------- */
 #hero .hero-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-4);
+  gap: var(--s-3);
   margin-top: var(--s-6);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 660ms both;
+  animation: hero-fade-up var(--dur-3) var(--ease-out) 300ms both;
 }
 
 #hero .hero-cta-link {
-  min-height: 44px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  text-align: left;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 13px;
 }
+
+/* A five-cell glider crosses the grid beneath the links. */
+#hero .hero-trail {
+  width: 17rem;
+  height: 48px;
+  margin-top: var(--s-5);
+  background: radial-gradient(circle at 3px 3px, var(--line-strong) 1px, transparent 1.5px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(90deg, transparent, black 12% 84%, transparent);
+}
+
+#hero .hero-trail::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  color: var(--accent);
+  box-shadow: 8px 8px, 16px 16px, 0 24px, 8px 24px, 16px 24px;
+  transform: translateX(64px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hero .hero-trail::before {
+    animation: drift 6.4s steps(36) infinite, cell-phase .8s steps(1) infinite;
+  }
+  @keyframes drift {
+    from { transform: translateX(-16px); }
+    to { transform: translateX(272px); }
+  }
+  @keyframes cell-phase {
+    25% { box-shadow: 0 16px, 16px 16px, 8px 24px, 16px 24px, 8px 32px; }
+    50% { box-shadow: 16px 16px, 0 24px, 16px 24px, 8px 32px, 16px 32px; }
+    75% { box-shadow: 0 8px, 8px 16px, 16px 16px, 0 24px, 8px 24px; }
+  }
+}
+
+.time-stopped #hero .hero-trail::before { animation-play-state: paused; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  #hero::before {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg) 30%, transparent) 0%,
-        color-mix(in srgb, var(--bg) 54%, transparent) 40%,
-        color-mix(in srgb, var(--bg) 62%, transparent) 78%,
-        transparent 100%
-      );
+  #hero {
+    align-items: flex-start;
+    min-height: auto;
+    padding-top: calc(var(--nav-h) + var(--s-7));
+    /* Bottom strip reserved for the rain canvas. */
+    padding-bottom: calc(var(--rain-strip) + var(--s-5));
   }
 
-  html[data-theme="light"] #hero::before {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg) 20%, transparent) 0%,
-        color-mix(in srgb, var(--bg) 40%, transparent) 40%,
-        color-mix(in srgb, var(--bg) 48%, transparent) 78%,
-        transparent 100%
-      );
+  #hero .hero-inner > * {
+    max-width: min(100%, 54ch);
   }
 }
 
 @media (max-width: 640px) {
-  #hero {
-    /* Centre the column between the top annotation and the scroll cue so the
-       mobile hero has no dead gap under FIG. 00. */
-    justify-content: center;
-    padding-top: calc(var(--nav-h) + var(--s-5));
-    padding-bottom: clamp(88px, 11vh, 100px);
-  }
-
-  #hero .hero-annot--fig {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    top: calc(var(--nav-h) + var(--s-3));
-  }
-
-  #hero .hero-annot--status {
-    display: none;
-  }
-
-  #hero .hero-line--name .hero-line-inner {
-    font-size: clamp(6.5rem, 34vw, 10rem);
-  }
-
-  #hero .hero-cta {
-    width: 100%;
-  }
-
-  #hero .hero-cta-link {
-    flex: 1 1 auto;
-    justify-content: center;
+  #hero .hero-title {
+    font-size: clamp(2.4rem, 11.5vw, 3.5rem);
   }
 }
 
-/* ---------- Reduced motion: everything static and visible ---------- */
+/* ---------- Reduced motion: static and visible ---------- */
 @media (prefers-reduced-motion: reduce) {
-  #hero .hero-head,
-  #hero .hero-line,
-  #hero .hero-line-inner,
-  #hero .hero-rule,
-  #hero .hero-meta,
+  #hero .hero-title,
   #hero .hero-lede,
-  #hero .hero-cta,
-  #hero .hero-cursor,
-  #hero .hero-scroll-line {
+  #hero .hero-cta {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
 
-  #hero .hero-line {
-    clip-path: none !important;
+  #hero .hero-caret {
+    animation: none !important;
+    opacity: 0.85 !important;
   }
 }
 
-html.has-reduced-motion #hero .hero-head,
-html.has-reduced-motion #hero .hero-line,
-html.has-reduced-motion #hero .hero-line-inner,
-html.has-reduced-motion #hero .hero-rule,
-html.has-reduced-motion #hero .hero-meta,
+html.has-reduced-motion #hero .hero-title,
 html.has-reduced-motion #hero .hero-lede,
-html.has-reduced-motion #hero .hero-cta,
-html.has-reduced-motion #hero .hero-cursor,
-html.has-reduced-motion #hero .hero-scroll-line {
+html.has-reduced-motion #hero .hero-cta {
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;
 }
 
-html.has-reduced-motion #hero .hero-line {
-  clip-path: none !important;
+html.has-reduced-motion #hero .hero-caret {
+  animation: none !important;
+  opacity: 0.85 !important;
 }

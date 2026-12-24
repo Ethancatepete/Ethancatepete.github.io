@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Who is Ec — Signal, systems &amp; simulations</title>
-  <meta name="description" content="Ec — builder of systems, simulations and experiments that think. Selected work, a living dossier, and a cellular automaton lab.">
-  <meta name="theme-color" content="#000000">
+  <title>Who is Ec — Projects, CTF writeups and experiments</title>
+  <meta name="description" content="Ec, CTF player and security enthusiast. Projects, CTF notes and experiments in AI safety and security.">
+  <meta name="theme-color" content="#080C0B">
   <script>
     try {
       var stored = localStorage.getItem('ec-theme');
@@ -13,7 +13,7 @@
     } catch (e) {}
   </script>
   <meta property="og:title" content="Who is Ec">
-  <meta property="og:description" content="Selected work, a living dossier, and a cellular automaton lab.">
+  <meta property="og:description" content="Ec’s CTF notes, projects and experiments in AI safety and security.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ethancatepete.github.io/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -26,27 +26,121 @@
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/hero.css">
   <link rel="stylesheet" href="./css/projects.css">
+  <link rel="stylesheet" href="./css/ctf.css">
   <link rel="stylesheet" href="./css/dossier.css">
   <link rel="stylesheet" href="./css/rain.css">
   <link rel="stylesheet" href="./css/lab.css">
+  <link rel="stylesheet" href="./css/terminal.css">
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
-  <canvas id="matrix-rain" class="matrix-rain" aria-hidden="true"></canvas>
-  <div id="scroll-progress" aria-hidden="true"></div>
   <header id="site-nav"></header>
-  <nav id="section-rail" aria-label="Section index"></nav>
+  <dialog id="terminal" aria-labelledby="terminal-title">
+    <header>
+      <h2 id="terminal-title">Terminal</h2>
+      <span>ec@orbit</span>
+      <button type="button" aria-label="Close terminal">Esc ×</button>
+    </header>
+    <div class="term-screen">
+      <div class="term-intro">
+        <p><b>ec@orbit</b> ~ $ ls</p>
+        <nav aria-label="Terminal destinations"></nav>
+        <p>Try <b>cd ctf</b> to jump, or <b>help</b> for commands.</p>
+      </div>
+      <div role="log" aria-label="Command output"></div>
+      <form>
+        <label for="term-input">ec@orbit <span>~</span></label>
+        <input id="term-input" aria-label="Navigation command" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus maxlength="100">
+        <button type="submit" aria-label="Run command">↵</button>
+      </form>
+    </div>
+    <footer><span>Tab complete</span><span>↑ ↓ history</span><span>Ctrl L clear</span></footer>
+  </dialog>
 
   <main id="main">
-    <section id="hero" class="section section--hero" data-section="hero" data-label="Signal" data-index="00"></section>
-    <section id="projects" class="section" data-section="projects" data-label="Index" data-index="01"></section>
-    <section id="about" class="section" data-section="about" data-label="Dossier" data-index="02"></section>
-    <section id="stack" class="section" data-section="stack" data-label="Stack" data-index="03"></section>
-    <section id="trace" class="section" data-section="trace" data-label="Trace" data-index="04"></section>
-    <section id="lab" class="section" data-section="lab" data-label="Lab" data-index="05"></section>
-    <section id="contact" class="section" data-section="contact" data-label="Contact" data-index="06"></section>
+    <div class="cover">
+      <canvas id="matrix-rain" aria-hidden="true"></canvas>
+      <section id="hero" class="section section--hero" data-section="hero" data-label="Home" data-index="00"></section>
+    </div>
+    <section id="projects" class="section" data-section="projects" data-label="Builds" data-index="01"></section>
+    <section id="ctf" class="section" data-section="ctf" data-label="CTF notes" data-index="02" aria-labelledby="ctf-title">
+      <div class="wrap ctf-layout" data-reveal>
+        <div data-reveal-item>
+          <p class="kicker">02 — Capture the flag</p>
+          <h2 class="h2" id="ctf-title">CTF writeups</h2>
+          <p class="lede">I compete with HKUST’s Firebird CTF team. These are my competition results and notes from challenges, training and coursework.</p>
+        </div>
+        <figure class="ctf-archive" data-reveal-item style="--i:1">
+          <svg viewBox="0 0 120 88" fill="currentColor" aria-hidden="true" class="ctf-flag">
+            <path d="M12 4h4v76h16v4H0v-4h12z"/>
+            <g class="ctf-cloth">
+              <path d="M20 8h12V4h28v4h12v4h20V8h12V4h8v40h-8v4H92v4H72v-4H60v-4H32v4H20z"/>
+              <path fill="var(--bg-elev)" d="M36 16h8v4h-4v4h-4v4h4v4h4v4h-8v-4h-4v-4h-4v-4h4v-4h4zm36 4h8v4h4v4h4v4h-4v4h-4v4h-8v-4h4v-4h4v-4h-4v-4h-4zM48 24h16v4H48z"/>
+            </g>
+          </svg>
+          <figcaption><strong>05</strong> events <span>2023–2026</span></figcaption>
+        </figure>
+        <div class="ctf-results">
+          <h3 class="kicker">Competition results</h3>
+          <dl>
+            <div><dt>JerseyCTF VI · 2026</dt><dd>2nd student · 3rd overall</dd></div>
+            <div><dt>Midnight Sun CTF · 2026</dt><dd>20th academic · 61st overall</dd></div>
+            <div><dt>UofTCTF · 2026</dt><dd><a href="#personal-blog">Personal Blog ↓</a></dd></div>
+            <div><dt>HKCERT CTF · 2024</dt><dd>Silver</dd></div>
+            <div><dt>HKCERT CTF · 2023</dt><dd>Bronze</dd></div>
+          </dl>
+        </div>
+        <h3 class="kicker">My notebook · 08 entries</h3>
+        <ol class="ctf-index" aria-label="Writeups by date first recorded, newest first">
+          <li>
+            <time datetime="2026-10-03">03 Oct 2026</time>
+            <div><h3>Hardshell 08</h3><p>The second Hardshell report covers program input, process memory and the kernel.</p></div>
+            <span>COMP4633 · Binary</span>
+          </li>
+          <li>
+            <time datetime="2026-10-03">03 Oct 2026</time>
+            <div><h3>Hardshell 07</h3><p>The first Hardshell report pairs assembly notes with observations about memory and program output.</p></div>
+            <span>COMP4633 · Binary</span>
+          </li>
+          <li>
+            <time datetime="2026-05-09">09 May 2026</time>
+            <div><h3>COMP3633 notebook</h3><p>A running collection of short course notes, started in May and updated in June.</p></div>
+            <span>COMP3633 · Coursework</span>
+          </li>
+          <li>
+            <time datetime="2026-04-13">13 Apr 2026</time>
+            <div><h3>Memory exercise</h3><p>Course notes on memory buffers, files and Python.</p></div>
+            <span>COMP3633 · Coursework</span>
+          </li>
+          <li>
+            <time datetime="2026-01-18">18 Jan 2026</time>
+            <div><h3>bare2</h3><p>A follow-up to bare, with notes on the compiler and the program’s buffers.</p></div>
+            <span>Firebird Training · Binary</span>
+          </li>
+          <li>
+            <time datetime="2026-01-18">18 Jan 2026</time>
+            <div><h3>bare</h3><p>The first of two training notes on bare, covering the executable and its stack.</p></div>
+            <span>Firebird Training · Binary</span>
+          </li>
+          <li>
+            <time datetime="2026-01-18">18 Jan 2026</time>
+            <div><h3>EchoWall</h3><p>A short training note on the EchoWall binary and process memory.</p></div>
+            <span>Firebird Training · Binary</span>
+          </li>
+          <li id="personal-blog">
+            <time datetime="2026-01-13">13 Jan 2026</time>
+            <div><h3>Personal Blog</h3><p>A web challenge from UofTCTF. My notes cover HTTP, JavaScript and the blog server.</p></div>
+            <span>UofTCTF · Web</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="about" class="section" data-section="about" data-label="About" data-index="03"></section>
+    <section id="stack" class="section" data-section="stack" data-label="Skills" data-index="04"></section>
+    <section id="trace" class="section" data-section="trace" data-label="Timeline" data-index="05"></section>
+    <section id="lab" class="section" data-section="lab" data-label="Cell lab" data-index="06"></section>
+    <section id="contact" class="section" data-section="contact" data-label="Find me" data-index="07"></section>
   </main>
 
   <footer id="site-footer"></footer>

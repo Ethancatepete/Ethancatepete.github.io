@@ -127,6 +127,7 @@ function renderProject(project, index) {
   const body = el('div', 'proj-body');
   body.id = bodyId;
   if (project.description) body.append(el('p', 'proj-row__desc', project.description));
+  if (project.insight) body.append(el('p', 'proj-row__desc', project.insight));
   body.append(buildTags(project.stack));
   row.append(body);
 

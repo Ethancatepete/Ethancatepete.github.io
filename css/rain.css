@@ -1,25 +1,27 @@
 .cover {
   position: relative;
-  --rain-strip: clamp(100px, 18vh, 132px);
+  --rain-strip: clamp(170px, 32svh, 300px);
 }
-
-#matrix-rain {
+#matrix-rain, #panel-planet {
   position: absolute;
+  pointer-events: none;
+  --rain-layout: planet;
+}
+#matrix-rain {
   top: var(--nav-h);
   left: 58%;
   width: 38%;
   height: calc(100% - var(--nav-h));
-  pointer-events: none;
-  --rain-layout: planet;
 }
-
+#panel-planet {
+  inset: 40px 0;
+  width: 100%;
+  height: calc(100% - 80px);
+}
 @media (max-width: 900px) {
   #matrix-rain {
-    --rain-layout: strip;
-    inset: auto 0 0;
+    inset: auto 0 16px;
     width: 100%;
     height: var(--rain-strip);
-    mask-image: linear-gradient(transparent, black 40%, black 65%, transparent);
-    opacity: 0.42;
   }
 }

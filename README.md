@@ -4,8 +4,9 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — a rotating glyph sphere sits beside the introduction, with a five-cell animation beneath the links. On narrow screens the sphere moves below the text. Reduced motion keeps both still.
-- **Projects** — CYOU and ToWin are expanded. The other projects have a Details button.
+- **Cover** — “Who is Ec” and the rotating glyph globe fill the first screen. The responsive dashboard below it contains the Hong Kong clock, achievements, projects, skills and terminal shortcuts. Reduced motion keeps the globes and cells still.
+- **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
+- **Projects** — CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.
 - **CTF writeups** — competition results and Ec’s own notebook summaries only. Events without a personal note have no writeup link. Full solutions remain private.
 - **About, skills and timeline** — Ec’s CTF and AI safety interests, practical examples by skill group and project history.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
@@ -34,7 +35,9 @@ Then open <http://127.0.0.1:4173/>.
 
 ```
 index.html            single page; section slots and the rain canvas
-assets/favicon.svg    pixel "E" mark (32x32 grid)
+assets/computer.svg   pixel computer shared by the navigation brand and browser tab
+assets/panels.svg     original dashboard illustrations
+assets/devicon/       local technology icons and upstream license
 css/
   tokens.css          palette, type scale, spacing, motion and z tokens (dark + light)
   base.css            reset, layout wrapper, shared classes, section scaffolding
@@ -45,7 +48,7 @@ css/
   ctf.css             archive figure and pixel flag
   dossier.css         about, stack, trace, contact
   lab.css             cellular-automaton lab
-  rain.css            cover illustration bounds and mobile strip
+  rain.css            cover and dashboard globe sizing
   motion.css          time barrier, reveals and pointer effects
 js/
   main.js             boots the sections in order
@@ -73,14 +76,13 @@ Edit competition results in `.ctf-results` and update the event count in the fig
 
 - `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
 - `site.projects` — one entry per project: `id`, `name`, `year`, `kind`, `summary`, `description`,
-  `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
+  `insight`, `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
   `featured`. Exactly two entries are featured and they come first. The `cyou` id is required.
 - `site.stack` — grouped skills with an optional `experience` paragraph.
 - `site.trace` — timeline entries in ascending year order.
 - `site.contact` — heading, note and link list.
 
-Every claim in `js/data.js` is sourced from the public GitHub API or from the project's own README and
-source; the `// source:` comments above each project record where.
+Project descriptions draw on repository material and Ec’s résumé. Keep private source files out of this repository.
 
 ## Tech
 

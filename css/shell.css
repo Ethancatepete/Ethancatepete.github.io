@@ -51,13 +51,11 @@ html.nav-open #site-nav {
   text-decoration: none;
 }
 
-.nav__planet {
-  width: 46px;
-  color: var(--accent);
-  transition: rotate var(--dur-2) var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  .nav__brand img { transition: transform .2s var(--ease-out); }
+  .nav__brand:is(:hover, :focus-visible) img { transform: translateY(-2px) rotate(-6deg); }
 }
 
-.nav__brand:hover .nav__planet { rotate: -18deg; }
 .nav__brand-mark {
   font: 500 1.55rem/1 var(--font-display);
   letter-spacing: -.05em;
@@ -321,7 +319,6 @@ html[data-theme="light"] .nav__icon--moon {
 @media (max-width: 859.98px) {
   .nav__location { display: block; }
   .nav__brand { gap: 4px; }
-  .nav__planet { width: 34px; }
   .nav__bar { gap: 8px; }
   .nav__primary {
     display: none;

@@ -7,8 +7,9 @@ import { init as initShell } from './shell.js';
 import { initMotion } from './motion.js';
 
 const steps = [
-  ['rain', () => initRain(document.getElementById('matrix-rain'))],
   ['hero', initHero],
+  ['rain', () => initRain(document.getElementById('matrix-rain'))],
+  ['panel planet', () => initRain(document.getElementById('panel-planet'))],
   ['projects', initProjects],
   ['dossier', initDossier],
   ['lab', initLab],

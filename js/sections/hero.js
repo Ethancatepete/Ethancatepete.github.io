@@ -1,10 +1,17 @@
 import { site } from '../data.js';
 
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined && text !== null) node.textContent = String(text);
-  return node;
+const toolkit = [
+  ['Python', 'Rust', 'TypeScript', 'Go', 'JavaScript'],
+  ['React', 'Flutter', 'Next.js', 'PyTorch', 'FastAPI'],
+  ['Docker', 'PostgreSQL', 'Redis', 'MongoDB', 'Linux'],
+];
+
+function iconLane(names) {
+  const icons = names.map(name => {
+    const file = name.toLowerCase().replace('.', '');
+    return `<img src="./assets/devicon/${file}.svg" alt="${name}" title="${name}" width="44" height="44">`;
+  }).join('');
+  return `<span class="tool-lane"><span>${icons}</span><span aria-hidden="true">${icons}</span></span>`;
 }
 
 export function init() {
@@ -12,45 +19,87 @@ export function init() {
   if (!root || root.dataset.heroReady === 'true') return;
   root.dataset.heroReady = 'true';
   root.setAttribute('aria-labelledby', 'hero-title');
+  root.innerHTML = `
+    <div class="wrap hero-inner">
+      <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
+      <div class="hero-lede">
+        <p>CTF player and security enthusiast.</p>
+        <p>I’m interested in AI safety and security.</p>
+        <a href="https://github.com/${site.identity.handle}">@${site.identity.handle}</a>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn--solid" data-magnetic href="#projects">Projects</a>
+        <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
+      </div>
+      <div class="hero-trail" aria-hidden="true"></div>
+    </div>`;
 
-  const wrap = el('div', 'wrap hero-inner');
+  const overview = document.getElementById('overview');
+  const art = id => `<svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#${id}"></use></svg>`;
+  overview.innerHTML = `
+    <div class="wrap dashboard">
+      <div class="tile intro">
+        <h2 id="overview-title">Meet <span>Ec</span></h2>
+      </div>
+      <a class="tile planet" href="#about" aria-label="About Ec">
+        <canvas id="panel-planet" aria-hidden="true"></canvas>
+        <span class="tile-label">@${site.identity.handle}</span><span class="planet-caption">About me ↗</span>
+      </a>
+      <div class="tile panel-dock">
+        <a href="#projects">Projects</a><a href="#ctf">CTF writeups</a><a href="#contact">Contact</a>
+      </div>
+      <a class="tile score" href="#ctf">
+        ${art('cup')}<strong>3rd globally</strong><span>JerseyCTF VI · 2026</span>
+      </a>
+      <a class="tile team" href="#about">
+        ${art('bird')}<strong>Firebird</strong><span>HKUST CTF Team</span>
+      </a>
+      <a class="tile skills" href="#stack">
+        <span class="tile-label">Toolkit ↗</span>
+        <span class="tool-grid">${toolkit.map(iconLane).join('')}</span>
+      </a>
+      <div class="tile clock">${art('city')}<time></time><span>Hong Kong · UTC+8</span></div>
+      <a class="tile teaching" href="#stack"><strong>1,000+</strong><span>CTF students</span></a>
+      <a class="tile notebook" href="#ctf">${art('notes')}<strong>${document.querySelectorAll('.ctf-index li').length} challenge notes</strong></a>
+      <a class="tile research" href="#projects">${art('model')}<strong>AI safety</strong><span>Code review study ↗</span></a>
+      <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>
+      <button type="button" class="tile console-tile" aria-controls="terminal"><strong>&gt;_</strong><span>Open terminal</span></button>
+      <a class="tile github" href="https://github.com/${site.identity.handle}"><strong>GitHub ↗</strong><span>@${site.identity.handle}</span></a>
+      <a class="tile builds" href="#projects">
+        <span><strong>${site.projects.length}</strong>Projects ↗</span>
+        ${art('build')}
+      </a>
+    </div>`;
+  overview.querySelector('.console-tile').addEventListener('click', () => document.querySelector('.nav__terminal').click());
+  const spotlight = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  let activeTile;
+  let pointerX, pointerY;
 
-  /* ---------- Title ---------- */
-  const title = el('h1', 'hero-title');
-  title.id = 'hero-title';
-  title.append('Who is ', el('span', 'hero-name', 'Ec'));
-  const caret = el('span', 'hero-caret');
-  caret.setAttribute('aria-hidden', 'true');
-  title.appendChild(caret);
-  wrap.appendChild(title);
+  function positionGlow() {
+    if (!activeTile || !spotlight.matches) return;
+    const rect = activeTile.getBoundingClientRect();
+    activeTile.style.setProperty('--spot-x', `${pointerX - rect.left - activeTile.clientLeft}px`);
+    activeTile.style.setProperty('--spot-y', `${pointerY - rect.top - activeTile.clientTop}px`);
+  }
 
-  const lede = el('div', 'hero-lede');
-  const handle = el('a', 'hero-handle', `@${site.identity.handle}`);
-  handle.href = `https://github.com/${site.identity.handle}`;
-  lede.append(
-    el('p', 'hero-lede-line', 'CTF player and security enthusiast.'),
-    el('p', 'hero-lede-line', 'I’m interested in AI safety and security.'),
-    handle
-  );
-  wrap.appendChild(lede);
+  function trackPointer(event) {
+    if (!spotlight.matches || event.pointerType === 'touch') return;
+    activeTile = event.target.closest('.tile');
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    positionGlow();
+  }
 
-  /* ---------- Actions ---------- */
-  const cta = el('div', 'hero-cta');
-
-  const work = el('a', 'btn btn--solid hero-cta-link', 'Projects');
-  work.href = '#projects';
-  work.setAttribute('data-magnetic', '');
-  cta.appendChild(work);
-
-  const ctf = el('a', 'btn btn--ghost hero-cta-link', 'CTF writeups');
-  ctf.href = '#ctf';
-  ctf.setAttribute('data-magnetic', '');
-  cta.appendChild(ctf);
-
-  wrap.appendChild(cta);
-  const trail = el('div', 'hero-trail');
-  trail.setAttribute('aria-hidden', 'true');
-  wrap.appendChild(trail);
-
-  root.replaceChildren(wrap);
+  overview.addEventListener('pointerover', trackPointer);
+  overview.addEventListener('pointermove', trackPointer);
+  overview.addEventListener('pointerleave', () => { activeTile = null; });
+  window.addEventListener('scroll', positionGlow, { passive: true });
+  window.addEventListener('resize', positionGlow);
+  const clock = overview.querySelector('time');
+  const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit' });
+  function showTime() {
+    clock.textContent = format.format(new Date());
+    setTimeout(showTime, 60000 - Date.now() % 60000);
+  }
+  showTime();
 }

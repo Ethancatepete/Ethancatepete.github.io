@@ -1,217 +1,189 @@
-/* Who is Ec — hero: a quiet cover next to the rain panel.
-   Desktop: copy lives on the dark left; the right ~42% is left open for the
-   sibling rain canvas. Mobile: the rain sits in a bottom strip, so the hero
-   reserves that band. All rules scoped under #hero. */
-
 #hero {
-  position: relative;
-  display: flex;
-  align-items: center;
+  padding: calc(var(--nav-h) + 24px) 0 32px;
   min-height: 100svh;
-  padding-top: calc(var(--nav-h) + var(--s-7));
-  padding-bottom: clamp(100px, 14vh, 140px);
-  overflow: hidden;
-  background: transparent;
+  display: grid;
+  align-content: center;
 }
-
-#hero .hero-inner {
+.hero-inner { display: grid; justify-items: start; gap: var(--s-5); }
+#hero-title { font: 500 clamp(2.75rem, 5.8vw, 4.75rem)/1.06 var(--font-display); letter-spacing: -.04em; }
+#hero-title strong, #hero-title span { color: var(--accent); }
+.hero-lede { font-size: clamp(1.0625rem, 1.55vw, 1.25rem); line-height: 1.5; color: var(--fg-muted); }
+.hero-lede p:first-child { color: var(--fg); font-size: 1.14em; font-weight: 600; }
+.hero-lede a { display: inline-block; margin-top: var(--s-4); font: 500 .9rem var(--font-mono); color: var(--accent); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.hero-cta .btn { text-transform: none; font-size: 13px; }
+#hero .hero-trail { width: min(17rem, 100%); mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent); }
+#overview { padding-block: var(--s-6); }
+@media (prefers-reduced-motion: no-preference) {
+  #hero-title span { animation: caret-pulse 3s ease-in-out infinite alternate; }
+  @keyframes caret-pulse { to { opacity: .18; } }
+}
+@media (max-width: 900px) {
+  #hero { padding-bottom: calc(var(--rain-strip) + 32px); }
+  #hero-title { font-size: clamp(2.4rem, 11.5vw, 3.5rem); }
+}
+.dashboard {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr 1.85fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr .85fr .46fr;
+  grid-template-areas:
+    'score team intro research lab'
+    'skills clock planet research console'
+    'skills teaching planet github github'
+    'notes notes planet builds builds'
+    'notes notes dock builds builds';
+  min-height: clamp(640px, 100svh - var(--nav-h) - 56px, 820px);
+}
+.tile {
+  --tone: var(--accent);
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
-
-/* Keep the copy clear of the right-hand rain panel. */
-#hero .hero-inner > * {
-  max-width: min(100%, 54ch, 50vw);
-}
-
-/* ---------- Title ---------- */
-#hero .hero-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.75rem, 5.8vw, 4.75rem);
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-  text-transform: none;
-  color: var(--fg);
-  text-shadow: none;
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 80ms both;
-}
-
-#hero .hero-name {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* Small slow underscore caret — no glow. */
-#hero .hero-caret {
-  display: inline-block;
-  width: 0.41em;
-  height: 0.065em;
-  min-height: 2px;
-  margin-left: 0.12em;
-  vertical-align: baseline;
-  background: var(--accent);
-  animation: hero-caret 3.6s ease-in-out 900ms infinite both;
-}
-
-@keyframes hero-caret {
-  0%,
-  46%,
-  100% {
-    opacity: 0.8;
-  }
-  68%,
-  78% {
-    opacity: 0.16;
-  }
-}
-
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ---------- Intro ---------- */
-#hero .hero-lede {
-  margin-top: var(--s-5);
-  font-family: var(--font-sans);
-  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
-  line-height: 1.5;
-  letter-spacing: -0.008em;
-  color: var(--fg-muted);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 200ms both;
-}
-
-#hero .hero-lede-line {
-  margin: 0;
-  max-width: 46ch;
-  text-wrap: balance;
-}
-
-#hero .hero-lede-line:first-child {
-  font-weight: 600;
-  font-size: 1.14em;
-  color: var(--fg);
-}
-
-#hero .hero-handle {
-  display: inline-block;
-  margin-top: var(--s-4);
-  font: 500 .9rem var(--font-mono);
-  color: var(--accent);
-}
-#hero .hero-handle:hover { text-decoration: underline; }
-
-/* ---------- Actions ---------- */
-#hero .hero-cta {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-3);
-  margin-top: var(--s-6);
-  animation: hero-fade-up var(--dur-3) var(--ease-out) 300ms both;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 14px 8px;
+  color: var(--fg-muted);
+  background: var(--bg-elev);
+  background-image: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--tone) 11%, transparent), transparent 72%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: .83rem;
+  line-height: 1.35;
 }
-
-#hero .hero-cta-link {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 13px;
+.tile strong, .tile time { color: var(--fg); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+.tile-label { font: 500 .71rem var(--font-mono); letter-spacing: .045em; text-transform: uppercase; }
+.tile:is(a, button):is(:hover, :focus-visible) { border-color: var(--tone); color: var(--fg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile { isolation: isolate; }
+  .tile::before, .tile::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 380px;
+    translate: calc(var(--spot-x, 0px) - 50%) calc(var(--spot-y, 0px) - 50%);
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--tone), transparent);
+    opacity: 0;
+    scale: .12;
+    transition: opacity .6s ease-out, scale .85s ease;
+  }
+  .tile::after {
+    background: radial-gradient(ellipse 50% 36%, var(--tone), transparent);
+    animation: swirl 11s linear infinite reverse paused;
+    transition-duration: .75s, 1.25s;
+  }
+  .tile:hover::before, .tile:hover::after {
+    opacity: .16;
+    scale: 1;
+    animation-play-state: running;
+  }
+  .tile:hover::after {
+    opacity: .09;
+  }
+  @keyframes swirl { to { rotate: 1turn; } }
 }
-
-/* A five-cell glider crosses the grid beneath the links. */
-#hero .hero-trail {
-  width: 17rem;
-  height: 48px;
-  margin-top: var(--s-5);
-  background: radial-gradient(circle at 3px 3px, var(--line-strong) 1px, transparent 1.5px) 0 0 / 8px 8px;
-  mask-image: linear-gradient(90deg, transparent, black 12% 84%, transparent);
+.intro { grid-area: intro; gap: 5px; }
+.intro h2 {
+  font: 500 clamp(1.5rem, 2.2vw, 1.9rem)/1.2 var(--font-display);
+  letter-spacing: -.035em;
+  color: var(--fg);
 }
-
-#hero .hero-trail::before {
-  content: '';
-  display: block;
-  width: 6px;
-  height: 6px;
-  color: var(--accent);
-  box-shadow: 8px 8px, 16px 16px, 0 24px, 8px 24px, 16px 24px;
-  transform: translateX(64px);
+.intro h2 span { color: var(--accent); }
+.planet { grid-area: planet; background: radial-gradient(ellipse, rgb(var(--accent-rgb) / .12), var(--bg-elev) 73%); }
+.planet .tile-label { position: absolute; top: 18px; text-transform: none; }
+.planet-caption { position: absolute; bottom: 16px; color: var(--accent); }
+.panel-dock { grid-area: dock; flex-direction: row; gap: 0; padding: 4px; }
+.panel-dock a { flex: auto; padding: 12px 3px; color: var(--fg); border-radius: 16px; }
+.panel-dock a:hover { background: var(--accent); color: var(--accent-ink); }
+.score { grid-area: score; --tone: #f3bc54; }
+.team { grid-area: team; --tone: #ec805a; }
+.skills { grid-area: skills; }
+.clock { grid-area: clock; --tone: #80bfff; }
+.teaching { grid-area: teaching; }
+.notebook { grid-area: notes; --tone: #a790ff; }
+.research { grid-area: research; --tone: #ed94c0; }
+.lab-tile { grid-area: lab; }
+.console-tile { grid-area: console; --tone: #bc92ff; }
+.github { grid-area: github; }
+.builds { grid-area: builds; flex-direction: row; justify-content: space-evenly; --tone: #89bcff; }
+.tile strong, .clock time { font-size: clamp(1.08rem, 1.6vw, 1.55rem); }
+.teaching strong, .console-tile strong, .clock time { font-size: clamp(1.5rem, 2.35vw, 2.35rem); }
+.builds strong { display: block; font-size: clamp(3rem, 5vw, 5rem); }
+.tile:not(.intro) strong { color: color-mix(in srgb, var(--tone) 78%, var(--fg)); }
+html[data-theme="light"] .tile:not(.intro) strong { color: color-mix(in srgb, var(--tone) 40%, var(--fg)); }
+.clock time { font-variant-numeric: tabular-nums; }
+.panel-art { width: 92%; height: 65px; pointer-events: none; }
+.score, .team, .clock { gap: 5px; }
+.clock .panel-art { height: 51px; }
+.research .panel-art { height: 138px; }
+.notebook .panel-art { height: 92px; }
+.builds .panel-art { width: 53%; height: 144px; transform: rotate(-7deg); }
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 164px);
+  height: 218px;
+  gap: 6px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 12% 88%, transparent);
 }
-
+.tool-lane { height: max-content; }
+.tool-lane > span { display: grid; justify-items: center; gap: 9px; padding-bottom: 9px; }
+.tool-lane img {
+  width: min(100%, 46px);
+  height: 46px;
+  padding: min(15%, 8px);
+  object-fit: contain;
+  border-radius: 11px;
+  background: #f2f5f6;
+}
 @media (prefers-reduced-motion: no-preference) {
-  #hero .hero-trail::before {
-    animation: drift 6.4s steps(36) infinite, cell-phase .8s steps(1) infinite;
-  }
-  @keyframes drift {
-    from { transform: translateX(-16px); }
-    to { transform: translateX(272px); }
-  }
-  @keyframes cell-phase {
-    25% { box-shadow: 0 16px, 16px 16px, 8px 24px, 16px 24px, 8px 32px; }
-    50% { box-shadow: 16px 16px, 0 24px, 16px 24px, 8px 32px, 16px 32px; }
-    75% { box-shadow: 0 8px, 8px 16px, 16px 16px, 0 24px, 8px 24px; }
-  }
+  .tool-lane { animation: stack-slide 16s linear infinite; }
+  .tool-lane:nth-child(2) { animation-direction: reverse; animation-duration: 19s; }
+  .tool-lane:last-child { animation-delay: -6s; }
+  .skills:is(:hover, :focus-visible) .tool-lane { animation-play-state: paused; }
+  @keyframes stack-slide { to { transform: translateY(-50%); } }
 }
-
-.time-stopped #hero .hero-trail::before { animation-play-state: paused; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  #hero {
-    align-items: flex-start;
-    min-height: auto;
-    padding-top: calc(var(--nav-h) + var(--s-7));
-    /* Bottom strip reserved for the rain canvas. */
-    padding-bottom: calc(var(--rain-strip) + var(--s-5));
-  }
-
-  #hero .hero-inner > * {
-    max-width: min(100%, 54ch);
-  }
-}
-
-@media (max-width: 640px) {
-  #hero .hero-title {
-    font-size: clamp(2.4rem, 11.5vw, 3.5rem);
-  }
-}
-
-/* ---------- Reduced motion: static and visible ---------- */
 @media (prefers-reduced-motion: reduce) {
-  #hero .hero-title,
-  #hero .hero-lede,
-  #hero .hero-cta {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  #hero .hero-caret {
-    animation: none !important;
-    opacity: 0.85 !important;
+  .tool-grid { mask-image: none; }
+  .tool-lane img { height: 36px; }
+  .tool-lane [aria-hidden] { display: none; }
+}
+.hero-trail { width: 100%; height: 48px; background: radial-gradient(circle at 3px 3px, var(--line-strong) 1px, transparent 1.5px) 0 0 / 8px 8px; }
+.hero-trail::before { content: ''; display: block; width: 6px; height: 6px; color: var(--accent); box-shadow: 8px 8px,16px 16px,0 24px,8px 24px,16px 24px; margin-left: 42%; }
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: border-color .24s ease; }
+  .panel-art { transition: transform .32s var(--ease-out); }
+  .tile:hover .panel-art { transform: translateY(-3px) scale(1.06); }
+  .research:hover .panel-art { transform: rotate(16deg) scale(1.05); }
+  .hero-trail::before { animation: cell-drift 4s steps(12) infinite alternate; }
+  @keyframes cell-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+}
+@media (max-width: 1050px) {
+  .dashboard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 148px) 62px repeat(3, 140px);
+    grid-template-areas: 'score intro intro team' 'skills planet planet clock' 'skills planet planet teaching' 'notes dock dock console' 'notes research github console' 'lab research builds builds' 'lab research builds builds';
   }
 }
-
-html.has-reduced-motion #hero .hero-title,
-html.has-reduced-motion #hero .hero-lede,
-html.has-reduced-motion #hero .hero-cta {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-html.has-reduced-motion #hero .hero-caret {
-  animation: none !important;
-  opacity: 0.85 !important;
+@media (max-width: 720px) {
+  #hero { padding-top: calc(var(--nav-h) + 14px); }
+  .dashboard {
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 280px auto;
+    grid-auto-rows: minmax(138px, auto);
+    grid-template-areas: 'intro intro' 'planet planet' 'dock dock' 'score team' 'skills clock' 'skills teaching' 'research lab' 'research console' 'notes github' 'builds builds';
+  }
+  .tile { border-radius: 16px; }
+  .github { overflow-wrap: anywhere; }
+  .builds { min-height: 176px; }
 }

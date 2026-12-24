@@ -89,12 +89,8 @@ function renderNav() {
 
   nav.innerHTML = `
     <div class="nav__bar wrap">
-      <a class="nav__brand" href="#hero" aria-label="Who is Ec — back to top">
-        <svg class="nav__planet" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <circle cx="24" cy="18" r="13"/>
-          <path d="M12 14Q4 20 3 26C3 35 46 15 45 9Q45 6 35 9"/>
-          <circle cx="39" cy="15" r="2.5" fill="currentColor"/>
-        </svg>
+      <a class="nav__brand" href="#hero" aria-label="Ec">
+        <img src="./assets/computer.svg" width="30" height="30" alt="">
         <span class="nav__brand-mark" aria-hidden="true">Ec</span>
       </a>
       <nav class="nav__primary" aria-label="Primary">

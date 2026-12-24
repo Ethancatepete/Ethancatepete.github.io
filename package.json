@@ -1,0 +1,10 @@
+{
+  "name": "who-is-ec",
+  "private": true,
+  "type": "module",
+  "description": "Who is Ec — a field-guide portfolio and cellular-automaton lab. Zero-build static site.",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173"
+  }
+}

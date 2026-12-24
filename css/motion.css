@@ -1,0 +1,197 @@
+/* ==========================================================================
+   motion.css — reveal states, magnetic + parallax translate, trailing cursor
+   and reduced-motion guards.
+
+   Every hidden initial state is gated on `html.js-motion`, which js/motion.js
+   adds only when it is running and motion is allowed. Without JS, or with
+   reduced motion, all content renders visible.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Reveal — [data-reveal] container, [data-reveal-item] children
+   -------------------------------------------------------------------------- */
+
+/* Transition lives on the visible state so items animate when the container
+   gains .is-inview. Stagger comes from an inline `--i` (0-based). */
+html.js-motion [data-reveal] [data-reveal-item] {
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out),
+    clip-path var(--dur-3) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Variant end states that need to persist after reveal. */
+html.js-motion [data-reveal] [data-reveal-item="rule"] {
+  transform-origin: left center;
+}
+
+html.js-motion [data-reveal] [data-reveal-item="clip"] {
+  clip-path: inset(0);
+}
+
+/* Initial hidden states. */
+html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="rule"] {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="mask"] {
+  opacity: 1;
+  transform: translateY(110%);
+}
+
+/* --------------------------------------------------------------------------
+   Magnetic — JS lerps --mx/--my (px); `translate` avoids clobbering `transform`
+   -------------------------------------------------------------------------- */
+
+html.js-motion [data-magnetic] {
+  translate: var(--mx, 0px) var(--my, 0px);
+}
+
+/* --------------------------------------------------------------------------
+   Parallax — JS writes --py (px) from a single rAF loop
+   -------------------------------------------------------------------------- */
+
+html.js-motion [data-parallax] {
+  translate: 0px var(--py, 0px);
+}
+
+/* --------------------------------------------------------------------------
+   Terminal cursor — created by js/motion.js on fine pointers only.
+   A sharp-cornered hollow block outline with a tiny solid cell dot, echoing a
+   terminal caret. The native cursor stays visible.
+   -------------------------------------------------------------------------- */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  border-radius: 0;
+  opacity: 0;
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) translate(-50%, -50%);
+  transition:
+    opacity 200ms ease-out,
+    scale 200ms var(--ease-out);
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.cursor-ring {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  scale: 1;
+}
+
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+/* Over interactive elements: the block swells into a larger outline with a
+   faint accent wash (an inverse-video caret). */
+.cursor-ring.is-hover {
+  scale: 1.45;
+  background: rgb(var(--accent-rgb) / 0.16);
+}
+
+/* Pointer down: the block contracts slightly. */
+.cursor-ring.is-down {
+  scale: 0.82;
+  background: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — html.has-reduced-motion (runtime toggle) and the media
+   query (first paint, before JS runs)
+   -------------------------------------------------------------------------- */
+
+html.has-reduced-motion {
+  scroll-behavior: auto;
+}
+
+html.has-reduced-motion .grain {
+  animation: none !important;
+}
+
+html.has-reduced-motion [data-reveal] [data-reveal-item],
+html.has-reduced-motion [data-reveal]:not(.is-inview) [data-reveal-item],
+html.has-reduced-motion [data-reveal]:not(.is-inview) [data-reveal-item="rule"],
+html.has-reduced-motion [data-reveal]:not(.is-inview) [data-reveal-item="clip"],
+html.has-reduced-motion [data-reveal]:not(.is-inview) [data-reveal-item="mask"] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+  transition-delay: 0s !important;
+}
+
+html.has-reduced-motion [data-magnetic],
+html.has-reduced-motion [data-parallax] {
+  translate: none !important;
+}
+
+html.has-reduced-motion .cursor-dot,
+html.has-reduced-motion .cursor-ring {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-motion [data-reveal] [data-reveal-item],
+  html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item],
+  html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="rule"],
+  html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="clip"],
+  html.js-motion [data-reveal]:not(.is-inview) [data-reveal-item="mask"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+
+  html.js-motion [data-magnetic],
+  html.js-motion [data-parallax] {
+    translate: none !important;
+  }
+
+  html .grain {
+    animation: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}

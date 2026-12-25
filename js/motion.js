@@ -175,10 +175,24 @@ function initSectionNavigation(reduceQuery) {
     frame.title = 'Notebook PDF reader';
     frame.src = note.href;
     dialog.replaceChildren(frame);
+    dialog.oncancel = event => {
+      event.preventDefault();
+      if (dialog.querySelector('.returning')) return;
+      const title = frame.contentDocument?.querySelector('h1')?.textContent || note.textContent;
+      const flight = enterArchive(() => dialog.close(), title, true);
+      if (flight) {
+        dialog.append(flight);
+        flight.querySelector('button').focus({ preventScroll: true });
+      }
+    };
     dialog.onclose = () => {
+      dialog.querySelector('.returning')?.remove();
       frame.remove();
-      note.focus({ preventScroll: true });
-      if (history.state?.reader) history.back();
+      const focusNote = () => note.focus({ preventScroll: true });
+      if (history.state?.reader) {
+        window.addEventListener('popstate', () => requestAnimationFrame(focusNote), { once: true });
+        history.back();
+      } else focusNote();
     };
     function reveal() {
       pending = null;
@@ -194,8 +208,9 @@ function initSectionNavigation(reduceQuery) {
   function restoreReader() {
     cancel();
     const note = [...document.querySelectorAll('.ctf-index a')].find(a => a.search === history.state?.reader);
-    if (note && !dialog.open) openNote(note, false);
-    else if (!note && dialog.open) dialog.close();
+    if (note && dialog.open) dialog.querySelector('.returning')?.remove();
+    else if (note) openNote(note, false);
+    else if (!note && dialog.open) dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
   }
   if (history.state?.reader) restoreReader();
   window.addEventListener('popstate', restoreReader);
@@ -217,13 +232,11 @@ function initSectionNavigation(reduceQuery) {
     if (!target?.matches('main [data-section]') || reduceQuery.matches) return;
     if (target.id === 'ctf') {
       event.preventDefault();
-      const overlay = enterArchive(() => jump(target));
-      if (overlay) {
-        pending = { overlay, frame: 0 };
-        overlay.addEventListener('animationend', event => {
-          if (event.target === overlay && pending?.overlay === overlay) cancel();
-        });
-      }
+      const overlay = enterArchive(() => {
+        pending = null;
+        jump(target);
+      });
+      if (overlay) pending = { overlay, frame: 0 };
       return;
     }
 

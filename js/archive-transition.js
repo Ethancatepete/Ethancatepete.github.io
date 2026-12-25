@@ -1,55 +1,55 @@
-export function enterArchive(reveal = () => {}, documentTitle) {
+export function enterArchive(reveal = () => {}, documentTitle, returning = false) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reveal();
     return;
   }
   const scene = document.createElement('div');
-  scene.className = 'archive-flight';
-  scene.setAttribute('aria-hidden', 'true');
+  scene.className = returning ? 'archive-flight returning' : 'archive-flight';
   scene.innerHTML = `
-    <div class="archive-camera">
+    <div class="archive-camera" aria-hidden="true">
+      <div class="archive-desk"></div>
       <div class="archive-pc outer-pc">
         <div class="archive-glass">
           <div class="archive-pc inner-pc">
-            <div class="archive-glass"><div class="archive-code"></div><strong>Ec<span>_</span></strong></div>
-            <small>01 / MATRIX</small>
+            <div class="archive-glass"><div class="archive-code"></div></div>
+            <small>EC / 01</small>
           </div>
+          <div class="archive-wake">Wake Up Ec...</div>
         </div>
-        <small>02 / ARCHIVE</small>
+        <small>EC &nbsp; / &nbsp; CRT–02</small><div class="archive-vents"></div>
       </div>
-    </div>`;
-  const code = scene.querySelector('.archive-code');
+      <div class="archive-keys"></div>
+    </div>
+    <button type="button" class="archive-skip">Skip →</button>`;
   if (documentTitle) {
-    scene.classList.add('archive-departure');
-    const screen = scene.querySelector('.inner-pc strong');
-    screen.textContent = documentTitle;
     const paper = document.createElement('div');
     paper.className = 'archive-paper';
+    paper.setAttribute('aria-hidden', 'true');
     paper.textContent = documentTitle;
     scene.append(paper);
   }
-  for (let i = 0; i < 40; i++) {
+  const code = scene.querySelector('.archive-code');
+  const glyphs = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソ';
+  for (let i = 0; i < 48; i++) {
     const column = document.createElement('span');
-    column.textContent = Math.random().toString(2).slice(2, 34);
-    column.style.animationDelay = `${-Math.random() * 3}s`;
+    let text = '';
+    for (let j = 0; j < 30; j++) text += glyphs[Math.floor(Math.random() * glyphs.length)];
+    column.textContent = text;
+    column.style.animationDelay = `${-Math.random() * 4}s`;
+    column.style.animationDuration = `${1.6 + Math.random() * 2.4}s`;
     code.append(column);
   }
-  document.body.append(scene);
-  let switched = false;
   function finish() {
-    if (!switched) reveal();
-    switched = true;
+    if (!scene.isConnected) return;
     scene.remove();
+    reveal();
   }
-  scene.addEventListener('animationend', event => {
+  scene.querySelector('button').addEventListener('click', finish);
+  function complete(event) {
     if (event.target === scene) finish();
-    else if (event.animationName === 'archive-pull' && !switched) {
-      switched = true;
-      reveal();
-    }
-  });
-  scene.addEventListener('animationcancel', event => {
-    if (event.target === scene && scene.isConnected) finish();
-  });
+  }
+  scene.addEventListener('animationend', complete);
+  scene.addEventListener('animationcancel', complete);
+  document.body.append(scene);
   return scene;
 }

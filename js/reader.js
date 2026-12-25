@@ -55,14 +55,19 @@ links.forEach((link, index) => link.addEventListener('click', event => {
 window.addEventListener('popstate', load);
 load();
 const dialog = window.frameElement?.closest('#note-reader');
-if (dialog) {
-  document.querySelector('#back').addEventListener('click', event => {
-    event.preventDefault();
-    dialog.close();
-  });
-} else {
-  enterArchive();
-}
+const back = document.querySelector('#back');
+if (!dialog) enterArchive();
+back.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (dialog) {
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    return;
+  }
+  if (document.querySelector('.returning')) return;
+  document.querySelector('.archive-flight')?.remove();
+  enterArchive(() => location.assign(back.href), links[active].textContent, true);
+});
 
 document.querySelector('#console').addEventListener('submit', event => {
   event.preventDefault();

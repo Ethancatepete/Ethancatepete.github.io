@@ -1,4 +1,5 @@
 import { site } from '../data.js';
+import { emphasize } from '../emphasis.js';
 
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
@@ -56,19 +57,21 @@ function experience() {
       ),
       el('p', 'role__impact', el('strong', '', job.metric), job.outcome),
       el('dl', 'role__work', ...job.highlights.map(([label, detail]) =>
-        el('div', '', el('dt', '', label), el('dd', '', detail)),
+        el('div', '', el('dt', '', label), el('dd', '', ...emphasize(detail))),
       )),
     );
     list.append(card);
   }
   const additional = el('div', 'experience-list',
     el('h3', 'display', 'Research, teaching & competitions'),
-    ...site.additionalExperience.map(({ title, context, text }) =>
-      el('article', '',
-        el('header', '', el('h4', '', title), el('p', 'mono', context)),
-        el('p', '', text),
-      ),
-    ),
+    ...site.additionalExperience.map(({ title, context, text, art }) => {
+      const graphic = el('div', 'experience-art');
+      graphic.innerHTML = `<svg aria-hidden="true"><use href="./assets/panels.svg#${art}"></use></svg>`;
+      return el('article', '',
+        el('header', '', graphic, el('p', 'mono', context), el('h4', '', title)),
+        el('p', '', ...emphasize(text)),
+      );
+    }),
   );
   return el('div', 'experience', list, additional);
 }

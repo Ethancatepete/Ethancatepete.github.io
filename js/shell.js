@@ -210,7 +210,7 @@ function renderFooter() {
           <a class="footer__link" href="${source}" target="_blank" rel="noopener noreferrer">Source <span class="footer__arrow" aria-hidden="true">↗</span></a>
         </nav>
         <div class="footer__meta">
-          <a class="footer__link" href="#hero">Back to top ↑</a>
+          <a class="footer__link" href="#top">Back to top ↑</a>
           <p>© ${year} @Ethancatepete</p>
         </div>
     </div>`;

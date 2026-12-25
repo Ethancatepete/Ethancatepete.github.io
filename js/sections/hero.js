@@ -24,8 +24,7 @@ export function init() {
       <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
       <div class="hero-lede">
         <p class="hero-role">
-          <span class="hero-status">Currently</span>
-          ${site.experience[0].role} <span class="hero-employer">at <strong>${site.experience[0].organisation}</strong></span>
+          <span class="hero-job">${site.experience[0].role}</span> <span class="hero-employer">at <strong>${site.experience[0].organisation}</strong></span>
         </p>
         <p>CTF player interested in AI safety and security.</p>
         <a href="https://github.com/${site.identity.handle}">@${site.identity.handle}</a>

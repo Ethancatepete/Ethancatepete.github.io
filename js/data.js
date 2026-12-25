@@ -18,8 +18,6 @@ export const site = {
     repositories: 29,
     commits: 1143,
     activeDays: 364,
-    streakDates: '15 Jun – 4 Aug 2026',
-    streak: [3, 2, 3, 1, 1, 4, 2, 1, 6, 1, 1, 1, 1, 1, 5, 11, 9, 1, 2, 2, 5, 2, 1, 1, 1, 1, 1, 1, 5, 22, 5, 3, 1, 1, 1, 7, 19, 1, 4, 2, 1, 5, 5, 2, 2, 27, 1, 1, 1, 1, 1],
   },
 
   projects: [

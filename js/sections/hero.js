@@ -1,4 +1,4 @@
-import { site } from '../data.js?v=streak';
+import { site } from '../data.js?v=signature';
 
 const toolkit = [
   ['Python', 'Rust', 'TypeScript', 'Go', 'JavaScript'],
@@ -20,10 +20,6 @@ export function init() {
   root.dataset.heroReady = 'true';
   root.setAttribute('aria-labelledby', 'hero-title');
   const { github } = site;
-  const streakTotal = github.streak.reduce((sum, count) => sum + count, 0);
-  const streakCells = github.streak.map((count, i) =>
-    `<span title="Day ${i + 1}: ${count} commit${count === 1 ? '' : 's'}" style="--commits:${count}"></span>`
-  ).join('');
   root.innerHTML = `
     <div class="wrap hero-inner">
       <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
@@ -39,9 +35,15 @@ export function init() {
         <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
         <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
       </div>
-      <a class="commit-trail" href="#github-activity">
-        <span class="commit-grid" aria-hidden="true">${streakCells}</span>
-        <span><strong>${github.streak.length} days</strong> · Longest commit streak ↓</span>
+      <a class="hero-signature" href="#overview" aria-label="Meet Ec">
+        <svg viewBox="0 0 320 54" aria-hidden="true" fill="none" stroke="currentColor">
+          <path class="traces" d="M4 27H64L76 15H127 M33 42H91L106 27H127 M82 45H113L119 39H127 M316 27H256L244 39H193 M287 12H229L214 27H193 M238 9H207L201 15H193"/>
+          <path class="signal" pathLength="100" d="M4 27H64L76 15H127 M316 27H256L244 39H193"/>
+          <g fill="currentColor" stroke="none">
+            <path d="M135 12H155V17H140V24H152V29H140V37H155V42H135Z M169 12H185V17H169V37H185V42H169V37H164V17H169Z"/>
+            <path d="M2 25h4v4H2z M31 40h4v4h-4z M80 43h4v4h-4z M314 25h4v4h-4z M285 10h4v4h-4z M236 7h4v4h-4z"/>
+          </g>
+        </svg>
       </a>
     </div>`;
 
@@ -87,12 +89,10 @@ export function init() {
         <a href="${site.identity.links.github}">@${site.identity.handle} ↗</a>
       </div>
       <dl>
-        <div><dt>Longest commit streak</dt><dd>${github.streak.length} days</dd></div>
-        <div><dt>Commits during streak</dt><dd>${streakTotal}</dd></div>
         <div><dt>Days with commits</dt><dd>${github.activeDays}</dd></div>
         <div><dt>Commits since ${site.identity.since}</dt><dd>${github.commits.toLocaleString('en-US')}</dd></div>
       </dl>
-      <p>My longest streak ran from ${github.streakDates}. I counted my commits on the default branches of ${github.repositories} public and private repositories I own, using Hong Kong time.</p>
+      <p>Based on my commits to the default branches of ${github.repositories} public and private repositories I own, using Hong Kong time.</p>
     </section>`;
   overview.querySelector('.console-tile').addEventListener('click', () => document.querySelector('.nav__terminal').click());
   const spotlight = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');

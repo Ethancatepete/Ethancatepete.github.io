@@ -1,4 +1,4 @@
-import { enterArchive } from './archive-transition.js';
+import { enterArchive } from './archive-transition.js?v=single-crt';
 
 const links = [...document.querySelectorAll('nav a')];
 const files = links.map(link => new URL(link.href).searchParams.get('note'));
@@ -16,9 +16,30 @@ function print(text) {
   log.append(line);
   log.scrollTop = log.scrollHeight;
 }
+const monitor = document.querySelector('.monitor');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+let pendingViewer;
+
+function swapViewer() {
+  monitor.classList.remove('power-down');
+  monitor.replaceChildren(pendingViewer);
+  pendingViewer = null;
+  if (motion.matches) monitor.classList.add('power-up');
+}
+
+monitor.addEventListener('animationend', event => {
+  if (event.target !== monitor) return;
+  if (event.animationName === 'shutdown' && pendingViewer) swapViewer();
+  if (event.animationName === 'boot') monitor.classList.remove('power-up');
+});
+motion.addEventListener('change', () => {
+  if (pendingViewer) swapViewer();
+  monitor.classList.remove('power-up');
+});
 
 function select(index, push = true) {
   if (!links[index]) return print('No such note. Type ls for filenames.');
+  if (index === active) return;
   active = index;
   const selected = links[index];
   for (const link of links) link.removeAttribute('aria-current');
@@ -36,7 +57,10 @@ function select(index, push = true) {
   viewer.data = `${direct.href}#toolbar=0&view=Fit`;
   viewer.setAttribute('aria-label', `${selected.textContent} — PDF`);
   viewer.textContent = 'Use Open PDF to read this note in your device’s PDF viewer.';
-  document.querySelector('.monitor').replaceChildren(viewer);
+  pendingViewer = viewer;
+  if (!monitor.firstChild || !motion.matches) return swapViewer();
+  monitor.classList.remove('power-up');
+  monitor.classList.add('power-down');
 }
 
 function load() {
@@ -57,11 +81,18 @@ load();
 const dialog = window.frameElement?.closest('#note-reader');
 const back = document.querySelector('#back');
 if (!dialog) enterArchive();
+if (dialog) {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    dialog.close();
+  });
+}
 back.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (dialog) {
-    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    dialog.close();
     return;
   }
   if (document.querySelector('.returning')) return;

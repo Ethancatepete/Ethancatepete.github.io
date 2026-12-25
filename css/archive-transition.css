@@ -7,12 +7,9 @@
   animation: archive-fade var(--duration) both;
 }
 .archive-flight.returning { --duration: 6.4s; }
-.archive-flight:not(.returning):has(.archive-paper) { animation-name: archive-cut; }
-#note-reader:has(.returning), #note-reader:has(.returning)::backdrop { background: transparent; }
-#note-reader:has(.returning) iframe { visibility: hidden; animation: archive-page-out .5s both; }
-@keyframes archive-page-out { from { visibility: visible; } to { visibility: hidden; } }
 .returning .archive-wake { box-sizing: content-box; }
-@keyframes archive-cut { from { opacity: 0; } 7%,100% { opacity: 1; } }
+.returning { animation-name: archive-return; }
+@keyframes archive-return { 0%,93% { opacity: 1; } 100% { opacity: 0; } }
 .archive-flight::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse, transparent 43%, #0009 100%);
@@ -53,9 +50,7 @@
   background: linear-gradient(transparent 40%,#95ffbb10 50%,transparent 53%);
   animation: archive-scan 2.4s linear infinite;
 }
-.inner-pc { width: 58%; height: 65%; top: -3%; }
-.inner-pc small { font-size: .48vmin; }
-.archive-code { position: absolute; inset: 0; display: flex; justify-content: space-evenly; font: .64vmin/1 monospace; }
+.archive-code { position: absolute; inset: 0; display: flex; justify-content: space-evenly; font: 1.18vmin/1 monospace; }
 .archive-code span {
   writing-mode: vertical-lr; text-orientation: upright; white-space: nowrap;
   background: linear-gradient(transparent,#147c41 44%,#41f993 88%,#effff6 99%);
@@ -86,21 +81,20 @@
 }
 .returning .archive-paper { animation: archive-paper 3.3s reverse both; }
 .archive-wake { display: none; }
-.returning .inner-pc { animation: archive-signal var(--duration) both; }
+.returning .archive-code { animation: archive-signal var(--duration) both; }
 .returning .archive-wake {
   display: block; position: absolute; overflow: hidden; white-space: nowrap;
-  font: 500 3.4vmin/1.4 monospace; color: #99ffbe; text-shadow: 0 0 .75vmin #18fc75;
+  font: 500 5.4vmin/1.4 monospace; color: #c0ffd8; text-shadow: 0 0 .75vmin #18fc75;
   left: calc(50% - 6.5ch); border-right: .54ch solid;
-  animation: archive-type 2.4s steps(13,end) 1.35s both, archive-cursor .65s steps(1) infinite, archive-message var(--duration) both;
+  animation: archive-type 2.2s steps(13,end) 1s both, archive-cursor .65s steps(1) infinite, archive-message var(--duration) both;
 }
 .archive-skip { position: absolute; z-index: 2; bottom: 4%; right: 4%; padding: .6rem; background: #020806aa; color: #c1dfd0; border: 1px solid #68887766; border-radius: .35rem; font: .8rem monospace; cursor: pointer; }
 @keyframes archive-stream { from { transform: translateY(-100%); } to { transform: translateY(110%); } }
 @keyframes archive-scan { from { transform: translateY(-60%); } to { transform: translateY(60%); } }
 @keyframes archive-fade { 0%,100% { opacity: 0; } 7%,93% { opacity: 1; } }
 @keyframes archive-pull {
-  0% { transform: scale(12) translateY(5%); }
-  36% { transform: scale(2.15) translateY(5%) rotateY(-10deg); }
-  51% { transform: scale(1.87) translateY(5%) rotateY(-6deg); }
+  0% { transform: scale(7) translateY(4%); }
+  46% { transform: scale(1.45) translateY(4%) rotateY(-6deg); }
   80% { transform: scale(.93) translateY(-6%) rotateY(12deg) rotateX(-6deg); }
   100% { transform: scale(.8) translateY(-10%) rotateY(16deg) rotateX(-9deg); }
 }
@@ -118,5 +112,5 @@
 }
 @keyframes archive-type { from { width: 0; } to { width: 13ch; } }
 @keyframes archive-cursor { 50% { border-color: transparent; } }
-@keyframes archive-message { 0%,17%,74%,100% { opacity: 0; } 21%,67% { opacity: 1; } }
+@keyframes archive-message { 0%,12%,74%,100% { opacity: 0; } 16%,69% { opacity: 1; } }
 @keyframes archive-signal { 0%,68% { opacity: 0; } 76%,100% { opacity: 1; } }

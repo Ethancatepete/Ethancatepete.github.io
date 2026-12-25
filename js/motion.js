@@ -1,4 +1,4 @@
-import { enterArchive } from './archive-transition.js';
+import { enterArchive } from './archive-transition.js?v=single-crt';
 
 /**
  * Motion primitives for "Who is Ec".
@@ -173,44 +173,37 @@ function initSectionNavigation(reduceQuery) {
   function openNote(note, animate) {
     const frame = document.createElement('iframe');
     frame.title = 'Notebook PDF reader';
-    frame.src = note.href;
+    frame.src = `${note.href}&v=single-crt`;
     dialog.replaceChildren(frame);
-    dialog.oncancel = event => {
-      event.preventDefault();
-      if (dialog.querySelector('.returning')) return;
+    dialog.onclose = () => {
+      dialog.querySelector('.archive-flight')?.remove();
       const title = frame.contentDocument?.querySelector('h1')?.textContent || note.textContent;
-      const flight = enterArchive(() => dialog.close(), title, true);
+      frame.remove();
+      const flight = enterArchive(() => {
+        pending = null;
+        note.focus({ preventScroll: true });
+      }, title, true);
       if (flight) {
-        dialog.append(flight);
+        pending = { overlay: flight, frame: 0 };
         flight.querySelector('button').focus({ preventScroll: true });
       }
+      if (history.state?.reader) history.back();
     };
-    dialog.onclose = () => {
-      dialog.querySelector('.returning')?.remove();
-      frame.remove();
-      const focusNote = () => note.focus({ preventScroll: true });
-      if (history.state?.reader) {
-        window.addEventListener('popstate', () => requestAnimationFrame(focusNote), { once: true });
-        history.back();
-      } else focusNote();
-    };
-    function reveal() {
-      pending = null;
-      if (animate) history.pushState({ reader: note.search }, '');
-      dialog.showModal();
-      frame.focus();
-    }
-    if (!animate) return reveal();
-    const overlay = enterArchive(reveal, note.textContent);
-    if (overlay) pending = { overlay, frame: 0 };
+    if (animate) history.pushState({ reader: note.search }, '');
+    dialog.showModal();
+    const overlay = animate && enterArchive(() => frame.focus(), note.textContent);
+    if (overlay) {
+      dialog.append(overlay);
+      overlay.querySelector('button').focus({ preventScroll: true });
+    } else frame.focus();
   }
 
   function restoreReader() {
+    if (!history.state?.reader && pending?.overlay.classList.contains('returning')) return;
     cancel();
     const note = [...document.querySelectorAll('.ctf-index a')].find(a => a.search === history.state?.reader);
-    if (note && dialog.open) dialog.querySelector('.returning')?.remove();
-    else if (note) openNote(note, false);
-    else if (!note && dialog.open) dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    if (note && !dialog.open) openNote(note, false);
+    else if (!note && dialog.open) dialog.close();
   }
   if (history.state?.reader) restoreReader();
   window.addEventListener('popstate', restoreReader);

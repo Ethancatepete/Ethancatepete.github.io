@@ -8,15 +8,12 @@ export function enterArchive(reveal = () => {}, documentTitle, returning = false
   scene.innerHTML = `
     <div class="archive-camera" aria-hidden="true">
       <div class="archive-desk"></div>
-      <div class="archive-pc outer-pc">
+      <div class="archive-pc">
         <div class="archive-glass">
-          <div class="archive-pc inner-pc">
-            <div class="archive-glass"><div class="archive-code"></div></div>
-            <small>EC / 01</small>
-          </div>
+          <div class="archive-code"></div>
           <div class="archive-wake">Wake Up Ec...</div>
         </div>
-        <small>EC &nbsp; / &nbsp; CRT–02</small><div class="archive-vents"></div>
+        <small>EC &nbsp; / &nbsp; CRT–01</small><div class="archive-vents"></div>
       </div>
       <div class="archive-keys"></div>
     </div>

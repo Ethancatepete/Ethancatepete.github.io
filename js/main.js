@@ -4,7 +4,7 @@ import { init as initProjects } from './sections/projects.js';
 import { init as initDossier } from './sections/dossier.js';
 import { init as initLab } from './sections/lab.js';
 import { init as initShell } from './shell.js';
-import { initMotion } from './motion.js';
+import { initMotion } from './motion.js?v=single-crt';
 
 const steps = [
   ['hero', initHero],

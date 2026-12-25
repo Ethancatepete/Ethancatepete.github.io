@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: clamp(.6rem, 3vw, 3rem);
+  color: var(--fg);
+  font: 14px/1.5 var(--font-mono);
+  background-color: var(--bg);
+  background-image: linear-gradient(#72ffbb0b 1px, transparent 1px), linear-gradient(90deg, #72ffbb0b 1px, transparent 1px), radial-gradient(ellipse at top, #163c34, transparent 70%);
+  background-size: 36px 36px, 36px 36px, cover;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 15rem minmax(0,1fr);
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 90px #0008;
+}
+header, footer, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+header, footer { grid-column: 1 / -1; padding: .85rem 1.2rem; color: var(--accent); font-size: .85rem; }
+header { border-bottom: 1px solid var(--line); }
+header a { display: flex; align-items: center; gap: .65rem; }
+footer { border-top: 1px solid var(--line); }
+b { display: inline-block; width: .6em; height: 1em; background: currentColor; vertical-align: middle; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { padding: 1rem .6rem; counter-reset: file; }
+nav a { display: block; padding: .8rem; color: var(--fg-muted); border-radius: 6px; white-space: nowrap; font-size: .8rem; }
+nav a::before { counter-increment: file; content: counter(file, decimal-leading-zero) '  '; opacity: .6; white-space: pre; }
+nav a[aria-current] { background: #70f6a217; color: var(--accent); }
+section { background: var(--bg); padding: 1rem; border-left: 1px solid var(--line); }
+h1 { font: 550 clamp(1rem, 2vw, 1.4rem) var(--font-display); margin: 0; }
+.toolbar { margin-bottom: 1rem; }
+.toolbar a { white-space: nowrap; }
+.monitor { height: max(420px, 68dvh); background: #0a1415; border: 1px solid #366354; overflow: hidden; }
+object { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .monitor { animation: boot .58s ease-out; }
+  @keyframes boot { from { transform: scale(.12,.005); filter: brightness(6); } 35% { transform: scale(1,.01); } }
+  b { animation: cursor 1.2s steps(2) infinite; }
+  @keyframes cursor { to { opacity: .1; } }
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0,1fr); }
+  nav { display: flex; overflow-x: auto; padding: .4rem; }
+  section { padding: .7rem; }
+  header, footer { font-size: .72rem; padding: .7rem; }
+}

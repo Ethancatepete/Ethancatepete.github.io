@@ -119,20 +119,16 @@
 }
 
 .ctf-privacy { grid-column: 1 / -1; color: var(--fg-muted); }
-.ctf-index summary {
-  cursor: pointer;
+.ctf-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
   font: 500 var(--step-1)/1.2 var(--font-display);
   letter-spacing: -0.02em;
 }
-.ctf-index summary::marker { color: var(--accent); font-size: .7em; }
-.ctf-index summary:is(:hover, :focus-visible) { color: var(--accent); }
-
-.ctf-index p {
-  max-width: 57ch;
-  margin-top: var(--s-2);
-  color: var(--fg-muted);
-  text-wrap: pretty;
-}
+.ctf-index a::after { content: 'PDF ↗'; color: var(--accent); font: 500 .8rem var(--font-mono); white-space: nowrap; }
+.ctf-index a:is(:hover, :focus-visible) { color: var(--accent); }
 
 .ctf-index time,
 .ctf-index span {
@@ -151,7 +147,7 @@
     gap: var(--s-3);
   }
 
-  .ctf-index details {
+  .ctf-index a {
     grid-column: 1 / -1;
     grid-row: 2;
   }

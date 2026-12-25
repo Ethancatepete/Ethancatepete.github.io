@@ -4,11 +4,11 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — a mint highlight sweeps across the role from the first `site.experience` entry. Reduced motion keeps the text, status dot, globes and cells still.
+- **Cover** — a mint highlight sweeps over the first role and follows the pointer on hover. Reduced motion keeps the text, status dot, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
-- **Experience** — the featured role follows the dashboard. Cards highlight outcomes and technical contributions; a separate list covers coursework, independent engineering, research, speaking and competitions.
-- **Selected Projects** — each title, date, short technical description and technology list is visible without expanding a row. Public projects link through their titles.
-- **CTF writeups** — competition results and expandable summaries of Ec’s own notes. Events without a personal note have no writeup link. Full solutions remain private.
+- **Experience** — the featured role follows the dashboard. Illustrated cards distinguish research, teaching and competitions from employment.
+- **Projects** — scroll, swipe, use the controls or focus the window and press Up/Down. Cards snap vertically. Featured entries show implementation details immediately; other entries have a Details disclosure.
+- **CTF writeups** — titles open `reader.html` in a new tab. The viewer embeds a public PDF summary with a direct PDF link. Full solutions remain private.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
@@ -72,14 +72,15 @@ package.json          scripts only; no dependencies
 Edit the cover in `js/sections/hero.js`. The timeline and terminal use each section’s ID and `data-label`; `data-index` supplies the section number.
 
 Edit competition results in `.ctf-results` and update the event count in the figure. Only link an event to a matching personal note in `.ctf-index`. Update the notebook heading count when adding entries. Use the earliest author date in UTC for each source file, newest first. Keep private files, flags and solution details out of the published repository.
+Add the same `?note=` identifier to the reader navigation and the notebook. Only publish reviewed summaries in `assets/notes/<identifier>.pdf`.
 
 `js/data.js` exports the rest of the portfolio content as `site`:
 
 - `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
-- `site.projects` — `id`, `name`, `dates`, `description`, `stack` (an array of technology names) and optional `link` (public GitHub URL). Surround key phrases with `**` for emphasis. Keep the `cyou` id for the lab.
+- `site.projects` — `id`, `name`, `dates`, `status`, `description`, `detail`, `stack` (technology names), optional `featured` and `link` (public GitHub URL). Separate a subtitle with ` — `. Surround key phrases with `**` for emphasis in projects and experiences. Keep the `cyou` id for the lab.
 - `site.stack` — skill groups and their items.
 - `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
-- `site.additionalExperience` — dated entries with `title`, `context` and `text`. Label coursework and independent work separately from employment.
+- `site.additionalExperience` — dated entries with `title`, `context`, `art` (a symbol in `assets/panels.svg`) and `text`. Label coursework and independent work separately from employment.
 - `site.contact` — heading, note and link list.
 
 Project descriptions draw on repository material and Ec’s résumé. Keep private source files out of this repository.

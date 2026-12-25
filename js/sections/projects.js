@@ -30,9 +30,10 @@ function renderProject(project, index) {
   );
   article.setAttribute('aria-labelledby', title.id);
   if (subtitle) article.append(el('p', 'project-subtitle', subtitle));
-  article.append(el('p', 'project-description', ...emphasize(project.description)));
-  const detail = el('p', 'project-description', ...emphasize(project.detail));
-  article.append(project.featured ? detail : el('details', '', el('summary', 'mono', 'Details'), detail));
+  article.append(
+    el('p', 'project-description', ...emphasize(project.description)),
+    el('p', 'project-description', ...emphasize(project.detail)),
+  );
   const stack = el('ul', 'project-stack');
   stack.setAttribute('aria-label', 'Technology stack');
   for (const tech of project.stack) stack.append(el('li', '', tech));

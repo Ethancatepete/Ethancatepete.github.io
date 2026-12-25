@@ -35,16 +35,7 @@ export function init() {
         <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
         <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
       </div>
-      <a class="hero-signature" href="#overview" aria-label="Meet Ec">
-        <svg viewBox="0 0 320 54" aria-hidden="true" fill="none" stroke="currentColor">
-          <path class="traces" d="M4 27H64L76 15H127 M33 42H91L106 27H127 M82 45H113L119 39H127 M316 27H256L244 39H193 M287 12H229L214 27H193 M238 9H207L201 15H193"/>
-          <path class="signal" pathLength="100" d="M4 27H64L76 15H127 M316 27H256L244 39H193"/>
-          <g fill="currentColor" stroke="none">
-            <path d="M135 12H155V17H140V24H152V29H140V37H155V42H135Z M169 12H185V17H169V37H185V42H169V37H164V17H169Z"/>
-            <path d="M2 25h4v4H2z M31 40h4v4h-4z M80 43h4v4h-4z M314 25h4v4h-4z M285 10h4v4h-4z M236 7h4v4h-4z"/>
-          </g>
-        </svg>
-      </a>
+      <div class="hero-trail" aria-hidden="true"></div>
     </div>`;
 
   const overview = document.getElementById('overview');

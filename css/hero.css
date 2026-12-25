@@ -23,17 +23,20 @@
 .hero-lede a { display: inline-block; margin-top: var(--s-4); font: 500 .9rem var(--font-mono); color: var(--accent); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .hero-cta .btn { text-transform: none; font-size: 13px; }
-.hero-signature { width: min(20rem, 100%); color: var(--accent); }
-.hero-signature svg { display: block; width: 100%; }
-.hero-signature .traces { opacity: .35; stroke-width: 1.5; }
-.hero-signature .signal { stroke-width: 2; stroke-dasharray: 7 43; }
-.hero-signature:is(:hover, :focus-visible) .traces { opacity: .8; }
-.hero-signature:is(:hover, :focus-visible) .signal { stroke: var(--fg); }
-.activity-heading a { color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-signature .signal { animation: circuit-pulse 2.6s linear infinite; }
-  @keyframes circuit-pulse { to { stroke-dashoffset: -50; } }
+#hero .hero-trail { width: min(17rem, 100%); mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent); }
+html[data-theme="light"] .cover {
+  background: radial-gradient(ellipse 38% 50% at 77% 54%, #b5eddd70, transparent),
+              radial-gradient(ellipse 48% 45% at 14% 62%, #d9eaff60, transparent);
 }
+html[data-theme="light"] .hero-cta .btn { border-radius: 8px; box-shadow: var(--panel-shadow); }
+html[data-theme="light"] .hero-cta .btn--ghost:not(:hover, :focus-visible) { background: var(--bg-elev); }
+html[data-theme="light"] .tile { box-shadow: var(--panel-shadow); font-size: .875rem; }
+html[data-theme="light"] .tile-label { font-size: .76rem; }
+html[data-theme="light"] :is(#matrix-rain, #panel-planet) { filter: brightness(.77) saturate(1.2); }
+@media (max-width: 900px) {
+  html[data-theme="light"] .cover { background: radial-gradient(ellipse 58% 24% at 50% 81%, #b5eddd70, transparent); }
+}
+.activity-heading a { color: var(--accent); }
 .github-activity { scroll-margin-top: calc(var(--nav-h) + 1rem); margin-top: var(--s-6); }
 .activity-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; justify-content: space-between; }
 .activity-heading a, .github-activity dt { font: .8rem/1.5 var(--font-mono); }

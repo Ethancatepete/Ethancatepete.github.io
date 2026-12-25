@@ -46,6 +46,10 @@
   padding: clamp(1.4rem, 4vw, 3rem);
   background: radial-gradient(ellipse at top right, rgb(var(--accent-rgb) / .1), transparent 58%), var(--bg-elev);
 }
+html[data-theme="light"] .project-card {
+  border-color: var(--line);
+  box-shadow: 0 14px 42px -14px rgb(var(--fg-rgb) / .2);
+}
 .project-card[inert] { translate: 0 0 -110px; }
 .project-card[inert] > :not(header) { opacity: .22; }
 .project-card > :not(header) { margin-left: var(--inset); }

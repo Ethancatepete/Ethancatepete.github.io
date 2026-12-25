@@ -64,20 +64,21 @@
   color-scheme: dark;
 }
 
-/* Light theme — phosphor-paper inversion */
+/* Light theme — ink, porcelain and jade */
 html[data-theme="light"] {
-  --bg: #E8F6E8;
-  --bg-elev: #DCEEDC;
-  --bg-elev-2: #CFE6CF;
-  --fg: #052B0C;
-  --fg-muted: #1F5C2A;
-  --fg-faint: #336B3D;
-  --line: rgb(5 43 12 / 0.18);
-  --line-strong: rgb(5 43 12 / 0.38);
-  --accent: #0A6F1C;
-  --accent-ink: #E8F6E8;
-  --accent-rgb: 10 111 28;
-  --fg-rgb: 5 43 12;
+  --bg: #F6F8F7;
+  --bg-elev: #FFFFFF;
+  --bg-elev-2: #E6F1EF;
+  --fg: #122432;
+  --fg-muted: #354B59;
+  --fg-faint: #485F6B;
+  --line: rgb(24 62 70 / .19);
+  --line-strong: rgb(24 62 70 / .32);
+  --accent: #00745F;
+  --accent-ink: #FFFFFF;
+  --accent-rgb: 0 116 95;
+  --fg-rgb: 18 36 50;
+  --panel-shadow: 0 2px 4px rgb(18 36 50 / .035), 0 12px 28px -16px rgb(18 60 68 / .18);
 
   color-scheme: light;
 }

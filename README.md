@@ -4,7 +4,7 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — a mint highlight sweeps across the job title’s letters and speeds up on hover. Reduced motion keeps the text, globes and cells still.
+- **Cover** — a highlight sweeps across the job title and a five-pixel glider drifts over the dotted trail. Reduced motion keeps the text, globes and cells still. Light mode pairs ink text and jade accents with an off-white canvas and raised white cards.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard. Illustrated cards distinguish research, teaching and competitions from employment.
 - **Projects** — every card shows its full description, implementation details and stack. Wheel in either axis, swipe horizontally or use the arrows to exchange cards sideways in 3D. Tall cards scroll internally. The first and last cards allow vertical scrolling back to the page. Reduced motion switches cards without animation.

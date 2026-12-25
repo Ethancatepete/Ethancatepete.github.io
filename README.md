@@ -4,11 +4,11 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — a mint highlight sweeps over the first role and follows the pointer on hover. Reduced motion keeps the text, status dot, globes and cells still.
+- **Cover** — a mint highlight sweeps across the job title’s letters and speeds up on hover. Reduced motion keeps the text, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard. Illustrated cards distinguish research, teaching and competitions from employment.
-- **Projects** — wheel in either axis, swipe horizontally or use the arrows to exchange cards sideways in 3D. Tall cards scroll internally. The first and last cards allow vertical scrolling back to the page. Reduced motion switches cards without animation.
-- **CTF writeups** — the camera pulls back through two nested monitors before revealing the archive. Titles open illustrated public summaries in `reader.html`. The Back button returns to `#ctf`. Full solutions remain private.
+- **Projects** — every card shows its full description, implementation details and stack. Wheel in either axis, swipe horizontally or use the arrows to exchange cards sideways in 3D. Tall cards scroll internally. The first and last cards allow vertical scrolling back to the page. Reduced motion switches cards without animation.
+- **CTF writeups** — selecting a notebook entry pulls back through nested monitors to a paper preview, then opens `reader.html` inside a full-screen dialog. Back and Escape return to the selected entry. Direct reader URLs also work independently.
 - **Archive terminal** — `help`, `ls`, `open 6`, `open bare.pdf`, `next`, `prev`, `pdf`, `history`, `clear`, `back`. Only published files are available. Tab completes unique matches and Up/Down recall commands.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
@@ -72,8 +72,8 @@ package.json          scripts only; no dependencies
 
 Edit the cover in `js/sections/hero.js`. The timeline and terminal use each section’s ID and `data-label`; `data-index` supplies the section number.
 
-Edit competition results in `.ctf-results` and update the event count in the figure. Only link an event to a matching personal note in `.ctf-index`. Update the notebook heading count when adding entries. Use the earliest author date in UTC for each source file, newest first. Keep private files, flags and solution details out of the published repository.
-Add the same `?note=` identifier to the reader navigation and the notebook. Only publish reviewed summaries in `assets/notes/<identifier>.pdf`.
+Edit competition results in `.ctf-results` and update the event count in the figure. Distinguish ranked teams from event-wide participation. Update the notebook heading count when adding entries. Use the earliest author date in UTC for each source file, newest first.
+Add the same `?note=` identifier to the reader navigation and the notebook. Publish reviewed illustrated notes in `assets/notes/<identifier>.pdf`.
 
 `js/data.js` exports the rest of the portfolio content as `site`:
 

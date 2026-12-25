@@ -24,21 +24,28 @@ function select(index, push = true) {
   for (const link of links) link.removeAttribute('aria-current');
   selected.setAttribute('aria-current', 'page');
   selected.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  if (push && location.search !== selected.search) history.pushState(null, '', selected.href);
+  if (push && location.search !== selected.search) {
+    if (window.frameElement) history.replaceState(null, '', selected.href);
+    else history.pushState(null, '', selected.href);
+  }
   document.querySelector('h1').textContent = selected.textContent;
   direct.href = `./assets/notes/${files[index]}.pdf`;
   direct.hidden = false;
   const viewer = document.createElement('object');
   viewer.type = 'application/pdf';
   viewer.data = `${direct.href}#toolbar=0&view=Fit`;
-  viewer.setAttribute('aria-label', `${selected.textContent} — public PDF summary`);
+  viewer.setAttribute('aria-label', `${selected.textContent} — PDF`);
   viewer.textContent = 'Use Open PDF to read this note in your device’s PDF viewer.';
   document.querySelector('.monitor').replaceChildren(viewer);
 }
 
 function load() {
   const note = new URLSearchParams(location.search).get('note');
-  select(Math.max(0, files.indexOf(note)), false);
+  if (note && !files.includes(note)) {
+    location.replace('./#ctf');
+    return;
+  }
+  select(note ? files.indexOf(note) : 0, false);
 }
 links.forEach((link, index) => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -47,7 +54,15 @@ links.forEach((link, index) => link.addEventListener('click', event => {
 }));
 window.addEventListener('popstate', load);
 load();
-enterArchive();
+const dialog = window.frameElement?.closest('#note-reader');
+if (dialog) {
+  document.querySelector('#back').addEventListener('click', event => {
+    event.preventDefault();
+    dialog.close();
+  });
+} else {
+  enterArchive();
+}
 
 document.querySelector('#console').addEventListener('submit', event => {
   event.preventDefault();

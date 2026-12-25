@@ -1,4 +1,4 @@
-export function enterArchive(reveal = () => {}) {
+export function enterArchive(reveal = () => {}, documentTitle) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reveal();
     return;
@@ -19,6 +19,15 @@ export function enterArchive(reveal = () => {}) {
       </div>
     </div>`;
   const code = scene.querySelector('.archive-code');
+  if (documentTitle) {
+    scene.classList.add('archive-departure');
+    const screen = scene.querySelector('.inner-pc strong');
+    screen.textContent = documentTitle;
+    const paper = document.createElement('div');
+    paper.className = 'archive-paper';
+    paper.textContent = documentTitle;
+    scene.append(paper);
+  }
   for (let i = 0; i < 40; i++) {
     const column = document.createElement('span');
     column.textContent = Math.random().toString(2).slice(2, 34);

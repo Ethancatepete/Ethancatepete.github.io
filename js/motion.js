@@ -169,11 +169,47 @@ function initSectionNavigation(reduceQuery) {
     target.focus({ preventScroll: true });
   }
 
-  window.addEventListener('popstate', cancel);
+  const dialog = document.getElementById('note-reader');
+  function openNote(note, animate) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Notebook PDF reader';
+    frame.src = note.href;
+    dialog.replaceChildren(frame);
+    dialog.onclose = () => {
+      frame.remove();
+      note.focus({ preventScroll: true });
+      if (history.state?.reader) history.back();
+    };
+    function reveal() {
+      pending = null;
+      if (animate) history.pushState({ reader: note.search }, '');
+      dialog.showModal();
+      frame.focus();
+    }
+    if (!animate) return reveal();
+    const overlay = enterArchive(reveal, note.textContent);
+    if (overlay) pending = { overlay, frame: 0 };
+  }
+
+  function restoreReader() {
+    cancel();
+    const note = [...document.querySelectorAll('.ctf-index a')].find(a => a.search === history.state?.reader);
+    if (note && !dialog.open) openNote(note, false);
+    else if (!note && dialog.open) dialog.close();
+  }
+  if (history.state?.reader) restoreReader();
+  window.addEventListener('popstate', restoreReader);
   window.addEventListener('pagehide', cancel);
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey ||
         event.metaKey || event.shiftKey) return;
+    const note = event.target.closest('.ctf-index a');
+    if (note) {
+      event.preventDefault();
+      cancel();
+      openNote(note, true);
+      return;
+    }
     const link = event.target.closest('a[href^="#"]:not([download]):not([target])');
     if (!link) return;
     cancel();

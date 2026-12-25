@@ -52,7 +52,7 @@ export function init() {
         <a href="#projects">Projects</a><a href="#ctf">CTF writeups</a><a href="#contact">Contact</a>
       </div>
       <a class="tile score" href="#ctf">
-        ${art('cup')}<strong>3rd globally</strong><span>JerseyCTF VI · 2026</span>
+        ${art('cup')}<strong>3rd of 398</strong><span>JerseyCTF VI · 2026</span>
       </a>
       <a class="tile team" href="#about">
         ${art('bird')}<strong>Firebird</strong><span>HKUST CTF Team</span>
@@ -87,17 +87,15 @@ export function init() {
 
   function trackPointer(event) {
     if (!spotlight.matches || event.pointerType === 'touch') return;
-    activeTile = event.target.closest('.tile, .hero-role');
+    activeTile = event.target.closest('.tile');
     pointerX = event.clientX;
     pointerY = event.clientY;
     positionGlow();
   }
 
-  for (const area of [overview, root.querySelector('.hero-role')]) {
-    area.addEventListener('pointerover', trackPointer);
-    area.addEventListener('pointermove', trackPointer);
-    area.addEventListener('pointerleave', () => { activeTile = null; });
-  }
+  overview.addEventListener('pointerover', trackPointer);
+  overview.addEventListener('pointermove', trackPointer);
+  overview.addEventListener('pointerleave', () => { activeTile = null; });
   window.addEventListener('scroll', positionGlow, { passive: true });
   window.addEventListener('resize', positionGlow);
   const clock = overview.querySelector('time');

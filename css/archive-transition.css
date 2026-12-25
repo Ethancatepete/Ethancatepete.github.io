@@ -39,3 +39,20 @@
   100% { transform: scale(.9); }
 }
 @keyframes archive-fade { 0% { opacity: 0; } 7%,84% { opacity: 1; } 100% { opacity: 0; } }
+.archive-departure .inner-pc strong { font-size: 1.35vmin; }
+.archive-paper {
+  position: absolute; width: 37vmin; aspect-ratio: .76; padding: 4vmin 3vmin;
+  color: #14332b; background: #f6f3e8; border-radius: .5vmin;
+  font: 600 2.2vmin/1.35 var(--font-mono);
+  box-shadow: -1vmin 1vmin #bbcbc3, -2vmin 2vmin #77958a, 0 3vmin 6vmin #0009;
+  animation: archive-paper 2.15s both;
+}
+.archive-paper::after {
+  content: ''; display: block; height: 68%; margin-top: 3vmin;
+  background: repeating-linear-gradient(#31554955 0 .25vmin, transparent .25vmin 2vmin);
+}
+@keyframes archive-paper {
+  0%, 65% { opacity: 0; transform: translate3d(0, 28vmin, -15vmin) rotateX(70deg) rotateZ(-20deg); }
+  82% { opacity: 1; transform: translate3d(0, 10vmin, 6vmin) rotateX(30deg) rotateZ(-8deg); }
+  100% { opacity: 1; transform: translateZ(24vmin) scale(1.25); }
+}

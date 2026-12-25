@@ -188,7 +188,7 @@ export const site = {
       highlights: [
         ["Course design", "One of seven students selected through COMP2633, COMP3633 and COMP4633. I now lecture in COMP2633, designing competitive cybersecurity material for students starting the same sequence."],
         ["Service operations", "I deploy challenge containers behind **Cloudflare WAF** and maintain the **Linux** hosts, REST APIs and SQLite databases that support the student-facing services."],
-        ["Competition", "I represent HKUST with Firebird. Our team placed third overall and second in the student category at JerseyCTF VI, and 20th academically at Midnight Sun CTF."],
+        ["Competition", "With HKUST Firebird, I placed **3rd of 398 teams** overall and second in the student division at JerseyCTF VI. We finished **20th of 614 academic teams** at Midnight Sun CTF."],
       ],
     },
     {

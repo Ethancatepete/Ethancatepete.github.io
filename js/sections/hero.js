@@ -23,12 +23,13 @@ export function init() {
     <div class="wrap hero-inner">
       <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
       <div class="hero-lede">
-        <p>CTF player and security enthusiast.</p>
-        <p>I’m interested in AI safety and security.</p>
+        <p>Forward Deployed AI Engineer at Wyni Tech.</p>
+        <p>CTF player interested in AI safety and security.</p>
         <a href="https://github.com/${site.identity.handle}">@${site.identity.handle}</a>
       </div>
       <div class="hero-cta">
-        <a class="btn btn--solid" data-magnetic href="#projects">Projects</a>
+        <a class="btn btn--solid" data-magnetic href="#experience">Experience</a>
+        <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
         <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
       </div>
       <div class="hero-trail" aria-hidden="true"></div>
@@ -59,7 +60,7 @@ export function init() {
         <span class="tool-grid">${toolkit.map(iconLane).join('')}</span>
       </a>
       <div class="tile clock">${art('city')}<time></time><span>Hong Kong · UTC+8</span></div>
-      <a class="tile teaching" href="#stack"><strong>1,000+</strong><span>CTF students</span></a>
+      <a class="tile teaching" href="#experience"><strong>1,000+</strong><span>CTF students</span></a>
       <a class="tile notebook" href="#ctf">${art('notes')}<strong>${document.querySelectorAll('.ctf-index li').length} challenge notes</strong></a>
       <a class="tile research" href="#projects">${art('model')}<strong>AI safety</strong><span>Code review study ↗</span></a>
       <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>

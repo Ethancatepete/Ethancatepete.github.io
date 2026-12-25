@@ -4,7 +4,7 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — “Who is Ec” and the rotating glyph globe fill the first screen. The responsive dashboard below it contains the Hong Kong clock, achievements, projects, skills and terminal shortcuts. Reduced motion keeps the globes and cells still.
+- **Cover** — “Who is Ec” and the rotating glyph globe fill the first screen. The pulsing “Currently” indicator shows the role and organisation from the first `site.experience` entry. Reduced motion keeps the indicator, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard, with a measurable outcome and supporting examples. The remaining cards cover teaching, research and mobile development.
 - **Projects** — CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.

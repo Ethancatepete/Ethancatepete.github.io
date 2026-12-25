@@ -145,11 +145,11 @@ function renderProject(project, index) {
   return row;
 }
 
-function buildHead() {
+function buildHead(index) {
   const head = el('div', 'wrap proj-head');
   head.dataset.reveal = '';
 
-  const kicker = el('p', 'kicker proj-head__kicker', '01 — Selected work');
+  const kicker = el('p', 'kicker proj-head__kicker', `${index} — Selected work`);
   kicker.dataset.revealItem = '';
 
   const title = el('h2', 'display h2 proj-head__title', 'Things I’ve built');
@@ -193,7 +193,7 @@ export function init() {
   root.setAttribute('aria-labelledby', 'projects-title');
   root.textContent = '';
 
-  root.append(buildHead());
+  root.append(buildHead(root.dataset.index));
 
   const ledger = el('div', 'wrap proj-ledger');
   ledger.dataset.reveal = '';

@@ -6,9 +6,10 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 - **Cover** — “Who is Ec” and the rotating glyph globe fill the first screen. The responsive dashboard below it contains the Hong Kong clock, achievements, projects, skills and terminal shortcuts. Reduced motion keeps the globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
+- **Experience** — the featured role follows the dashboard, with a measurable outcome and supporting examples. The remaining cards cover teaching, research and mobile development.
 - **Projects** — CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.
 - **CTF writeups** — competition results and Ec’s own notebook summaries only. Events without a personal note have no writeup link. Full solutions remain private.
-- **About, skills and timeline** — Ec’s CTF and AI safety interests, practical examples by skill group and project history.
+- **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
   motion.
@@ -46,13 +47,13 @@ css/
   hero.css            hero composition
   projects.css        project ledger
   ctf.css             archive figure and pixel flag
-  dossier.css         about, stack, trace, contact
+  dossier.css         experience, about, stack, contact
   lab.css             cellular-automaton lab
   rain.css            cover and dashboard globe sizing
   motion.css          time barrier, reveals and pointer effects
 js/
   main.js             boots the sections in order
-  data.js             profile, project and timeline data
+  data.js             profile, project and experience data
   rain.js             glyph sphere and rain simulation
   motion.js           section navigation, reveals and pointer effects
   shell.js            orbital timeline, menu and theme toggle
@@ -60,7 +61,7 @@ js/
   sections/
     hero.js           hero section
     projects.js       project ledger
-    dossier.js        about, stack, trace, contact
+    dossier.js        experience, about, stack, contact
     lab.js            cellular-automaton lab
 docs/CONCEPT.md       original design brief (historical)
 package.json          scripts only; no dependencies
@@ -78,8 +79,8 @@ Edit competition results in `.ctf-results` and update the event count in the fig
 - `site.projects` — one entry per project: `id`, `name`, `year`, `kind`, `summary`, `description`,
   `insight`, `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
   `featured`. Exactly two entries are featured and they come first. The `cyou` id is required.
-- `site.stack` — grouped skills with an optional `experience` paragraph.
-- `site.trace` — timeline entries in ascending year order.
+- `site.stack` — skill groups and their items.
+- `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
 - `site.contact` — heading, note and link list.
 
 Project descriptions draw on repository material and Ec’s résumé. Keep private source files out of this repository.

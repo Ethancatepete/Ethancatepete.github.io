@@ -36,25 +36,32 @@ function about() {
 }
 
 function stack() {
-  return el('dl', 'stack__ledger', ...site.stack.map(({ group, experience, items }, i) => {
+  return el('dl', 'stack__ledger', ...site.stack.map(({ group, items }, i) => {
     const list = el('ul', 'stack__items', ...items.map(name => el('li', 'stack__item', name)));
     return item(el('div', 'stack__row',
       el('dt', 'stack__group mono', group),
-      el('dd', 'stack__def', ...(experience ? [el('p', 'stack__experience', experience)] : []), list),
+      el('dd', 'stack__def', list),
     ), i + 1);
   }));
 }
 
-function trace() {
-  return el('ol', 'trace__list', ...site.trace.map(({ year, title, text }, i) =>
-    item(el('li', 'trace__entry',
-      el('span', 'trace__year mono', year),
-      el('div', 'trace__body',
-        el('h3', 'trace__title display', title),
-        el('p', 'trace__text', text),
+function experience() {
+  const list = el('div', 'roles');
+  for (const job of site.experience) {
+    const card = el('article', 'role',
+      el('header', 'role__header',
+        el('p', 'role__org', job.organisation),
+        el('h3', 'role__title', job.role),
+        el('p', 'role__dates', job.dates),
       ),
-    ), i + 1),
-  ));
+      el('p', 'role__impact', el('strong', '', job.metric), job.outcome),
+      el('dl', 'role__work', ...job.highlights.map(([label, detail]) =>
+        el('div', '', el('dt', '', label), el('dd', '', detail)),
+      )),
+    );
+    list.append(card);
+  }
+  return list;
 }
 
 function contactLink({ href, label }, i) {
@@ -83,6 +90,6 @@ function contact() {
 export function init() {
   renderSection('about', about);
   renderSection('stack', stack);
-  renderSection('trace', trace);
+  renderSection('experience', experience);
   renderSection('contact', contact);
 }

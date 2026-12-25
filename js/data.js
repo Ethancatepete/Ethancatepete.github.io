@@ -221,28 +221,23 @@ export const site = {
   stack: [
     {
       group: "Security",
-      experience: "I teach CTF techniques and write course material for competitive cybersecurity. I use Burp Suite for web challenges and Ghidra and GDB to follow what a binary does at runtime.",
-      items: ["Web and API security", "Reverse engineering", "Fuzzing", "Network monitoring", "OWASP Top 10"],
+      items: ["Web and API security", "Reverse engineering", "Fuzzing", "Network monitoring", "Burp Suite", "Ghidra", "GDB"],
     },
     {
       group: "AI safety",
-      experience: "I evaluate how well AI reviewers catch backdoors in generated code at a fixed false alarm rate. I’ve also tested how a deepfake detector responds when its audio and video inputs change.",
       items: ["Model evaluation", "Agent security", "PyTorch", "LoRA / QLoRA", "Supervised fine-tuning"],
     },
     {
       group: "Retrieval & ML",
-      experience: "I’ve trained embedding models and built search pipelines that split documents, retrieve passages and rerank them. I measure both retrieval accuracy and whether the answers are supported by the sources.",
       items: ["RAG", "Vector search", "ChromaDB", "Ollama", "OpenRouter"],
     },
     {
       group: "Systems & infra",
-      experience: "I’ve run containerised CTF challenges for more than 1,000 students and maintained the Linux servers and APIs behind them.",
-      items: ["Linux", "Docker", "AWS EC2", "Cloudflare WAF", "SQLite", "PostgreSQL"],
+      items: ["Huawei Cloud", "Terraform", "Kubernetes", "Docker", "GitLab", "Linux", "AWS EC2", "Cloudflare WAF"],
     },
     {
       group: "Applications",
-      experience: "I built background workers for email and GitHub sync in ToWin, and a cross-platform inventory app for an NGO. I test the APIs and the flows people use in the browser.",
-      items: ["Next.js", "React", "Flutter", "FastAPI", "Redis", "BullMQ", "MongoDB", "Vitest", "Playwright"],
+      items: ["Next.js", "React", "Flutter", "FastAPI", "Redis", "PostgreSQL", "MongoDB", "Vitest", "Playwright"],
     },
     {
       group: "Languages",
@@ -250,41 +245,51 @@ export const site = {
     },
   ],
 
-  trace: [
+  experience: [
     {
-      year: "2022",
-      title: "First repositories",
-      text: "I trained a TensorFlow model to classify photographs of nails.",
+      organisation: "Wyni Tech",
+      role: "Forward Deployed AI Engineer",
+      dates: "Mar 2026 – Present",
+      metric: "3×",
+      outcome: "I helped cut end-to-end infrastructure deployment time to one-third of what it took before.",
+      highlights: [
+        ["Client delivery", "I translate client requirements into changes to our AI product. My work spans the full application, from adapting language models with LoRA to building the APIs that serve them."],
+        ["Search quality", "I train embedding models in PyTorch and build retrieval pipelines that rerank passages. I measure two things separately: did we find the right source, and does it support the answer?"],
+        ["Cloud deployment", "I help set up Huawei Cloud environments from scratch, provisioning infrastructure with Terraform and configuring networking. I use GitLab, Docker and Kubernetes to take services from source code to running containers."],
+      ],
     },
     {
-      year: "2023",
-      title: "CYOU",
-      text: "I built a programmable grid for a cellular automata talk at ESF CoCo.",
+      organisation: "HKUST Firebird CTF Team",
+      role: "Core Member & Course Lecturer",
+      dates: "Feb 2026 – Present",
+      metric: "1,000+",
+      outcome: "students served by the live CTF challenges I helped host.",
+      highlights: [
+        ["Security education", "I was one of seven students selected through HKUST’s competitive cybersecurity course sequence. Now I design material and teach COMP2633, the course where that sequence starts."],
+        ["Live events", "I maintain the Linux servers, containers and APIs that keep challenges available to students. I also compete with Firebird internationally."],
+      ],
     },
     {
-      year: "2026",
-      title: "Coursework and security tooling",
-      text: "Alongside COMP4634, I worked on matching software dependencies to public vulnerability reports.",
+      organisation: "Technical Alignment Research Accelerator",
+      role: "AI Safety Research Participant",
+      dates: "Aug 2026 – Present",
+      metric: "4 rounds",
+      outcome: "of testing how a code reviewer performs when the model writing the code adapts to it.",
+      highlights: [
+        ["Experiment design", "I fine-tuned a reviewer and compared four models on the same 412 examples. I held the false alarm rate constant so a reviewer couldn’t score better simply by flagging more code."],
+        ["Findings", "At a 1% false alarm rate, the retrained reviewer caught 46 of 68 backdoors. The baseline caught two. Looking only at the overall score would have hidden that difference."],
+      ],
     },
     {
-      year: "2026",
-      title: "Deepfake detection",
-      text: "I compared a standard detector with a more robust version on altered video clips.",
-    },
-    {
-      year: "2026",
-      title: "Interfaces",
-      text: "I tried linking 3D scenes to scrolling and started a dashboard for my coding activity.",
-    },
-    {
-      year: "2026",
-      title: "Retrieval experiments",
-      text: "I used LangChain and LangGraph to explore how documents get selected for an answer.",
-    },
-    {
-      year: "2026",
-      title: "AI-P2P-Experiment",
-      text: "I studied what happens when the model writing code and the one reviewing it both get to adapt.",
+      organisation: "NGO inventory project",
+      role: "Mobile App Developer",
+      dates: "2024 – 2025",
+      metric: "iOS + Android",
+      outcome: "one inventory app built around the needs of an NGO’s staff.",
+      highlights: [
+        ["Product discovery", "I interviewed the people who would use the inventory system, then translated their requirements into a shared mobile interface using Flutter and Riverpod."],
+        ["Quality assurance", "I built the REST backend with SQL and Firebase and tested the app at three levels: individual functions, interface components and complete flows on devices."],
+      ],
     },
   ],
 

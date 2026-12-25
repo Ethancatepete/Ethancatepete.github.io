@@ -61,7 +61,16 @@ function experience() {
     );
     list.append(card);
   }
-  return list;
+  const additional = el('div', 'experience-list',
+    el('h3', 'display', 'Research, teaching & competitions'),
+    ...site.additionalExperience.map(({ title, context, text }) =>
+      el('article', '',
+        el('header', '', el('h4', '', title), el('p', 'mono', context)),
+        el('p', '', text),
+      ),
+    ),
+  );
+  return el('div', 'experience', list, additional);
 }
 
 function contactLink({ href, label }, i) {

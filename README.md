@@ -6,7 +6,7 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 - **Cover** — a mint highlight sweeps across the role from the first `site.experience` entry. Reduced motion keeps the text, status dot, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
-- **Experience** — the featured role follows the dashboard, with a measurable outcome and supporting examples. The remaining cards cover teaching, research and mobile development.
+- **Experience** — the featured role follows the dashboard. Cards highlight outcomes and technical contributions; a separate list covers coursework, independent engineering, research, speaking and competitions.
 - **Selected Projects** — each title, date, short technical description and technology list is visible without expanding a row. Public projects link through their titles.
 - **CTF writeups** — competition results and expandable summaries of Ec’s own notes. Events without a personal note have no writeup link. Full solutions remain private.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
@@ -79,6 +79,7 @@ Edit competition results in `.ctf-results` and update the event count in the fig
 - `site.projects` — `id`, `name`, `dates`, `description`, `stack` (an array of technology names) and optional `link` (public GitHub URL). Surround key phrases with `**` for emphasis. Keep the `cyou` id for the lab.
 - `site.stack` — skill groups and their items.
 - `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
+- `site.additionalExperience` — dated entries with `title`, `context` and `text`. Label coursework and independent work separately from employment.
 - `site.contact` — heading, note and link list.
 
 Project descriptions draw on repository material and Ec’s résumé. Keep private source files out of this repository.

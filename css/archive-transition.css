@@ -1,0 +1,41 @@
+.archive-flight {
+  position: fixed; inset: 0; z-index: 10000; overflow: hidden;
+  background: radial-gradient(ellipse, #143733, #030708 72%);
+  display: grid; place-items: center; perspective: 95vmax;
+  animation: archive-fade 2.6s both;
+  font: 500 1rem var(--font-mono);
+}
+.archive-camera { width: 76vmin; aspect-ratio: 1.55; animation: archive-pull 2.15s both; }
+.archive-pc {
+  position: relative; box-sizing: border-box; width: 100%; height: 100%;
+  background: linear-gradient(145deg, #445958, #152125 48%, #263337);
+  padding: 4% 4% 8%; border-radius: 4%; border: 1px solid #73928f;
+  box-shadow: inset 0 0 1vmin #000b, 0 1vmin #0a1115, 0 2vmin 6vmin #000b;
+}
+.archive-pc::before {
+  content: ''; position: absolute; top: 101%; height: 21%; left: 29%; width: 42%;
+  background: linear-gradient(90deg,#142327,#516462,#132225);
+  clip-path: polygon(30% 0,70% 0,73% 76%,100% 90%,100% 100%,0 100%,0 90%,27% 76%);
+}
+.archive-pc small { position: absolute; bottom: 3%; left: 5%; font: 1vmin monospace; color: #b0c9c3; }
+.archive-pc::after { content: ''; position: absolute; bottom: 3.5%; right: 5%; background: #88ffc5; width: 3%; height: 1%; box-shadow: 0 0 1vmin #52ff97; }
+.archive-glass {
+  position: relative; display: grid; place-items: center; height: 100%; overflow: hidden;
+  border-radius: 4%; background: radial-gradient(#143d36, #020909 85%); box-shadow: 0 0 0 .7vmin #070f12;
+}
+.archive-glass::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px,#0003 3px 4px); }
+.inner-pc { width: 53%; height: 56%; top: -5%; }
+.inner-pc small { font-size: .48vmin; }
+.archive-glass strong { color: white; position: absolute; font: 500 3vmin monospace; text-shadow: 0 0 2vmin #53ffa1; }
+.archive-glass strong span { color: #68ffaf; }
+.archive-code { position: absolute; inset: 0; display: flex; justify-content: space-evenly; color: #4fea94; font: .8vmin monospace; }
+.archive-code span { writing-mode: vertical-lr; text-orientation: upright; animation: archive-stream 2s linear infinite; }
+@keyframes archive-stream { from { transform: translateY(-130%); } to { transform: translateY(120%); } }
+@keyframes archive-pull {
+  0% { transform: scale(14) translateY(6%); }
+  42% { transform: scale(1.85) translateY(6%) rotateY(-13deg) rotateX(4deg); }
+  55% { transform: scale(1.78) translateY(6%) rotateY(-7deg); }
+  90% { transform: scale(.94) rotateY(12deg) rotateX(-5deg); }
+  100% { transform: scale(.9); }
+}
+@keyframes archive-fade { 0% { opacity: 0; } 7%,84% { opacity: 1; } 100% { opacity: 0; } }

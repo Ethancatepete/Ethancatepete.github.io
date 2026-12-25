@@ -1,18 +1,88 @@
+import { enterArchive } from './archive-transition.js';
+
 const links = [...document.querySelectorAll('nav a')];
-const note = new URLSearchParams(location.search).get('note');
-const selected = links.find(link => link.search === `?note=${note}`);
-if (selected) {
+const files = links.map(link => new URL(link.href).searchParams.get('note'));
+const input = document.querySelector('#command');
+const log = document.querySelector('#log');
+const direct = document.querySelector('#direct');
+const commands = ['help', 'ls', 'open', 'next', 'prev', 'pdf', 'history', 'clear', 'back'];
+const past = [];
+let cursor = 0;
+let active;
+
+function print(text) {
+  const line = document.createElement('div');
+  line.textContent = text;
+  log.append(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+function select(index, push = true) {
+  if (!links[index]) return print('No such note. Type ls for filenames.');
+  active = index;
+  const selected = links[index];
+  for (const link of links) link.removeAttribute('aria-current');
   selected.setAttribute('aria-current', 'page');
   selected.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  const title = selected.textContent;
-  document.querySelector('h1').textContent = title;
-  const direct = document.getElementById('direct');
-  direct.href = `./assets/notes/${note}.pdf`;
+  if (push && location.search !== selected.search) history.pushState(null, '', selected.href);
+  document.querySelector('h1').textContent = selected.textContent;
+  direct.href = `./assets/notes/${files[index]}.pdf`;
   direct.hidden = false;
   const viewer = document.createElement('object');
   viewer.type = 'application/pdf';
   viewer.data = `${direct.href}#toolbar=0&view=Fit`;
-  viewer.setAttribute('aria-label', `${title} — public PDF summary`);
+  viewer.setAttribute('aria-label', `${selected.textContent} — public PDF summary`);
   viewer.textContent = 'Use Open PDF to read this note in your device’s PDF viewer.';
-  document.querySelector('.monitor').append(viewer);
+  document.querySelector('.monitor').replaceChildren(viewer);
 }
+
+function load() {
+  const note = new URLSearchParams(location.search).get('note');
+  select(Math.max(0, files.indexOf(note)), false);
+}
+links.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  select(index);
+}));
+window.addEventListener('popstate', load);
+load();
+enterArchive();
+
+document.querySelector('#console').addEventListener('submit', event => {
+  event.preventDefault();
+  const line = input.value.trim();
+  if (!line) return;
+  input.value = '';
+  input.focus();
+  past.push(line);
+  cursor = past.length;
+  print(`$ ${line}`);
+  const [command, arg = ''] = line.toLowerCase().split(/\s+/);
+  switch (command) {
+    case 'help': print('ls · open <number or filename> · next · prev · pdf · history · clear · back'); break;
+    case 'ls': print(files.map((name, i) => `${i === active ? '>' : ' '} ${i + 1}  ${name}.pdf`).join('\n')); break;
+    case 'open': select(/^\d+$/.test(arg) ? Number(arg) - 1 : files.indexOf(arg.replace(/\.pdf$/, ''))); break;
+    case 'next': select(active + 1); break;
+    case 'prev': select(active - 1); break;
+    case 'pdf': direct.click(); break;
+    case 'history': print(past.join('\n')); break;
+    case 'clear': log.replaceChildren(); break;
+    case 'back': document.querySelector('#back').click(); break;
+    default: print('Unknown archive command. Type help.');
+  }
+});
+input.addEventListener('keydown', event => {
+  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    cursor = Math.max(0, Math.min(past.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+    input.value = past[cursor] || '';
+  } else if (event.key === 'Tab' && !event.shiftKey && input.value) {
+    const options = input.value.startsWith('open ') ? files.map(file => `open ${file}`) : commands;
+    const hits = options.filter(option => option.startsWith(input.value));
+    if (hits.length === 1 && hits[0] !== input.value) {
+      event.preventDefault();
+      input.value = hits[0];
+    }
+  }
+});

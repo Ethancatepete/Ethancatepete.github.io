@@ -7,12 +7,13 @@
   <link rel="icon" href="./assets/computer.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/reader.css">
+  <link rel="stylesheet" href="./css/archive-transition.css">
   <script type="module" src="./js/reader.js"></script>
 </head>
 <body>
   <main>
     <header>
-      <a href="./#ctf"><img src="./assets/computer.svg" width="30" height="30" alt="Ec"> / Notebook</a>
+      <a id="back" href="./#ctf"><img src="./assets/computer.svg" width="30" height="30" alt="Ec"> ← Back to writeups</a>
       <span>READ ONLY</span>
     </header>
     <nav aria-label="Notebook files">
@@ -29,7 +30,14 @@
       <div class="toolbar"><h1>Choose a note</h1><a id="direct" hidden>Open PDF ↗</a></div>
       <div class="monitor"></div>
     </section>
-    <footer><span>ec@archive:~$ <b></b></span><span>Public summaries</span></footer>
+    <footer>
+      <div id="log" role="log" aria-label="Archive output"></div>
+      <form id="console">
+        <label for="command">ec@archive:~$</label>
+        <input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type help" aria-label="Archive command">
+        <button>Run</button>
+      </form>
+    </footer>
   </main>
 </body>
 </html>

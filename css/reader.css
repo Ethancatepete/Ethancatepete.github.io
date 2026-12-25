@@ -23,8 +23,12 @@ header, footer, .toolbar { display: flex; align-items: center; justify-content: 
 header, footer { grid-column: 1 / -1; padding: .85rem 1.2rem; color: var(--accent); font-size: .85rem; }
 header { border-bottom: 1px solid var(--line); }
 header a { display: flex; align-items: center; gap: .65rem; }
-footer { border-top: 1px solid var(--line); }
-b { display: inline-block; width: .6em; height: 1em; background: currentColor; vertical-align: middle; }
+footer { display: block; border-top: 1px solid var(--line); }
+#console { display: flex; align-items: center; gap: .6rem; }
+#command { flex: 1; min-width: 0; color: var(--fg); background: transparent; border: 0; font: inherit; padding: .4rem 0; caret-color: var(--accent); }
+#console button { font: inherit; color: var(--accent); border: 1px solid var(--line-strong); border-radius: .4rem; background: var(--bg); padding: .4rem .65rem; cursor: pointer; }
+#log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9rem; overflow: auto; color: var(--fg-muted); }
+#log:not(:empty) { padding-bottom: .7rem; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 nav { padding: 1rem .6rem; counter-reset: file; }
@@ -40,8 +44,6 @@ object { width: 100%; height: 100%; display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .monitor { animation: boot .58s ease-out; }
   @keyframes boot { from { transform: scale(.12,.005); filter: brightness(6); } 35% { transform: scale(1,.01); } }
-  b { animation: cursor 1.2s steps(2) infinite; }
-  @keyframes cursor { to { opacity: .1; } }
 }
 @media (max-width: 760px) {
   main { grid-template-columns: minmax(0,1fr); }

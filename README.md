@@ -7,8 +7,9 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 - **Cover** — a mint highlight sweeps over the first role and follows the pointer on hover. Reduced motion keeps the text, status dot, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard. Illustrated cards distinguish research, teaching and competitions from employment.
-- **Projects** — scroll, swipe, use the controls or focus the window and press Up/Down. Cards snap vertically. Featured entries show implementation details immediately; other entries have a Details disclosure.
-- **CTF writeups** — titles open `reader.html` in a new tab. The viewer embeds a public PDF summary with a direct PDF link. Full solutions remain private.
+- **Projects** — wheel in either axis, swipe horizontally or use the arrows to exchange cards sideways in 3D. Tall cards scroll internally. The first and last cards allow vertical scrolling back to the page. Reduced motion switches cards without animation.
+- **CTF writeups** — the camera pulls back through two nested monitors before revealing the archive. Titles open illustrated public summaries in `reader.html`. The Back button returns to `#ctf`. Full solutions remain private.
+- **Archive terminal** — `help`, `ls`, `open 6`, `open bare.pdf`, `next`, `prev`, `pdf`, `history`, `clear`, `back`. Only published files are available. Tab completes unique matches and Up/Down recall commands.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
@@ -45,7 +46,7 @@ css/
   shell.css           orbital navigation, mobile menu and footer
   terminal.css        terminal dialog and prompt
   hero.css            hero composition
-  projects.css        project ledger
+  projects.css        3D project carousel
   ctf.css             archive figure and pixel flag
   dossier.css         experience, about, stack, contact
   lab.css             cellular-automaton lab
@@ -60,7 +61,7 @@ js/
   terminal.js         local section commands and history
   sections/
     hero.js           hero section
-    projects.js       project ledger
+    projects.js       carousel controls and project rendering
     dossier.js        experience, about, stack, contact
     lab.js            cellular-automaton lab
 docs/CONCEPT.md       original design brief (historical)

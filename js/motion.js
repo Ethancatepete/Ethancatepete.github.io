@@ -1,3 +1,5 @@
+import { enterArchive } from './archive-transition.js';
+
 /**
  * Motion primitives for "Who is Ec".
  *
@@ -177,6 +179,17 @@ function initSectionNavigation(reduceQuery) {
     cancel();
     const target = document.getElementById(link.hash.slice(1));
     if (!target?.matches('main [data-section]') || reduceQuery.matches) return;
+    if (target.id === 'ctf') {
+      event.preventDefault();
+      const overlay = enterArchive(() => jump(target));
+      if (overlay) {
+        pending = { overlay, frame: 0 };
+        overlay.addEventListener('animationend', event => {
+          if (event.target === overlay && pending?.overlay === overlay) cancel();
+        });
+      }
+      return;
+    }
 
     const overlay = document.createElement('canvas');
     const ctx = overlay.getContext('2d');

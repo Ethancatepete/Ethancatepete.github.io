@@ -1,8 +1,5 @@
 // Who is Ec — site content.
-// Every claim below is sourced from the public GitHub API (api.github.com/users/Ethancatepete,
-// fetched 2026-12-24), the public repositories' READMEs and source, or the local sibling
-// projects under /home/ec/Desktop/Projects (read-only inspection, same date).
-// No personal details beyond the public GitHub profile are included.
+// GitHub activity is an aggregate snapshot. Do not publish private repository identifiers.
 
 export const site = {
   identity: {
@@ -15,6 +12,14 @@ export const site = {
     ],
     since: 2022,
     links: { github: "https://github.com/Ethancatepete" },
+  },
+  github: {
+    snapshot: '26 Dec 2026',
+    repositories: 29,
+    commits: 1143,
+    activeDays: 364,
+    streakDates: '15 Jun – 4 Aug 2026',
+    streak: [3, 2, 3, 1, 1, 4, 2, 1, 6, 1, 1, 1, 1, 1, 5, 11, 9, 1, 2, 2, 5, 2, 1, 1, 1, 1, 1, 1, 5, 22, 5, 3, 1, 1, 1, 7, 19, 1, 4, 2, 1, 5, 5, 2, 2, 27, 1, 1, 1, 1, 1],
   },
 
   projects: [

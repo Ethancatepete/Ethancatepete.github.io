@@ -1,4 +1,4 @@
-import { site } from '../data.js';
+import { site } from '../data.js?v=streak';
 
 const toolkit = [
   ['Python', 'Rust', 'TypeScript', 'Go', 'JavaScript'],
@@ -19,6 +19,11 @@ export function init() {
   if (!root || root.dataset.heroReady === 'true') return;
   root.dataset.heroReady = 'true';
   root.setAttribute('aria-labelledby', 'hero-title');
+  const { github } = site;
+  const streakTotal = github.streak.reduce((sum, count) => sum + count, 0);
+  const streakCells = github.streak.map((count, i) =>
+    `<span title="Day ${i + 1}: ${count} commit${count === 1 ? '' : 's'}" style="--commits:${count}"></span>`
+  ).join('');
   root.innerHTML = `
     <div class="wrap hero-inner">
       <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
@@ -34,7 +39,10 @@ export function init() {
         <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
         <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
       </div>
-      <div class="hero-trail" aria-hidden="true"></div>
+      <a class="commit-trail" href="#github-activity">
+        <span class="commit-grid" aria-hidden="true">${streakCells}</span>
+        <span><strong>${github.streak.length} days</strong> · Longest commit streak ↓</span>
+      </a>
     </div>`;
 
   const overview = document.getElementById('overview');
@@ -67,12 +75,25 @@ export function init() {
       <a class="tile research" href="#projects">${art('model')}<strong>AI safety</strong><span>Code review study ↗</span></a>
       <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>
       <button type="button" class="tile console-tile" aria-controls="terminal"><strong>&gt;_</strong><span>Open terminal</span></button>
-      <a class="tile github" href="https://github.com/${site.identity.handle}"><strong>GitHub ↗</strong><span>@${site.identity.handle}</span></a>
+      <a class="tile github" href="#github-activity"><strong>${github.commits.toLocaleString('en-US')} commits</strong><span>GitHub activity ↓</span></a>
       <a class="tile builds" href="#projects">
         <span><strong>${site.projects.length}</strong>Projects ↗</span>
         ${art('build')}
       </a>
-    </div>`;
+    </div>
+    <section class="wrap github-activity" id="github-activity" aria-labelledby="github-heading">
+      <div class="activity-heading">
+        <h3 id="github-heading" class="kicker">GitHub activity · ${github.snapshot}</h3>
+        <a href="${site.identity.links.github}">@${site.identity.handle} ↗</a>
+      </div>
+      <dl>
+        <div><dt>Longest commit streak</dt><dd>${github.streak.length} days</dd></div>
+        <div><dt>Commits during streak</dt><dd>${streakTotal}</dd></div>
+        <div><dt>Days with commits</dt><dd>${github.activeDays}</dd></div>
+        <div><dt>Commits since ${site.identity.since}</dt><dd>${github.commits.toLocaleString('en-US')}</dd></div>
+      </dl>
+      <p>My longest streak ran from ${github.streakDates}. I counted my commits on the default branches of ${github.repositories} public and private repositories I own, using Hong Kong time.</p>
+    </section>`;
   overview.querySelector('.console-tile').addEventListener('click', () => document.querySelector('.nav__terminal').click());
   const spotlight = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
   let activeTile;

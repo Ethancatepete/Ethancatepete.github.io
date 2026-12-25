@@ -1,5 +1,5 @@
 import { initRain } from './rain.js';
-import { init as initHero } from './sections/hero.js';
+import { init as initHero } from './sections/hero.js?v=streak';
 import { init as initProjects } from './sections/projects.js';
 import { init as initDossier } from './sections/dossier.js';
 import { init as initLab } from './sections/lab.js';

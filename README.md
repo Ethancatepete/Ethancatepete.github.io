@@ -79,6 +79,7 @@ Add the same `?note=` identifier to the reader navigation and the notebook. Publ
 `js/data.js` exports the rest of the portfolio content as `site`:
 
 - `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
+- `site.github` — dated snapshot, not a live counter. For each owned repository, page through the default branch’s GitHub GraphQL `history` filtered by the account’s author ID. Deduplicate by commit OID, group `authoredDate` by Hong Kong calendar day, then find the longest consecutive run across repositories. Store only totals, dates and the ordered daily counts for that run. Each column beneath the cover links represents one day.
 - `site.projects` — `id`, `name`, `dates`, `status`, `description`, `detail`, `stack` (technology names), optional `featured` and `link` (public GitHub URL). Separate a subtitle with ` — `. Surround key phrases with `**` for emphasis in projects and experiences. Keep the `cyou` id for the lab.
 - `site.stack` — skill groups and their items.
 - `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.

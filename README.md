@@ -4,11 +4,11 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — “Who is Ec” and the rotating glyph globe fill the first screen. The pulsing “Currently” indicator shows the role and organisation from the first `site.experience` entry. Reduced motion keeps the indicator, globes and cells still.
+- **Cover** — a mint highlight sweeps across the role from the first `site.experience` entry. Reduced motion keeps the text, status dot, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard, with a measurable outcome and supporting examples. The remaining cards cover teaching, research and mobile development.
-- **Projects** — CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.
-- **CTF writeups** — competition results and Ec’s own notebook summaries only. Events without a personal note have no writeup link. Full solutions remain private.
+- **Projects** — all technology breakdowns stay visible. CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.
+- **CTF writeups** — competition results and expandable summaries of Ec’s own notes. Events without a personal note have no writeup link. Full solutions remain private.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
@@ -78,7 +78,7 @@ Edit competition results in `.ctf-results` and update the event count in the fig
 - `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
 - `site.projects` — one entry per project: `id`, `name`, `year`, `kind`, `summary`, `description`,
   `insight`, `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
-  `featured`. Exactly two entries are featured and they come first. The `cyou` id is required.
+  `featured`. Each `stack` maps a short label to a description of how the tools were used. Exactly two entries are featured and they come first. The `cyou` id is required.
 - `site.stack` — skill groups and their items.
 - `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
 - `site.contact` — heading, note and link list.

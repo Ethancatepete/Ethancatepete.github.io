@@ -94,45 +94,65 @@
           </dl>
         </div>
         <h3 class="kicker">My notebook · 08 entries</h3>
-        <ol class="ctf-index" aria-label="Writeups by date first recorded, newest first">
+        <p class="ctf-privacy">Open a title for a short account of what I studied. My full writeups and flags stay private.</p>
+        <ol class="ctf-index" aria-label="Personal notes, newest first">
           <li>
             <time datetime="2026-10-03">03 Oct 2026</time>
-            <div><h3>Hardshell 08</h3><p>The second Hardshell report covers program input, process memory and the kernel.</p></div>
+            <details><summary>Hardshell 08</summary>
+              <p>My second Hardshell report widens the picture from the program to the operating system. It covers the input the program receives, what lives in its process memory and where the kernel fits in.</p>
+              <p>A program can keep its own copy of data in memory while relying on the operating system to handle input and output.</p>
+            </details>
             <span>COMP4633 · Binary</span>
           </li>
           <li>
             <time datetime="2026-10-03">03 Oct 2026</time>
-            <div><h3>Hardshell 07</h3><p>The first Hardshell report pairs assembly notes with observations about memory and program output.</p></div>
+            <details><summary>Hardshell 07</summary>
+              <p>My first Hardshell report puts assembly, memory and program output side by side. They describe the same run at different levels: the instructions, the values the program holds and the result a user sees.</p>
+              <p>Hardshell 08 takes that comparison a step further by bringing in the operating system.</p>
+            </details>
             <span>COMP4633 · Binary</span>
           </li>
           <li>
             <time datetime="2026-05-09">09 May 2026</time>
-            <div><h3>COMP3633 notebook</h3><p>A running collection of short course notes, started in May and updated in June.</p></div>
+            <details><summary>COMP3633 notebook</summary>
+              <p>I started this notebook in May and kept adding short entries through June. Unlike the individual challenge reports, it brings several weeks of coursework together in one place.</p>
+            </details>
             <span>COMP3633 · Coursework</span>
           </li>
           <li>
             <time datetime="2026-04-13">13 Apr 2026</time>
-            <div><h3>Memory exercise</h3><p>Course notes on memory buffers, files and Python.</p></div>
+            <details><summary>Memory exercise</summary>
+              <p>This COMP3633 exercise connects Python file handling with memory buffers. A file is the persistent record; the buffer is the portion of that data a running program holds while it works.</p>
+            </details>
             <span>COMP3633 · Coursework</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <div><h3>bare2</h3><p>A follow-up to bare, with notes on the compiler and the program’s buffers.</p></div>
+            <details><summary>bare2</summary>
+              <p>In the follow-up to bare, my notes shift from the executable’s stack to the compiler’s treatment of buffers. The source describes the data a program needs, while the compiled program shows how that storage is represented at runtime.</p>
+            </details>
             <span>Firebird Training · Binary</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <div><h3>bare</h3><p>The first of two training notes on bare, covering the executable and its stack.</p></div>
+            <details><summary>bare</summary>
+              <p>The first of two Firebird training notes. I focused on the difference between an executable on disk and the stack a program uses while it runs. The executable stays the same while the stack changes with each function call.</p>
+            </details>
             <span>Firebird Training · Binary</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <div><h3>EchoWall</h3><p>A short training note on the EchoWall binary and process memory.</p></div>
+            <details><summary>EchoWall</summary>
+              <p>This Firebird training note is about process memory. The binary describes the program, but a running instance also has temporary state. That distinction connects EchoWall to my notes on bare and bare2.</p>
+            </details>
             <span>Firebird Training · Binary</span>
           </li>
           <li id="personal-blog">
             <time datetime="2026-01-13">13 Jan 2026</time>
-            <div><h3>Personal Blog</h3><p>A web challenge from UofTCTF. My notes cover HTTP, JavaScript and the blog server.</p></div>
+            <details open><summary>Personal Blog</summary>
+              <p>My UofTCTF web note looks at a blog from three perspectives: the JavaScript running in the browser, the HTTP conversation and the server handling the requests.</p>
+              <p>The useful distinction here is between what the page displays and what the server actually returns. JavaScript can change the first without changing the second.</p>
+            </details>
             <span>UofTCTF · Web</span>
           </li>
         </ol>

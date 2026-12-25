@@ -118,10 +118,14 @@
   border-top: 1px solid var(--line);
 }
 
-.ctf-index h3 {
+.ctf-privacy { grid-column: 1 / -1; color: var(--fg-muted); }
+.ctf-index summary {
+  cursor: pointer;
   font: 500 var(--step-1)/1.2 var(--font-display);
   letter-spacing: -0.02em;
 }
+.ctf-index summary::marker { color: var(--accent); font-size: .7em; }
+.ctf-index summary:is(:hover, :focus-visible) { color: var(--accent); }
 
 .ctf-index p {
   max-width: 57ch;
@@ -147,7 +151,7 @@
     gap: var(--s-3);
   }
 
-  .ctf-index li > div {
+  .ctf-index details {
     grid-column: 1 / -1;
     grid-row: 2;
   }

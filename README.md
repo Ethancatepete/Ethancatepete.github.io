@@ -7,14 +7,14 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 - **Cover** — a mint highlight sweeps across the role from the first `site.experience` entry. Reduced motion keeps the text, status dot, globes and cells still.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
 - **Experience** — the featured role follows the dashboard, with a measurable outcome and supporting examples. The remaining cards cover teaching, research and mobile development.
-- **Projects** — all technology breakdowns stay visible. CYOU and ToWin are expanded. The other projects have a Details button for implementation notes and outcomes.
+- **Selected Projects** — each title, date, short technical description and technology list is visible without expanding a row. Public projects link through their titles.
 - **CTF writeups** — competition results and expandable summaries of Ec’s own notes. Events without a personal note have no writeup link. Full solutions remain private.
 - **About and skills** — Ec’s CTF and AI safety interests and a compact index of skills.
 - **Lab** — an interactive 2D cellular automaton (Conway's Life by default) with presets, play/pause,
   step, clear, random seed, a speed slider and click/drag painting. It does not autoplay under reduced
   motion.
 - **Navigation** — a white ring expands from the click point, erasing the outgoing page inside its edge. Staggered rows of simulated Unix errors span the viewport and fade before the green glyphs dissolve into the destination. Keyboard navigation starts at the center; reduced motion uses native links.
-- **Scrolling** — content scrolls natively. A mint light tracks scroll position along each section divider. Reduced motion and browsers without view timelines use static dividers.
+- **Scrolling** — the footer’s Back to top link uses native `#top` navigation, bypassing the section transition. A mint light tracks scroll position along each section divider. Reduced motion and browsers without view timelines use static dividers.
 - **Terminal** — open the right-side panel with `>_` or backtick. The prompt tracks the visible section. Try `whoami`, `ls`, `pwd`, `cd lab`, `cd ~`, `history`, `help`, `clear` or `exit`. Tab completes a unique command or destination, arrow keys recall commands, Ctrl+L clears the screen and Escape closes the panel. No system shell runs.
 - **Pointer** — the system cursor stays unchanged. Mouse clicks emit a short ring of sparks unless reduced motion is enabled.
 
@@ -76,9 +76,7 @@ Edit competition results in `.ctf-results` and update the event count in the fig
 `js/data.js` exports the rest of the portfolio content as `site`:
 
 - `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
-- `site.projects` — one entry per project: `id`, `name`, `year`, `kind`, `summary`, `description`,
-  `insight`, `stack`, `status` (`active` | `archived` | `experiment`), `link` (GitHub URL or `null`) and
-  `featured`. Each `stack` maps a short label to a description of how the tools were used. Exactly two entries are featured and they come first. The `cyou` id is required.
+- `site.projects` — `id`, `name`, `dates`, `description`, `stack` (an array of technology names) and optional `link` (public GitHub URL). Surround key phrases with `**` for emphasis. Keep the `cyou` id for the lab.
 - `site.stack` — skill groups and their items.
 - `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
 - `site.contact` — heading, note and link list.
@@ -94,7 +92,7 @@ Project descriptions draw on repository material and Ec’s résumé. Keep priva
 - Fonts: IBM Plex Mono and Inter Tight via Google Fonts, with system monospace/sans fallbacks if the
   request fails.
 - Accessibility: one `h1`, a labelled `h2` per section, visible focus styles, ARIA state on the menu
-  and ledger rows, and `prefers-reduced-motion` handling (reveals
+  and `prefers-reduced-motion` handling (reveals
   shown immediately, rain static, lab not autoplaying, pointer effects off).
 
 ## Browser support

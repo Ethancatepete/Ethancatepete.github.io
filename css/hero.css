@@ -10,6 +10,7 @@
 .hero-lede { font-size: clamp(1.0625rem, 1.55vw, 1.25rem); line-height: 1.5; color: var(--fg-muted); }
 .hero-role {
   position: relative;
+  width: fit-content;
   padding-left: 1.1em;
   margin-bottom: .4rem;
   color: var(--fg);
@@ -55,6 +56,24 @@
     70%, 100% { box-shadow: 0 0 0 9px rgb(var(--accent-rgb) / 0); }
   }
   @keyframes caret-pulse { to { opacity: .18; } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-role::after {
+    content: '';
+    position: absolute;
+    inset: -1rem;
+    pointer-events: none;
+    background: radial-gradient(7rem 2rem at calc(var(--spot-x) + 1rem) calc(var(--spot-y) + 1rem), rgb(var(--accent-rgb) / .22), transparent);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .hero-role:hover::after { opacity: 1; }
+  .hero-role:hover .hero-job { animation: none; color: var(--accent); background: none; }
+  .hero-employer strong {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size .35s ease;
+  }
+  .hero-role:hover strong { background-size: 100% 1px; }
 }
 @media (max-width: 900px) {
   #hero { padding-bottom: calc(var(--rain-strip) + 32px); }

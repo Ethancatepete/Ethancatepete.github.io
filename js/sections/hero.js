@@ -87,15 +87,17 @@ export function init() {
 
   function trackPointer(event) {
     if (!spotlight.matches || event.pointerType === 'touch') return;
-    activeTile = event.target.closest('.tile');
+    activeTile = event.target.closest('.tile, .hero-role');
     pointerX = event.clientX;
     pointerY = event.clientY;
     positionGlow();
   }
 
-  overview.addEventListener('pointerover', trackPointer);
-  overview.addEventListener('pointermove', trackPointer);
-  overview.addEventListener('pointerleave', () => { activeTile = null; });
+  for (const area of [overview, root.querySelector('.hero-role')]) {
+    area.addEventListener('pointerover', trackPointer);
+    area.addEventListener('pointermove', trackPointer);
+    area.addEventListener('pointerleave', () => { activeTile = null; });
+  }
   window.addEventListener('scroll', positionGlow, { passive: true });
   window.addEventListener('resize', positionGlow);
   const clock = overview.querySelector('time');

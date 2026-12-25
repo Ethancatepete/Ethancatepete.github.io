@@ -36,14 +36,6 @@ html[data-theme="light"] :is(#matrix-rain, #panel-planet) { filter: brightness(.
 @media (max-width: 900px) {
   html[data-theme="light"] .cover { background: radial-gradient(ellipse 58% 24% at 50% 81%, #b5eddd70, transparent); }
 }
-.activity-heading a { color: var(--accent); }
-.github-activity { scroll-margin-top: calc(var(--nav-h) + 1rem); margin-top: var(--s-6); }
-.activity-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; justify-content: space-between; }
-.activity-heading a, .github-activity dt { font: .8rem/1.5 var(--font-mono); }
-.github-activity dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-block: var(--s-4); }
-.github-activity dl div { border-top: 1px solid var(--line); padding-top: var(--s-3); }
-.github-activity dd { color: var(--accent); margin: .2rem 0 0; font: 500 clamp(1.6rem, 3vw, 2.6rem)/1.2 var(--font-display); }
-.github-activity p { color: var(--fg-muted); font-size: .9rem; max-width: 78ch; }
 #overview { padding-block: var(--s-6); }
 @media (prefers-reduced-motion: no-preference) {
   #hero-title span { animation: caret-pulse 3s ease-in-out infinite alternate; }

@@ -68,23 +68,16 @@ export function init() {
       <a class="tile research" href="#projects">${art('model')}<strong>AI safety</strong><span>Code review study ↗</span></a>
       <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>
       <button type="button" class="tile console-tile" aria-controls="terminal"><strong>&gt;_</strong><span>Open terminal</span></button>
-      <a class="tile github" href="#github-activity"><strong>${github.commits.toLocaleString('en-US')} commits</strong><span>GitHub activity ↓</span></a>
+      <a class="tile github" href="${site.identity.links.github}" title="Default branches of ${github.repositories} owned repositories · ${github.snapshot} · Hong Kong time">
+        <span class="tile-label">GitHub ↗</span>
+        <strong>${github.commits.toLocaleString('en-US')} commits</strong>
+        <span>${github.activeDays} active days · ${github.repositories} repos</span>
+      </a>
       <a class="tile builds" href="#projects">
         <span><strong>${site.projects.length}</strong>Projects ↗</span>
         ${art('build')}
       </a>
-    </div>
-    <section class="wrap github-activity" id="github-activity" aria-labelledby="github-heading">
-      <div class="activity-heading">
-        <h3 id="github-heading" class="kicker">GitHub activity · ${github.snapshot}</h3>
-        <a href="${site.identity.links.github}">@${site.identity.handle} ↗</a>
-      </div>
-      <dl>
-        <div><dt>Days with commits</dt><dd>${github.activeDays}</dd></div>
-        <div><dt>Commits since ${site.identity.since}</dt><dd>${github.commits.toLocaleString('en-US')}</dd></div>
-      </dl>
-      <p>Based on my commits to the default branches of ${github.repositories} public and private repositories I own, using Hong Kong time.</p>
-    </section>`;
+    </div>`;
   overview.querySelector('.console-tile').addEventListener('click', () => document.querySelector('.nav__terminal').click());
   const spotlight = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
   let activeTile;

@@ -38,13 +38,13 @@ function buildArrow() {
   return arrow;
 }
 
-/* Stack reads as a quiet inline line, not a wall of chips. */
-function buildTags(stack) {
-  const list = el('ul', 'proj-tags');
-  list.setAttribute('aria-label', 'Stack');
-  const items = Array.isArray(stack) ? stack : [];
-  for (const item of items) {
-    list.append(el('li', 'proj-tag', item));
+function buildStack(stack) {
+  const list = el('dl', 'proj-stack');
+  list.setAttribute('aria-label', 'Technology stack');
+  for (const [layer, description] of Object.entries(stack)) {
+    const group = el('div');
+    group.append(el('dt', 'mono', layer), el('dd', '', description));
+    list.append(group);
   }
   return list;
 }
@@ -128,8 +128,7 @@ function renderProject(project, index) {
   body.id = bodyId;
   if (project.description) body.append(el('p', 'proj-row__desc', project.description));
   if (project.insight) body.append(el('p', 'proj-row__desc', project.insight));
-  body.append(buildTags(project.stack));
-  row.append(body);
+  row.append(body, buildStack(project.stack));
 
   if (!featured) {
     body.hidden = true;

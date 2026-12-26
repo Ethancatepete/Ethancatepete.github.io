@@ -61,11 +61,24 @@
   background: radial-gradient(ellipse at 50% 30%,#31654c55,transparent 44%),repeating-linear-gradient(1deg,#ffffff04 0 .1vmin,transparent .1vmin .5vmin),#080e0c;
 }
 .archive-keys {
-  position: absolute; width: 78%; height: 37%; left: 10%; top: 95%;
-  transform: translateZ(23vmin) rotateX(72deg) rotateZ(-5deg);
+  --thickness: 1.6vmin;
+  position: absolute; box-sizing: border-box; width: 78%; height: 37%; left: 11%; top: 110%;
+  transform-origin: top; transform-style: preserve-3d;
+  transform: translateY(calc(-1 * var(--thickness))) translateZ(11vmin) rotateX(90deg) rotateZ(-5deg);
   border: 1.3vmin solid #18221e; border-radius: 1vmin;
   background: repeating-linear-gradient(90deg,transparent 0 3vmin,#030706 3vmin 3.45vmin),repeating-linear-gradient(#4d6358,#1a2923 .35vmin 2.6vmin,#060b08 2.7vmin 3.35vmin);
-  box-shadow: 0 1.5vmin #050806,0 3vmin 3vmin #000;
+  box-shadow: inset 0 0 0 .4vmin #101a16, 0 0 2vmin #000b;
+}
+.archive-keys::before, .archive-keys::after {
+  content: ''; position: absolute; background: linear-gradient(#293932, #080f0c);
+}
+.archive-keys::before {
+  left: -1.3vmin; right: -1.3vmin; top: calc(100% + 1.3vmin); height: var(--thickness);
+  transform-origin: top; transform: rotateX(-90deg);
+}
+.archive-keys::after {
+  top: -1.3vmin; bottom: -1.3vmin; right: calc(100% + 1.3vmin); width: var(--thickness);
+  transform-origin: right; transform: rotateY(-90deg);
 }
 .archive-paper {
   position: absolute; width: 41vmin; aspect-ratio: .76; padding: 5vmin 4vmin; box-sizing: border-box;

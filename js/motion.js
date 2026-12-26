@@ -173,7 +173,7 @@ function initSectionNavigation(reduceQuery) {
   function openNote(note, animate) {
     const frame = document.createElement('iframe');
     frame.title = 'Notebook PDF reader';
-    frame.src = `${note.href}&v=single-crt`;
+    frame.src = `${note.href}&v=orbit-crt`;
     dialog.replaceChildren(frame);
     dialog.onclose = () => {
       dialog.querySelector('.archive-flight')?.remove();
@@ -229,7 +229,10 @@ function initSectionNavigation(reduceQuery) {
         pending = null;
         jump(target);
       });
-      if (overlay) pending = { overlay, frame: 0 };
+      if (overlay) {
+        overlay.classList.add('ctf-entry');
+        pending = { overlay, frame: 0 };
+      }
       return;
     }
 

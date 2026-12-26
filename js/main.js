@@ -3,7 +3,7 @@ import { init as initHero } from './sections/hero.js?v=refine';
 import { init as initProjects } from './sections/projects.js?v=refine';
 import { init as initLab } from './sections/lab.js?v=refine';
 import { init as initShell } from './shell.js?v=refine';
-import { initMotion } from './motion.js?v=refine';
+import { initMotion } from './motion.js?v=ctf-wake';
 
 const steps = [
   ['hero', initHero],

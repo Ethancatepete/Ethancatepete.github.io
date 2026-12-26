@@ -7,7 +7,6 @@
   animation: archive-fade var(--duration) both;
 }
 .archive-flight.returning { --duration: 6.4s; }
-.returning .archive-wake { box-sizing: content-box; }
 .returning { animation-name: archive-return; }
 @keyframes archive-return { 0%,93% { opacity: 1; } 100% { opacity: 0; } }
 .archive-flight::after {
@@ -81,8 +80,17 @@
 }
 .returning .archive-paper { animation: archive-paper 3.3s reverse both; }
 .archive-wake { display: none; }
-.returning .archive-code { animation: archive-signal var(--duration) both; }
-.returning .archive-wake {
+.archive-flight.ctf-entry { --duration: 6.4s; }
+.ctf-entry .archive-camera { animation-name: ctf-pull; }
+@keyframes ctf-pull {
+  0% { transform: scale(7) translateY(4%); }
+  16% { transform: scale(1.45) translateY(4%); }
+  70% { transform: scale(1.1) translateY(2%) rotateY(4deg); }
+  100% { transform: scale(.8) translateY(-10%) rotateY(16deg) rotateX(-9deg); }
+}
+:is(.ctf-entry, .returning) .archive-code { animation: archive-signal var(--duration) both; }
+:is(.ctf-entry, .returning) .archive-wake {
+  box-sizing: content-box;
   display: block; position: absolute; overflow: hidden; white-space: nowrap;
   font: 500 5.4vmin/1.4 monospace; color: #c0ffd8; text-shadow: 0 0 .75vmin #18fc75;
   left: calc(50% - 6.5ch); border-right: .54ch solid;

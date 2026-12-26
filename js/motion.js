@@ -232,7 +232,10 @@ function initSectionNavigation(reduceQuery) {
         pending = null;
         jump(target);
       });
-      if (overlay) pending = { overlay, frame: 0 };
+      if (overlay) {
+        overlay.classList.add('ctf-entry');
+        pending = { overlay, frame: 0 };
+      }
       return;
     }
 

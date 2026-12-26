@@ -1,5 +1,84 @@
+import { site } from '../data.js?v=signature';
+
+const toolkit = [
+  ['Python', 'Rust', 'TypeScript', 'Go', 'JavaScript'],
+  ['React', 'Flutter', 'Next.js', 'PyTorch', 'FastAPI'],
+  ['Docker', 'PostgreSQL', 'Redis', 'MongoDB', 'Linux'],
+];
+
+function iconLane(names) {
+  const icons = names.map(name => {
+    const file = name.toLowerCase().replace('.', '');
+    return `<img src="./assets/devicon/${file}.svg" alt="${name}" title="${name}" width="44" height="44">`;
+  }).join('');
+  return `<span class="tool-lane"><span>${icons}</span><span aria-hidden="true">${icons}</span></span>`;
+}
+
 export function init() {
+  const root = document.getElementById('hero');
+  if (!root || root.dataset.heroReady === 'true') return;
+  root.dataset.heroReady = 'true';
+  root.setAttribute('aria-labelledby', 'hero-title');
+  const { github } = site;
+  root.innerHTML = `
+    <div class="wrap hero-inner">
+      <h1 id="hero-title">Who is <strong>Ec</strong><span aria-hidden="true">_</span></h1>
+      <div class="hero-lede">
+        <p class="hero-role">
+          <span class="hero-job">${site.experience[0].role}</span> <span class="hero-employer">at <strong>${site.experience[0].organisation}</strong></span>
+        </p>
+        <p>CTF player interested in AI safety and security.</p>
+        <a href="https://github.com/${site.identity.handle}">@${site.identity.handle}</a>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn--solid" data-magnetic href="#experience">Experience</a>
+        <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
+        <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
+      </div>
+      <div class="hero-trail" aria-hidden="true"></div>
+    </div>`;
+
   const overview = document.getElementById('overview');
+  const art = id => `<svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#${id}"></use></svg>`;
+  overview.innerHTML = `
+    <div class="wrap dashboard">
+      <div class="tile intro">
+        <h2 id="overview-title">Meet <span>Ec</span></h2>
+      </div>
+      <a class="tile planet" href="#about" aria-label="About Ec">
+        <canvas id="panel-planet" aria-hidden="true"></canvas>
+        <span class="tile-label">@${site.identity.handle}</span><span class="planet-caption">About me ↗</span>
+      </a>
+      <div class="tile panel-dock">
+        <a href="#projects">Projects</a><a href="#ctf">CTF writeups</a><a href="#contact">Contact</a>
+      </div>
+      <a class="tile score" href="#ctf">
+        ${art('cup')}<strong>3rd of 398</strong><span>JerseyCTF VI · 2026</span>
+      </a>
+      <a class="tile team" href="#about">
+        ${art('bird')}<strong>Firebird</strong><span>HKUST CTF Team</span>
+      </a>
+      <a class="tile skills" href="#stack">
+        <span class="tile-label">Toolkit ↗</span>
+        <span class="tool-grid">${toolkit.map(iconLane).join('')}</span>
+      </a>
+      <div class="tile clock">${art('city')}<time></time><span>Hong Kong · UTC+8</span></div>
+      <a class="tile teaching" href="#experience"><strong>1,000+</strong><span>CTF students</span></a>
+      <a class="tile notebook" href="#ctf">${art('notes')}<strong>${document.querySelectorAll('.ctf-index li').length} challenge notes</strong></a>
+      <a class="tile research" href="#projects">${art('model')}<strong>AI safety</strong><span>Code review study ↗</span></a>
+      <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>
+      <button type="button" class="tile console-tile" aria-controls="terminal"><strong>&gt;_</strong><span>Open terminal</span></button>
+      <a class="tile github" href="${site.identity.links.github}" title="Default branches of ${github.repositories} owned repositories · ${github.snapshot} · Hong Kong time">
+        <span class="tile-label">GitHub ↗</span>
+        <strong>${github.commits.toLocaleString('en-US')} commits</strong>
+        <span>${github.activeDays} active days · ${github.repositories} repos</span>
+      </a>
+      <a class="tile builds" href="#projects">
+        <span><strong>${site.projects.length}</strong>Projects ↗</span>
+        ${art('build')}
+      </a>
+    </div>`;
+  overview.querySelector('.console-tile').addEventListener('click', () => document.querySelector('.nav__terminal').click());
   const spotlight = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
   let activeTile;
   let pointerX, pointerY;

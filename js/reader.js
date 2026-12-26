@@ -1,8 +1,7 @@
 import { enterArchive } from './archive-transition.js?v=single-crt';
 
 const links = [...document.querySelectorAll('nav a')];
-const files = links.map(link => link.pathname.split('/').pop().replace(/\.pdf$/, ''));
-links.forEach((link, i) => { link.href = `?note=${files[i]}`; });
+const files = links.map(link => new URL(link.href).searchParams.get('note'));
 const input = document.querySelector('#command');
 const log = document.querySelector('#log');
 const direct = document.querySelector('#direct');

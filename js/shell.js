@@ -3,6 +3,7 @@
 // Owns theme state: dark by default, overridden only by a stored choice
 // in localStorage["ec-theme"]. The OS colour-scheme preference is ignored.
 
+import { site } from './data.js';
 import { initTerminal } from './terminal.js';
 
 const THEME_KEY = 'ec-theme';
@@ -78,8 +79,8 @@ function renderNav() {
   if (!nav) return null;
 
   const links = Array.from(document.querySelectorAll('#main [data-section]:not(#hero)'));
-  const listItems = links.map(({ id, dataset }) =>
-    `<li><a class="nav__link" href="#${id}">${dataset.label}</a></li>`
+  const listItems = links.map(({ id, dataset }, i) =>
+    `<li><a class="nav__link" href="#${id}" style="--station:${i}">${dataset.label}</a></li>`
   ).join('');
 
   const panelItems = links.map(({ id, dataset }) =>
@@ -93,7 +94,10 @@ function renderNav() {
         <span class="nav__brand-mark" aria-hidden="true">Ec</span>
       </a>
       <nav class="nav__primary" aria-label="Primary">
-        <ul class="nav__list">${listItems}</ul>
+        <svg class="nav__orbit" viewBox="0 0 700 20" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 18 Q350 -10 700 18" fill="none" stroke="currentColor"/>
+        </svg>
+        <ul class="nav__list" style="--stations:${links.length}">${listItems}</ul>
       </nav>
       <span class="nav__location" aria-hidden="true"></span>
       <div class="nav__actions">
@@ -187,9 +191,38 @@ function renderNav() {
   return nav;
 }
 
+/* ---------- Footer ---------- */
+
+function renderFooter() {
+  const footer = document.getElementById('site-footer');
+  if (!footer) return;
+
+  const github =
+    (site && site.identity && site.identity.links && site.identity.links.github) ||
+    'https://github.com/Ethancatepete';
+  const source = 'https://github.com/Ethancatepete/Ethancatepete.github.io';
+  const year = new Date().getFullYear();
+
+  footer.innerHTML = `
+    <div class="wrap footer__row">
+        <nav class="footer__links" aria-label="Elsewhere">
+          <a class="footer__link" data-footer-github href="${github}" target="_blank" rel="noopener noreferrer">GitHub <span class="footer__arrow" aria-hidden="true">↗</span></a>
+          <a class="footer__link" href="${source}" target="_blank" rel="noopener noreferrer">Source <span class="footer__arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="footer__meta">
+          <a class="footer__link" href="#top">Back to top ↑</a>
+          <p>© ${year} @Ethancatepete</p>
+        </div>
+    </div>`;
+
+  const ghLink = footer.querySelector('[data-footer-github]');
+  if (ghLink) ghLink.setAttribute('href', github);
+}
+
 /* Track the section just below the fixed header. */
 function initScroll(nav) {
   const sections = [...document.querySelectorAll('#main [data-section]')];
+  const route = nav.querySelector('.nav__list');
   const locationLabel = nav.querySelector('.nav__location');
   const links = nav.querySelectorAll('.nav__link, .nav__panel-link');
   let current = -1;
@@ -209,6 +242,7 @@ function initScroll(nav) {
     current = index;
     const { id, dataset } = sections[index];
     locationLabel.textContent = `${dataset.index} / ${dataset.label}`;
+    route.style.setProperty('--active', index - 1);
     for (const link of links) {
       if (link.hash === `#${id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -234,6 +268,6 @@ export function init() {
 
   const nav = renderNav();
   initTheme();
-  document.querySelector('.footer__meta p').textContent = `© ${new Date().getFullYear()} @Ethancatepete`;
+  renderFooter();
   if (nav) initScroll(nav);
 }

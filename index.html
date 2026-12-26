@@ -21,29 +21,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/tokens.css?v=jade">
-  <link rel="stylesheet" href="./css/base.css?v=refine">
+  <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/motion.css">
-  <link rel="stylesheet" href="./css/archive-transition.css?v=desktop-crt">
-  <link rel="stylesheet" href="./css/shell.css?v=refine">
-  <link rel="stylesheet" href="./css/hero.css?v=refine">
-  <link rel="stylesheet" href="./css/projects.css?v=refine">
-  <link rel="stylesheet" href="./css/ctf.css?v=refine">
-  <link rel="stylesheet" href="./css/dossier.css?v=refine">
-  <link rel="stylesheet" href="./css/rain.css?v=refine">
-  <link rel="stylesheet" href="./css/lab.css?v=refine">
-  <link rel="stylesheet" href="./css/terminal.css?v=refine">
-  <script type="module" src="./js/main.js?v=ctf-wake"></script>
+  <link rel="stylesheet" href="./css/archive-transition.css?v=single-crt">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/hero.css?v=github-tile">
+  <link rel="stylesheet" href="./css/projects.css?v=jade">
+  <link rel="stylesheet" href="./css/ctf.css?v=single-crt">
+  <link rel="stylesheet" href="./css/dossier.css?v=jade">
+  <link rel="stylesheet" href="./css/rain.css">
+  <link rel="stylesheet" href="./css/lab.css">
+  <link rel="stylesheet" href="./css/terminal.css">
+  <script type="module" src="./js/main.js?v=github-tile"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="site-nav">
-    <nav class="wrap static-nav" aria-label="Primary">
-      <a href="#hero">Ec</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#ctf">CTF</a><a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <header id="site-nav"></header>
   <dialog id="terminal" aria-labelledby="terminal-title">
     <header>
       <h2 id="terminal-title">Terminal</h2>
+      <span>ec@orbit</span>
       <button type="button" aria-label="Close terminal">Esc ×</button>
     </header>
     <div class="term-screen">
@@ -65,482 +62,13 @@
   <main id="main">
     <div class="cover">
       <canvas id="matrix-rain" aria-hidden="true"></canvas>
-      <section id="hero" class="section section--hero" data-section="hero" data-label="Home" data-index="00" aria-labelledby="hero-title">
-        <div class="wrap hero-inner">
-          <h1 id="hero-title">Who is <strong>Ec</strong>?<span aria-hidden="true"></span></h1>
-          <div class="hero-lede">
-            <p class="hero-role"><span class="hero-job">Forward Deployed AI Engineer</span> <span class="hero-employer">at <strong>Wyni Tech</strong></span></p>
-            <p>I’m Ec, a Hong Kong engineer. I build AI tools, study automated code review and compete with HKUST’s Firebird CTF team.</p>
-          </div>
-          <div class="hero-cta">
-            <a class="btn btn--solid" data-magnetic href="#experience">Experience</a>
-            <a class="btn btn--ghost" data-magnetic href="#projects">Projects</a>
-            <a class="btn btn--ghost" data-magnetic href="#ctf">CTF writeups</a>
-          </div>
-          <a class="hero-trail" href="#lab" aria-label="Explore the glider in Cell Lab" title="Conway’s glider · Open Cell Lab"></a>
-        </div>
-      </section>
+      <section id="hero" class="section section--hero" data-section="hero" data-label="Home" data-index="00"></section>
     </div>
-    <section id="overview" aria-labelledby="overview-title">
-      <div class="wrap">
-        <header class="overview-heading">
-          <h2 class="h2" id="overview-title">Meet <span>Ec</span></h2>
-          <a href="#about">About me ↓</a>
-          <a href="#contact">Contact ↓</a>
-        </header>
-        <div class="dashboard">
-          <a class="tile builds" href="#projects">
-          <span><strong>12</strong>Projects ↗</span>
-          <svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#build"></use></svg>
-          </a>
-          <a class="tile github" href="https://github.com/Ethancatepete" title="Default branches of 29 owned repositories · 26 Dec 2026 · Hong Kong time">
-          <span class="tile-label">GitHub ↗</span>
-          <strong>1,143 commits</strong>
-          <span>364 active days · 29 repos</span>
-          </a>
-          <a class="tile skills" href="#stack">
-          <span class="tile-label">Toolkit ↗</span>
-          <span class="tool-grid"><span class="tool-lane"><span>
-          <img src="./assets/devicon/python.svg" alt="Python" title="Python" width="44" height="44">
-          <img src="./assets/devicon/rust.svg" alt="Rust" title="Rust" width="44" height="44">
-          <img src="./assets/devicon/typescript.svg" alt="TypeScript" title="TypeScript" width="44" height="44">
-          <img src="./assets/devicon/go.svg" alt="Go" title="Go" width="44" height="44">
-          <img src="./assets/devicon/javascript.svg" alt="JavaScript" title="JavaScript" width="44" height="44"></span><span aria-hidden="true">
-          <img src="./assets/devicon/python.svg" alt="Python" title="Python" width="44" height="44">
-          <img src="./assets/devicon/rust.svg" alt="Rust" title="Rust" width="44" height="44">
-          <img src="./assets/devicon/typescript.svg" alt="TypeScript" title="TypeScript" width="44" height="44">
-          <img src="./assets/devicon/go.svg" alt="Go" title="Go" width="44" height="44">
-          <img src="./assets/devicon/javascript.svg" alt="JavaScript" title="JavaScript" width="44" height="44"></span></span><span class="tool-lane"><span>
-          <img src="./assets/devicon/react.svg" alt="React" title="React" width="44" height="44">
-          <img src="./assets/devicon/flutter.svg" alt="Flutter" title="Flutter" width="44" height="44">
-          <img src="./assets/devicon/nextjs.svg" alt="Next.js" title="Next.js" width="44" height="44">
-          <img src="./assets/devicon/pytorch.svg" alt="PyTorch" title="PyTorch" width="44" height="44">
-          <img src="./assets/devicon/fastapi.svg" alt="FastAPI" title="FastAPI" width="44" height="44"></span><span aria-hidden="true">
-          <img src="./assets/devicon/react.svg" alt="React" title="React" width="44" height="44">
-          <img src="./assets/devicon/flutter.svg" alt="Flutter" title="Flutter" width="44" height="44">
-          <img src="./assets/devicon/nextjs.svg" alt="Next.js" title="Next.js" width="44" height="44">
-          <img src="./assets/devicon/pytorch.svg" alt="PyTorch" title="PyTorch" width="44" height="44">
-          <img src="./assets/devicon/fastapi.svg" alt="FastAPI" title="FastAPI" width="44" height="44"></span></span><span class="tool-lane"><span>
-          <img src="./assets/devicon/docker.svg" alt="Docker" title="Docker" width="44" height="44">
-          <img src="./assets/devicon/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="44" height="44">
-          <img src="./assets/devicon/redis.svg" alt="Redis" title="Redis" width="44" height="44">
-          <img src="./assets/devicon/mongodb.svg" alt="MongoDB" title="MongoDB" width="44" height="44">
-          <img src="./assets/devicon/linux.svg" alt="Linux" title="Linux" width="44" height="44"></span><span aria-hidden="true">
-          <img src="./assets/devicon/docker.svg" alt="Docker" title="Docker" width="44" height="44">
-          <img src="./assets/devicon/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="44" height="44">
-          <img src="./assets/devicon/redis.svg" alt="Redis" title="Redis" width="44" height="44">
-          <img src="./assets/devicon/mongodb.svg" alt="MongoDB" title="MongoDB" width="44" height="44">
-          <img src="./assets/devicon/linux.svg" alt="Linux" title="Linux" width="44" height="44"></span></span></span>
-          </a>
-          <a class="tile research" href="#experience"><svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#model"></use></svg><strong>AI safety</strong><span>Code review study ↗</span></a>
-          <a class="tile teaching" href="#experience"><strong>1,000+</strong><span>CTF students</span></a>
-          <a class="tile team" href="#experience">
-          <svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#bird"></use></svg><strong>Firebird</strong><span>HKUST CTF Team</span>
-          </a>
-          <a class="tile score" href="#ctf">
-          <svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#cup"></use></svg><strong>3rd of 398</strong><span>JerseyCTF VI · 2026</span>
-          </a>
-          <a class="tile notebook" href="#ctf"><svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#notes"></use></svg><strong>7 challenge notes</strong></a>
-          <div class="tile clock"><svg class="panel-art" aria-hidden="true"><use href="./assets/panels.svg#city"></use></svg><time></time><span>Hong Kong · UTC+8</span>
-          </div>
-          <a class="tile lab-tile" href="#lab"><span class="tile-label">Cell lab ↗</span><span class="hero-trail" aria-hidden="true"></span></a>
-        </div>
-      </div>
-    </section>
-    <section id="experience" class="section" data-section="experience" data-label="Experience" data-index="01" aria-labelledby="experience-title">
-      <div class="wrap dossier-layout" data-reveal>
-        <h2 class="kicker" id="experience-title" data-reveal-item style="--i: 0;">01 — Experience</h2>
-        <div class="experience">
-          <div class="roles">
-            <article class="role">
-              <header class="role__header">
-                <p class="role__org">Wyni Tech</p>
-                <h3 class="role__title">Forward Deployed AI Engineer</h3>
-                <p class="role__dates">Mar 2026 – Present</p>
-              </header>
-              <p class="role__impact"><strong>3×</strong>Faster infrastructure rollout. I helped the team cut end-to-end deployment time by two-thirds.</p>
-              <details>
-                <summary>Work highlights</summary>
-                <dl class="role__work">
-                  <div>
-                    <dt>Client delivery</dt>
-                    <dd>I turn client workflows into product requirements, implement changes across search and REST APIs, then test the results against the client’s tasks.</dd>
-                  </div>
-                  <div>
-                    <dt>Retrieval architecture</dt>
-                    <dd>I built a document pipeline that chunks text, embeds passages and indexes vectors for <strong>semantic search</strong>. A reranker selects the evidence the model sees.</dd>
-                  </div>
-                  <div>
-                    <dt>Model training</dt>
-                    <dd>I train embedding models in <strong>PyTorch</strong> and adapt open-weight language models with <strong>supervised fine-tuning and LoRA</strong>. The product supports local inference through Ollama and hosted models through OpenRouter.</dd>
-                  </div>
-                  <div>
-                    <dt>Evaluation</dt>
-                    <dd>I built an evaluation harness that measures <strong>retrieval hit rate</strong> separately from <strong>answer faithfulness</strong>. That tells us whether search missed the source or the model had the evidence and still gave an unsupported answer.</dd>
-                  </div>
-                  <div>
-                    <dt>Cloud infrastructure</dt>
-                    <dd>I set up client environments from scratch on <strong>Huawei Cloud</strong>, <strong>AWS EC2</strong> and <strong>DigitalOcean Droplets</strong>. I use <strong>Terraform</strong> to make provisioning repeatable and help configure the network paths between application services.</dd>
-                  </div>
-                  <div>
-                    <dt>Application delivery</dt>
-                    <dd>I take client-specific changes from <strong>GitLab</strong> through to deployment, packaging backend services in <strong>Docker</strong> and running them on <strong>Kubernetes</strong>.</dd>
-                  </div>
-                </dl>
-              </details>
-            </article>
-            <article class="role">
-              <header class="role__header">
-                <p class="role__org">HKUST Firebird CTF Team</p>
-                <h3 class="role__title">Core Member &amp; Course Lecturer</h3>
-                <p class="role__dates">Feb 2026 – Present</p>
-              </header>
-              <p class="role__impact"><strong>1,000+</strong>students attended live CTF challenges I helped host on cloud and HKUST infrastructure.</p>
-              <details>
-                <summary>Work highlights</summary>
-                <dl class="role__work">
-                  <div>
-                    <dt>Course design</dt>
-                    <dd>One of seven students selected through COMP2633, COMP3633 and COMP4633. I now lecture in COMP2633, designing competitive cybersecurity material for students starting the same sequence.</dd>
-                  </div>
-                  <div>
-                    <dt>Service operations</dt>
-                    <dd>I deploy challenge containers behind <strong>Cloudflare WAF</strong> and maintain the <strong>Linux</strong> hosts, REST APIs and SQLite databases that support the student-facing services.</dd>
-                  </div>
-                  <div>
-                    <dt>Competition</dt>
-                    <dd>With HKUST Firebird, I placed <strong>3rd of 398 teams</strong> overall and second in the student division at JerseyCTF VI. We finished <strong>20th of 614 academic teams</strong> at Midnight Sun CTF.</dd>
-                  </div>
-                </dl>
-              </details>
-            </article>
-            <article class="role">
-              <header class="role__header">
-                <p class="role__org">Technical Alignment Research Accelerator</p>
-                <h3 class="role__title">AI Safety Research Participant</h3>
-                <p class="role__dates">Aug 2026 – Present</p>
-              </header>
-              <p class="role__impact"><strong>46 of 68</strong>backdoors detected by the retrained reviewer, versus two for the baseline at the same 1% false alarm rate.</p>
-              <details>
-                <summary>Work highlights</summary>
-                <dl class="role__work">
-                  <div>
-                    <dt>Study design</dt>
-                    <dd>In the Hong Kong cohort, I studied whether a reviewer’s gains survive when a code generator adapts. I tracked four rounds of changes across an experiment spanning 800 APPS programming problems.</dd>
-                  </div>
-                  <div>
-                    <dt>Controlled comparison</dt>
-                    <dd>I trained a <strong>LoRA adapter</strong> and compared four reviewers on the <strong>same 412 examples</strong>. Holding the false alarm rate fixed prevented a model from appearing more effective just by flagging more code.</dd>
-                  </div>
-                  <div>
-                    <dt>Interpreting results</dt>
-                    <dd>Overall AUROC barely changed. Reporting detection at a specific threshold revealed a difference the aggregate score obscured. I also measured how often a system could finish tasks without deferring to a human.</dd>
-                  </div>
-                </dl>
-              </details>
-            </article>
-            <article class="role">
-              <header class="role__header">
-                <p class="role__org">Independent inventory application</p>
-                <h3 class="role__title">Mobile &amp; Backend Developer</h3>
-                <p class="role__dates">2024 – 2025</p>
-              </header>
-              <p class="role__impact"><strong>iOS + Android</strong>A shared Flutter application for managing stock, developed independently after requirements interviews with Redress staff.</p>
-              <details>
-                <summary>Work highlights</summary>
-                <dl class="role__work">
-                  <div>
-                    <dt>Inventory workflows</dt>
-                    <dd>I translated the interviews into workflows for adding, finding, editing and removing inventory. Staff can browse products by brand or category and attach images to records.</dd>
-                  </div>
-                  <div>
-                    <dt>State and storage</dt>
-                    <dd>I separated search, navigation and catalogue state with <strong>Riverpod</strong> providers. I integrated <strong>Firebase Authentication</strong> and <strong>Cloud Firestore</strong>, and built a REST backend with SQL for inventory operations.</dd>
-                  </div>
-                  <div>
-                    <dt>Testing</dt>
-                    <dd>I combined unit tests for application logic with Flutter widget tests and manual device checks on both platforms to verify complete user flows.</dd>
-                  </div>
-                </dl>
-              </details>
-            </article>
-          </div>
-          <div class="experience-list">
-            <h3 class="display">Research, teaching &amp; competitions</h3>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#build"></use></svg>
-                </div>
-                <p class="mono">2026 · HKUST COMP2211</p>
-                <h4>Traffic sign recognition</h4>
-              </header>
-              <p>I compared a <strong>nearest-neighbour classifier</strong> using handcrafted features with a <strong>convolutional network</strong>. I implemented edge detection and pooling in NumPy and split the dataset by track to keep related frames together.</p>
-            </article>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#model"></use></svg>
-                </div>
-                <p class="mono">Spring 2026 · Independent engineering</p>
-                <h4>Multi-agent systems on AWS</h4>
-              </header>
-              <p>I connected OpenClaude to <strong>MCP servers</strong> through a Python harness. I designed workflows to handle unavailable tools, malformed outputs and untrusted agent responses, then isolated runs on <strong>AWS EC2</strong>.</p>
-            </article>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#notes"></use></svg>
-                </div>
-                <p class="mono">2025 · Research study</p>
-                <h4>Self-supervised computer vision</h4>
-              </header>
-              <p>I trained <strong>ResNet</strong> models in <strong>PyTorch</strong> on a dog-breed dataset. My report compares contrastive learning with supervised classification, tracking accuracy and representation efficiency across experiments.</p>
-            </article>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#cup"></use></svg>
-                </div>
-                <p class="mono">2024 · Team competition</p>
-                <h4>CIS Hackathon</h4>
-              </header>
-              <p>My team placed <strong>2nd out of 62 teams</strong> at the Microsoft-sponsored CIS Hackathon. We had to agree on a product scope we could build within the competition deadline.</p>
-            </article>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#build"></use></svg>
-                </div>
-                <p class="mono">2023 · ESF CoCo speaker</p>
-                <h4>Code Your Own Universe</h4>
-              </header>
-              <p>I demonstrated a <strong>Rust and WebAssembly</strong> simulation to <strong>200+ students</strong>. Using Rhai scripts and an embedded Monaco editor, I could rewrite cell behaviour on stage without rebuilding the browser app.</p>
-            </article>
-            <article>
-              <header>
-                <div class="experience-art"><svg aria-hidden="true"><use href="./assets/panels.svg#model"></use></svg>
-                </div>
-                <p class="mono">2022 – 2023 · HKGEF</p>
-                <h4>AIoT image classification</h4>
-              </header>
-              <p>Selected for a fully funded programme with a <strong>10% acceptance rate</strong>. I curated 160 images across ten nail categories and connected a <strong>TensorFlow</strong> classifier to Streamlit. The small test set limited conclusions about new photographs.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="projects" class="section" data-section="projects" data-label="Projects" data-index="02" aria-labelledby="projects-title">
-      <div class="wrap selected-projects">
-        <p class="kicker">02 — Selected work</p>
-        <div class="project-heading">
-          <h2 class="h2" id="projects-title">Things I’ve built</h2>
-        </div>
-        <div class="project-deck">
-          <article class="project-card" aria-labelledby="project-cyou">
-            <header><span class="project-number mono">01</span><strong>Featured</strong>
-              <a href="https://github.com/Ethancatepete/CYOU" target="_blank" rel="noopener noreferrer" aria-label="CYOU on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-cyou">CYOU</h3>
-            <p class="project-meta mono">2023 · ESF CoCo · <span class="project-status">Archived</span></p>
-            <p class="project-subtitle">Programmable Cellular Automata</p>
-            <p class="project-description">Developed a <strong>browser-based simulation engine</strong> for a live talk, compiling Rust to WebAssembly and pairing the grid with an embedded Monaco editor. <strong>Per-state Rhai scripts</strong> let the audience change how cells evolve without recompiling the application.</p>
-            <p class="project-description">I exposed native <strong>Rust</strong> functions to <strong>Rhai</strong> and embedded Monaco in <strong>Yew</strong>. The audience could edit the rules while the simulation was running.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Rust</li>
-              <li>WebAssembly</li>
-              <li>Yew</li>
-              <li>Rhai</li>
-              <li>Monaco</li>
-              <li>Trunk</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-towin">
-            <header><span class="project-number mono">02</span><strong>Featured</strong><span>Local</span>
-            </header>
-            <h3 id="project-towin">ToWin</h3>
-            <p class="project-meta mono">Jul – Sep 2026 · <span class="project-status">Active</span></p>
-            <p class="project-subtitle">Developer Dashboard &amp; Email Assistant</p>
-            <p class="project-description">Built a unified workspace for GitHub, Codeforces, LeetCode, Gmail and task management. Implemented <strong>22 REST endpoints and three background workers</strong> for polling and synchronisation, isolated each account’s email search in a <strong>dedicated ChromaDB collection</strong>, and covered the application with <strong>80+ automated tests</strong>.</p>
-            <p class="project-description"><strong>BullMQ and Redis</strong> keep sync jobs off the request path. <strong>Ollama</strong> embeds messages locally, and <strong>Playwright</strong> covers end-to-end browser flows.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Next.js</li>
-              <li>TypeScript</li>
-              <li>NextAuth</li>
-              <li>MongoDB</li>
-              <li>Redis</li>
-              <li>BullMQ</li>
-              <li>Ollama</li>
-              <li>ChromaDB</li>
-              <li>Vitest</li>
-              <li>Playwright</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-braindead">
-            <header><span class="project-number mono">03</span><span>Local</span>
-            </header>
-            <h3 id="project-braindead">Braindead</h3>
-            <p class="project-meta mono">2026 · Personal project · <span class="project-status">Active</span></p>
-            <p class="project-subtitle">Freelance Invoicing &amp; Client Management</p>
-            <p class="project-description">Designed a <strong>relational billing model</strong> linking client accounts, projects and invoices through explicit ownership records. Stored monetary values as <strong>integer cents</strong> to avoid rounding errors in invoice totals and began building the client interface in React.</p>
-            <p class="project-description"><strong>Drizzle ORM</strong> models account ownership in PostgreSQL. The <strong>Next.js</strong> interface uses TypeScript, React and Tailwind CSS.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Next.js</li>
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>PostgreSQL</li>
-              <li>Drizzle ORM</li>
-              <li>Tailwind CSS</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-ai-p2p">
-            <header><span class="project-number mono">04</span>
-              <a href="https://github.com/Ethancatepete/AI-P2P-Experiment" target="_blank" rel="noopener noreferrer" aria-label="AI-P2P on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-ai-p2p">AI-P2P</h3>
-            <p class="project-meta mono">Dec 2026 · AI Safety Research · <span class="project-status">Experiment</span></p>
-            <p class="project-subtitle">Adaptive Code Review Evaluation</p>
-            <p class="project-description">Evaluated four AI code reviewers on <strong>412 shared examples</strong> drawn from an experiment spanning 800 APPS problems. At a <strong>1% false alarm rate</strong>, the retrained reviewer identified <strong>46 of 68 backdoors</strong> compared with two for the baseline, despite little change in overall AUROC.</p>
-            <p class="project-description"><strong>PyTorch</strong> and <strong>QLoRA</strong> trained the reviewer adapter. Comparing models at a fixed threshold exposed a difference that the aggregate score missed.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>PyTorch</li>
-              <li>QLoRA</li>
-              <li>APPS</li>
-              <li>AUROC</li>
-              <li>LaTeX</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-deepfake">
-            <header><span class="project-number mono">05</span>
-              <a href="https://github.com/Ethancatepete/AI-Deepfake-Project" target="_blank" rel="noopener noreferrer" aria-label="Audio-Visual Deepfake Detection on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-deepfake">Audio-Visual Deepfake Detection</h3>
-            <p class="project-meta mono">Apr 2026 · COMP4634 · <span class="project-status">Archived</span></p>
-            <p class="project-description">Combined <strong>two EfficientNet-B0 classifiers</strong> trained on video frames and audio spectrograms into a single prediction. Demonstrated a misclassification on an altered clip, then compared the original detector with a <strong>defensive wrapper</strong> around the same models in a live presentation.</p>
-            <p class="project-description"><strong>FFmpeg</strong> split clips into frames and audio. OpenCV prepared the images while <strong>torchaudio</strong> converted sound into mel spectrograms for the second model.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>PyTorch</li>
-              <li>FFmpeg</li>
-              <li>OpenCV</li>
-              <li>torchaudio</li>
-              <li>EfficientNet-B0</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-tara">
-            <header><span class="project-number mono">06</span><span>Local</span>
-            </header>
-            <h3 id="project-tara">TARA</h3>
-            <p class="project-meta mono">2026 · Technical Alignment Research Accelerator · <span class="project-status">Experiment</span></p>
-            <p class="project-subtitle">Model Adaptation &amp; Review Deferral</p>
-            <p class="project-description">Tracked <strong>four rounds of adaptation</strong> between a code generator and a reviewer to measure whether earlier gains persisted. Compared detection under a <strong>2% false positive budget</strong> and examined how deferring uncertain decisions affected the number of tasks completed without human review.</p>
-            <p class="project-description">I kept round-by-round <strong>Python</strong> experiment logs and reported the trade-off between coverage and deferral in <strong>LaTeX</strong>.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>QLoRA</li>
-              <li>Model Evaluation</li>
-              <li>LaTeX</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-cve-scanner">
-            <header><span class="project-number mono">07</span><span>Local</span>
-            </header>
-            <h3 id="project-cve-scanner">Automated CVE Scanner</h3>
-            <p class="project-meta mono">Feb 2026 · <span class="project-status">Experiment</span></p>
-            <p class="project-subtitle">Dependency Monitoring</p>
-            <p class="project-description">Built a <strong>dependency reporting dashboard</strong> that matches uploaded package manifests against public advisories and displays affected versions, severity and available fixes. Added <strong>hourly checks</strong> so users receive updated results without uploading the same manifest again.</p>
-            <p class="project-description"><strong>SQLite</strong> stores public advisory data. The <strong>FastAPI</strong> backend serves account-specific reports to a React dashboard.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>FastAPI</li>
-              <li>SQLite</li>
-              <li>JWT</li>
-              <li>React</li>
-              <li>Vite</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-3d-animations">
-            <header><span class="project-number mono">08</span>
-              <a href="https://github.com/Ethancatepete/3D-animations" target="_blank" rel="noopener noreferrer" aria-label="3D Animations on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-3d-animations">3D Animations</h3>
-            <p class="project-meta mono">Jul – Aug 2026 · <span class="project-status">Archived</span></p>
-            <p class="project-subtitle">Interactive WebGL Studies</p>
-            <p class="project-description">Created <strong>three standalone browser scenes</strong> comparing time-driven and scroll-driven motion. Rendered Aurora Field with a WebGL shader, synchronised a 3D camera journey with <strong>GSAP ScrollTrigger</strong> in Cosmic Conduit, and separated SUMMIT’s design tokens from its canvas animation.</p>
-            <p class="project-description">I used <strong>Three.js</strong> for 3D rendering and <strong>GSAP</strong> to compare scroll-driven motion against time-based playback.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>JavaScript</li>
-              <li>WebGL</li>
-              <li>Three.js</li>
-              <li>GSAP</li>
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-comp4634">
-            <header><span class="project-number mono">09</span>
-              <a href="https://github.com/Ethancatepete/COMP4634-Work" target="_blank" rel="noopener noreferrer" aria-label="Network Monitoring &amp; Systems Security on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-comp4634">Network Monitoring &amp; Systems Security</h3>
-            <p class="project-meta mono">Mar – Sep 2026 · COMP4634 · <span class="project-status">Archived</span></p>
-            <p class="project-description">Implemented a <strong>network scan detector in Go</strong> and compared how network traffic, process memory and web applications expose different evidence of suspicious behaviour. Used <strong>C and x86 assembly</strong> to connect source-level memory errors with their runtime effects.</p>
-            <p class="project-description">The coursework combined <strong>Go</strong> network monitoring with systems exercises in <strong>C</strong> and Python. Each layer offered a different view of runtime behaviour.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Go</li>
-              <li>C</li>
-              <li>x86 Assembly</li>
-              <li>Python</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-rag">
-            <header><span class="project-number mono">10</span><span>Local</span>
-            </header>
-            <h3 id="project-rag">RAG Project</h3>
-            <p class="project-meta mono">Jun 2026 · Study · <span class="project-status">Experiment</span></p>
-            <p class="project-subtitle">Document Ingestion Experiments</p>
-            <p class="project-description">Built a <strong>document ingestion notebook</strong> with LangChain loaders and pinned the Python environment with <strong>uv</strong> to make experiments reproducible. The notebook covers ingestion and setup; comparing retrieval quality across different passage sizes remains future work.</p>
-            <p class="project-description"><strong>LangChain Community</strong> provides the document loaders. The environment pins <strong>LangGraph</strong> and the OpenAI and Anthropic integrations for repeatable experiments.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>LangChain</li>
-              <li>LangGraph</li>
-              <li>uv</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-nails">
-            <header><span class="project-number mono">11</span>
-              <a href="https://github.com/Ethancatepete/Project" target="_blank" rel="noopener noreferrer" aria-label="Predicting Nails on GitHub (opens in a new tab)">GitHub ↗</a>
-            </header>
-            <h3 id="project-nails">Predicting Nails</h3>
-            <p class="project-meta mono">Nov 2022 – Feb 2023 · Coursework · <span class="project-status">Archived</span></p>
-            <p class="project-subtitle">Image Classification</p>
-            <p class="project-description">Trained a <strong>convolutional neural network</strong> to classify nail conditions from labelled photographs. Normalised images in Colab, monitored <strong>50 training epochs</strong> with TensorBoard and evaluated the classifier on a held-out set of photographs.</p>
-            <p class="project-description">I used <strong>Keras</strong> for training and <strong>Streamlit</strong> for the interface. The dataset contained 160 images across ten categories, too few to establish general performance.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Python</li>
-              <li>TensorFlow</li>
-              <li>Keras</li>
-              <li>TensorBoard</li>
-              <li>Google Colab</li>
-            </ul>
-          </article>
-          <article class="project-card" aria-labelledby="project-safe-vibecoding">
-            <header><span class="project-number mono">12</span><span>Local</span>
-            </header>
-            <h3 id="project-safe-vibecoding">Safe Vibecoding</h3>
-            <p class="project-meta mono">Mar 2026 · Prototype · <span class="project-status">Shelved</span></p>
-            <p class="project-subtitle">Product Interface Prototype</p>
-            <p class="project-description">Prototyped a landing page for an AI coding tool with a <strong>simulated terminal</strong>, feature walkthrough and sign-up form. Integrated <strong>Supabase authentication helpers and NextAuth</strong> before shelving the prototype at the interface stage.</p>
-            <p class="project-description"><strong>Next.js</strong> and <strong>TypeScript</strong> power the interface, with <strong>Tailwind CSS</strong> for the terminal styling. The terminal demonstrates the proposed workflow rather than running a code analyser.</p>
-            <ul class="project-stack" aria-label="Technology stack">
-              <li>Next.js</li>
-              <li>TypeScript</li>
-              <li>Tailwind CSS</li>
-              <li>Supabase</li>
-              <li>NextAuth</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+    <section id="overview" aria-labelledby="overview-title"></section>
+    <section id="experience" class="section" data-section="experience" data-label="Experience" data-index="01"></section>
+    <section id="projects" class="section" data-section="projects" data-label="Builds" data-index="02"></section>
     <dialog id="note-reader" aria-label="Writeup reader"></dialog>
-    <section id="ctf" class="section" data-section="ctf" data-label="CTF writeups" data-index="03" aria-labelledby="ctf-title">
+    <section id="ctf" class="section" data-section="ctf" data-label="CTF notes" data-index="03" aria-labelledby="ctf-title">
       <div class="wrap ctf-layout" data-reveal>
         <div data-reveal-item>
           <p class="kicker">03 — Capture the flag</p>
@@ -555,10 +83,10 @@
               <path fill="var(--bg-elev)" d="M36 16h8v4h-4v4h-4v4h4v4h4v4h-8v-4h-4v-4h-4v-4h4v-4h4zm36 4h8v4h4v4h4v4h-4v4h-4v4h-8v-4h4v-4h4v-4h-4v-4h-4zM48 24h16v4H48z"/>
             </g>
           </svg>
-          <figcaption>4 events <span>2023–2026</span></figcaption>
+          <figcaption><strong>04</strong> events <span>2023–2026</span></figcaption>
         </figure>
         <div class="ctf-results">
-          <h3 class="visually-hidden">Competition results</h3>
+          <h3 class="kicker">Competition results</h3>
           <dl>
             <div>
               <dt>JerseyCTF VI · 2026</dt>
@@ -587,178 +115,56 @@
             </div>
           </dl>
         </div>
-        <h3 class="notebook-heading">My notebook · 7 entries</h3>
+        <h3 class="kicker">My notebook · 07 entries</h3>
         <ol class="ctf-index" aria-label="Personal notes, newest first">
           <li>
             <time datetime="2026-10-03">03 Oct 2026</time>
-            <a href="./assets/notes/hardshell-08.pdf" data-note="hardshell-08">Hardshell 08</a>
+            <a href="./reader.html?note=hardshell-08">Hardshell 08</a>
             <span>COMP4633 · Binary</span>
           </li>
           <li>
             <time datetime="2026-10-03">03 Oct 2026</time>
-            <a href="./assets/notes/hardshell-07.pdf" data-note="hardshell-07">Hardshell 07</a>
+            <a href="./reader.html?note=hardshell-07">Hardshell 07</a>
             <span>COMP4633 · Binary</span>
           </li>
           <li>
             <time datetime="2026-05-09">09 May 2026</time>
-            <a href="./assets/notes/comp3633-notebook.pdf" data-note="comp3633-notebook">COMP3633 notebook</a>
+            <a href="./reader.html?note=comp3633-notebook">COMP3633 notebook</a>
             <span>COMP3633 · Coursework</span>
           </li>
           <li>
             <time datetime="2026-04-13">13 Apr 2026</time>
-            <a href="./assets/notes/memory-exercise.pdf" data-note="memory-exercise">Memory exercise</a>
+            <a href="./reader.html?note=memory-exercise">Memory exercise</a>
             <span>COMP3633 · Coursework</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <a href="./assets/notes/bare2.pdf" data-note="bare2">bare2</a>
+            <a href="./reader.html?note=bare2">bare2</a>
             <span>Firebird Training · Binary</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <a href="./assets/notes/bare.pdf" data-note="bare">bare</a>
+            <a href="./reader.html?note=bare">bare</a>
             <span>Firebird Training · Binary</span>
           </li>
           <li>
             <time datetime="2026-01-18">18 Jan 2026</time>
-            <a href="./assets/notes/echowall.pdf" data-note="echowall">EchoWall</a>
+            <a href="./reader.html?note=echowall">EchoWall</a>
             <span>Firebird Training · Binary</span>
           </li>
         </ol>
       </div>
     </section>
-    <section id="about" class="section" data-section="about" data-label="About" data-index="04" aria-labelledby="about-title">
-      <div class="wrap dossier-layout" data-reveal>
-        <h2 class="kicker" id="about-title" data-reveal-item style="--i: 0;">04 — About</h2>
-        <div class="about__body">
-          <p class="about__statement display" data-reveal-item style="--i: 1;">I like figuring out where a system’s assumptions break.</p>
-          <p class="about__bio" data-reveal-item style="--i: 2;">I play CTFs and write about the web and binary challenges I solve. My favourite part is tracing a surprising result back to the line of code that explains it.</p>
-          <p class="about__bio" data-reveal-item style="--i: 3;">In AI safety and security, I’m especially interested in how much we can trust automated code review. What happens when the model writing the code learns which mistakes the reviewer tends to miss?</p>
-          <p class="about__bio" data-reveal-item style="--i: 4;">I speak English, Cantonese, Mandarin and Spanish.</p>
-        </div>
-      </div>
-    </section>
-    <section id="stack" class="section" data-section="stack" data-label="Skills" data-index="05" aria-labelledby="stack-title">
-      <div class="wrap dossier-layout" data-reveal>
-        <h2 class="kicker" id="stack-title" data-reveal-item style="--i: 0;">05 — Skills</h2>
-        <dl class="stack__ledger">
-          <div class="stack__row" data-reveal-item style="--i: 1;">
-            <dt class="stack__group mono">Security</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">Web and API security</li>
-              <li class="stack__item">Reverse engineering</li>
-              <li class="stack__item">Fuzzing</li>
-              <li class="stack__item">Network monitoring</li>
-              <li class="stack__item">Burp Suite</li>
-              <li class="stack__item">Ghidra</li>
-              <li class="stack__item">GDB</li>
-            </ul></dd>
-          </div>
-          <div class="stack__row" data-reveal-item style="--i: 2;">
-            <dt class="stack__group mono">AI safety</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">Model evaluation</li>
-              <li class="stack__item">Agent security</li>
-              <li class="stack__item">PyTorch</li>
-              <li class="stack__item">LoRA / QLoRA</li>
-              <li class="stack__item">Supervised fine-tuning</li>
-            </ul></dd>
-          </div>
-          <div class="stack__row" data-reveal-item style="--i: 3;">
-            <dt class="stack__group mono">Retrieval &amp; ML</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">RAG</li>
-              <li class="stack__item">Vector search</li>
-              <li class="stack__item">ChromaDB</li>
-              <li class="stack__item">Ollama</li>
-              <li class="stack__item">OpenRouter</li>
-            </ul></dd>
-          </div>
-          <div class="stack__row" data-reveal-item style="--i: 4;">
-            <dt class="stack__group mono">Systems &amp; infra</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">Huawei Cloud</li>
-              <li class="stack__item">AWS EC2</li>
-              <li class="stack__item">DigitalOcean Droplets</li>
-              <li class="stack__item">Terraform</li>
-              <li class="stack__item">Kubernetes</li>
-              <li class="stack__item">Docker</li>
-              <li class="stack__item">GitLab</li>
-              <li class="stack__item">Linux</li>
-              <li class="stack__item">Cloudflare WAF</li>
-            </ul></dd>
-          </div>
-          <div class="stack__row" data-reveal-item style="--i: 5;">
-            <dt class="stack__group mono">Applications</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">Next.js</li>
-              <li class="stack__item">React</li>
-              <li class="stack__item">Flutter</li>
-              <li class="stack__item">FastAPI</li>
-              <li class="stack__item">Redis</li>
-              <li class="stack__item">PostgreSQL</li>
-              <li class="stack__item">MongoDB</li>
-              <li class="stack__item">Vitest</li>
-              <li class="stack__item">Playwright</li>
-            </ul></dd>
-          </div>
-          <div class="stack__row" data-reveal-item style="--i: 6;">
-            <dt class="stack__group mono">Languages</dt>
-            <dd class="stack__def">
-            <ul class="stack__items">
-              <li class="stack__item">Python</li>
-              <li class="stack__item">TypeScript</li>
-              <li class="stack__item">C</li>
-              <li class="stack__item">C++</li>
-              <li class="stack__item">Rust</li>
-              <li class="stack__item">Go</li>
-              <li class="stack__item">Dart</li>
-              <li class="stack__item">JavaScript</li>
-              <li class="stack__item">SQL</li>
-              <li class="stack__item">x86 assembly</li>
-            </ul></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-    <section id="lab" class="section" data-section="lab" data-label="Cell lab" data-index="06" aria-labelledby="lab-title">
-      <div class="wrap"><p class="kicker">06 — Cell lab</p>
-        <h2 id="lab-title" class="h2">A universe of cells</h2>
-        <p class="lede">The five pixels under my introduction form a glider. In Conway’s Game of Life, it moves one square diagonally every four generations. The interactive simulation uses JavaScript.</p>
-        <a class="lab-link" href="https://github.com/Ethancatepete/CYOU">Explore CYOU, my Rust cellular automata sandbox ↗</a>
-      </div>
-    </section>
-    <section id="contact" class="section" data-section="contact" data-label="Find me" data-index="07" aria-labelledby="contact-title">
-      <div class="wrap dossier-layout" data-reveal>
-        <h2 class="kicker" id="contact-title" data-reveal-item style="--i: 0;">07 — Find me</h2>
-        <div class="contact__inner">
-          <p class="contact__title display h2" data-reveal-item style="--i: 1;">Find me on GitHub</p>
-          <p class="contact__note lede" data-reveal-item style="--i: 2;">I’m @Ethancatepete. If you have a question about a project, open an issue in its repository.</p>
-          <div class="contact__links">
-            <a class="btn btn--solid contact__link" href="https://github.com/Ethancatepete" data-magnetic target="_blank" rel="noopener noreferrer" data-reveal-item style="--i: 3;">GitHub<span class="contact__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
-            <a class="btn btn--ghost contact__link" href="https://github.com/Ethancatepete/Ethancatepete.github.io" data-magnetic target="_blank" rel="noopener noreferrer" data-reveal-item style="--i: 4;">Source<span class="contact__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="about" class="section" data-section="about" data-label="About" data-index="04"></section>
+    <section id="stack" class="section" data-section="stack" data-label="Skills" data-index="05"></section>
+    <section id="lab" class="section" data-section="lab" data-label="Cell lab" data-index="06"></section>
+    <section id="contact" class="section" data-section="contact" data-label="Find me" data-index="07"></section>
   </main>
 
-  <footer id="site-footer">
-    <div class="wrap footer__row">
-        <nav class="footer__links" aria-label="Elsewhere">
-          <a class="footer__link" href="https://github.com/Ethancatepete" target="_blank" rel="noopener noreferrer">GitHub <span class="footer__arrow" aria-hidden="true">↗</span></a>
-          <a class="footer__link" href="https://github.com/Ethancatepete/Ethancatepete.github.io" target="_blank" rel="noopener noreferrer">Source <span class="footer__arrow" aria-hidden="true">↗</span></a>
-        </nav>
-        <div class="footer__meta">
-          <a class="footer__link" href="#top">Back to top ↑</a>
-          <p>© 2026 @Ethancatepete</p>
-        </div>
-    </div>
-  </footer>
+  <footer id="site-footer"></footer>
+
+  <noscript>
+    <p class="noscript-note">This site renders its sections with JavaScript modules. Enable JavaScript, or view the work on <a href="https://github.com/Ethancatepete">GitHub</a>.</p>
+  </noscript>
 </body>
 </html>

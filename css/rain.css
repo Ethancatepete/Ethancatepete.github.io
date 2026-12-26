@@ -2,7 +2,7 @@
   position: relative;
   --rain-strip: clamp(170px, 32svh, 300px);
 }
-#matrix-rain {
+#matrix-rain, #panel-planet {
   position: absolute;
   pointer-events: none;
   --rain-layout: planet;
@@ -12,6 +12,11 @@
   left: 58%;
   width: 38%;
   height: calc(100% - var(--nav-h));
+}
+#panel-planet {
+  inset: 40px 0;
+  width: 100%;
+  height: calc(100% - 80px);
 }
 @media (max-width: 900px) {
   #matrix-rain {

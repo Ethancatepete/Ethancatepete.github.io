@@ -4,12 +4,10 @@ Ec’s [portfolio](https://ethancatepete.github.io/) is a static page with no fr
 
 ## What it is
 
-- **Cover** — one rotating glyph globe, a title cursor and a five-pixel glider linking to Cell Lab. The job highlight and glider move on hover. Reduced motion keeps them still.
+- **Cover** — a highlight sweeps across the job title and a five-pixel glider drifts over the dotted trail. Reduced motion keeps the text, globes and cells still. Light mode pairs ink text and jade accents with an off-white canvas and raised white cards.
 - **Dashboard** — each panel’s glow stays centred on the pointer while its outer halo rotates. Three alternating columns of [Devicon](https://github.com/devicons/devicon) logos pause on hover or focus. Reduced motion disables both effects.
-- **Experience** — role summaries include native expandable work highlights. Research, teaching and competitions follow in a separate grid.
-- **Projects** — the HTML lists every project with its full description, implementation details and stack. JavaScript adds a sideways 3D carousel for horizontal trackpad movement, swipes and left/right arrows. Vertical scrolling stays native.
-- **CTF entrance** — clicking a link to `#ctf` types “Wake Up Ec...” on the single monitor during a 6.4-second pullback before landing on the writeups.
-- **CRT desk** — entry, PDF opening and return share `css/archive-transition.css`. Keep the keyboard parallel to the desk, raised by its case thickness so the bottom edge meets the surface.
+- **Experience** — the featured role follows the dashboard. Illustrated cards distinguish research, teaching and competitions from employment.
+- **Projects** — every card shows its full description, implementation details and stack. Wheel in either axis, swipe horizontally or use the arrows to exchange cards sideways in 3D. Tall cards scroll internally. The first and last cards allow vertical scrolling back to the page. Reduced motion switches cards without animation.
 - **CTF writeups** — a 4.2-second pullback through one CRT screen reveals the desk and a paper preview before opening `reader.html` in a full-screen dialog. Closing the reader via Back, Escape or browser Back starts a 6.4-second return on the portfolio itself. “Wake Up Ec...” types on that same screen before the camera dives in. Skip finishes immediately; reduced motion bypasses both sequences. Direct reader URLs also work independently.
 - **PDF transitions** — the reader loads behind the departing screen and crossfades into view. Switching notes from the sidebar or terminal collapses the old PDF to a CRT line before the new one opens.
 - **Archive terminal** — `help`, `ls`, `open 6`, `open bare.pdf`, `next`, `prev`, `pdf`, `history`, `clear`, `back`. Only published files are available. Tab completes unique matches and Up/Down recall commands.
@@ -39,31 +37,33 @@ Then open <http://127.0.0.1:4173/>.
 ## Project structure
 
 ```
-index.html            portfolio content, native links and cover canvas
+index.html            single page; section slots and the rain canvas
 assets/computer.svg   pixel computer shared by the navigation brand and browser tab
 assets/panels.svg     original dashboard illustrations
 assets/devicon/       local technology icons and upstream license
 css/
   tokens.css          palette, type scale, spacing, motion and z tokens (dark + light)
   base.css            reset, layout wrapper, shared classes, section scaffolding
-  shell.css           navigation, mobile menu and footer
+  shell.css           orbital navigation, mobile menu and footer
   terminal.css        terminal dialog and prompt
   hero.css            hero composition
   projects.css        3D project carousel
   ctf.css             archive figure and pixel flag
   dossier.css         experience, about, stack, contact
   lab.css             cellular-automaton lab
-  rain.css            cover globe sizing
+  rain.css            cover and dashboard globe sizing
   motion.css          time barrier, reveals and pointer effects
 js/
   main.js             boots the sections in order
+  data.js             profile, project and experience data
   rain.js             glyph sphere and rain simulation
   motion.js           section navigation, reveals and pointer effects
-  shell.js            section tracker, menu and theme toggle
+  shell.js            orbital timeline, menu and theme toggle
   terminal.js         local section commands and history
   sections/
-    hero.js           dashboard lighting and clock
-    projects.js       carousel controls
+    hero.js           hero section
+    projects.js       carousel controls and project rendering
+    dossier.js        experience, about, stack, contact
     lab.js            cellular-automaton lab
 docs/CONCEPT.md       original design brief (historical)
 package.json          scripts only; no dependencies
@@ -71,12 +71,20 @@ package.json          scripts only; no dependencies
 
 ## Editing content
 
-Edit `index.html` directly. Keep section IDs, `data-label` and `data-index` in sync with navigation. The content, role disclosures, contact links and PDF files work without JavaScript. Only enhancements such as the simulation, terminal, animated reader and carousel need scripting.
+Edit the cover in `js/sections/hero.js`. The timeline and terminal use each section’s ID and `data-label`; `data-index` supplies the section number.
 
 Edit competition results in `.ctf-results` and update the event count in the figure. Distinguish ranked teams from event-wide participation. Update the notebook heading count when adding entries. Use the earliest author date in UTC for each source file, newest first.
-Link `assets/notes/<identifier>.pdf` from the notebook and `reader.html` navigation. Set `data-note="<identifier>"` on the notebook link for the enhanced reader. Update the dashboard project and note counts when changing the lists.
+Add the same `?note=` identifier to the reader navigation and the notebook. Publish reviewed illustrated notes in `assets/notes/<identifier>.pdf`.
 
-The GitHub tile is a dated snapshot. Count authored default-branch commits from owned repositories, deduplicate by commit OID and group by Hong Kong calendar day. Publish only aggregate counts and the snapshot date.
+`js/data.js` exports the rest of the portfolio content as `site`:
+
+- `site.identity` — name, handle, statement, bio, first-repo year and GitHub link.
+- `site.github` — dated snapshot shown only in the GitHub dashboard tile. For each owned repository, page through the default branch’s GitHub GraphQL `history` filtered by the account’s author ID. Deduplicate by commit OID and group `authoredDate` by Hong Kong calendar day. Store only aggregate counts and the snapshot date.
+- `site.projects` — `id`, `name`, `dates`, `status`, `description`, `detail`, `stack` (technology names), optional `featured` and `link` (public GitHub URL). Separate a subtitle with ` — `. Surround key phrases with `**` for emphasis in projects and experiences. Keep the `cyou` id for the lab.
+- `site.stack` — skill groups and their items.
+- `site.experience` — first entry featured. Use `organisation`, `role`, `dates`, `metric`, `outcome` and `highlights` (label and detail pairs). Keep examples public-safe and distinguish personal contributions from team results.
+- `site.additionalExperience` — dated entries with `title`, `context`, `art` (a symbol in `assets/panels.svg`) and `text`. Label coursework and independent work separately from employment.
+- `site.contact` — heading, note and link list.
 
 Project descriptions draw on repository material and Ec’s résumé. Keep private source files out of this repository.
 

@@ -1,3 +1,7 @@
+import { site } from '../data.js';
+
+const CYOU_FALLBACK = 'https://github.com/Ethancatepete/CYOU';
+
 /* Rule strings follow the classic B/S notation. */
 const PRESETS = {
   life: { label: "Conway's Life (B3/S23)", birth: [3], survive: [2, 3] },
@@ -46,7 +50,15 @@ export function init() {
 
   root.setAttribute('aria-labelledby', 'lab-title');
 
-  const cyouUrl = root.querySelector('.lab-link').href;
+  let cyouUrl = CYOU_FALLBACK;
+  try {
+    const project = site && Array.isArray(site.projects)
+      ? site.projects.find((p) => p && p.id === 'cyou')
+      : null;
+    if (project && typeof project.link === 'string' && project.link) cyouUrl = project.link;
+  } catch (err) {
+    /* fall back to the canonical repository URL */
+  }
 
   const presetOptions = Object.keys(PRESETS)
     .map((key) => `<option value="${key}"${key === DEFAULT_PRESET ? ' selected' : ''}>${PRESETS[key].label}</option>`)
@@ -57,7 +69,7 @@ export function init() {
       <header class="lab-head" data-reveal>
         <p class="kicker" data-reveal-item style="--i:0">${root.dataset.index} — ${root.dataset.label}</p>
         <h2 id="lab-title" class="h2 lab-title" data-reveal-item style="--i:1">A universe of cells</h2>
-        <p class="lede lab-lede" data-reveal-item style="--i:2">The five pixels on the cover form a glider. In Conway’s Game of Life it moves one square diagonally every four generations. Draw your own pattern or switch rules to see what survives.</p>
+        <p class="lede lab-lede" data-reveal-item style="--i:2">Draw a pattern, then switch rules to see what survives. This is a small browser experiment inspired by my Rust project, CYOU.</p>
       </header>
 
       <div class="lab-panel" data-reveal>
@@ -67,28 +79,19 @@ export function init() {
             <select class="lab-select mono" id="lab-preset">${presetOptions}</select>
           </div>
 
-          <div class="lab-playback" role="group" aria-label="Playback">
-            <div class="lab-field">
-              <span class="lab-label">Playback</span>
-              <div class="lab-field--buttons">
-                <button type="button" class="btn btn--ghost lab-btn" id="lab-play" aria-pressed="true">Pause</button>
-                <button type="button" class="btn btn--ghost lab-btn" id="lab-step">Step</button>
-              </div>
-            </div>
-            <div class="lab-field">
-              <label class="lab-label mono" for="lab-speed">Speed</label>
-              <span class="lab-field__row">
-                <input class="lab-range" id="lab-speed" type="range" min="${MIN_SPEED}" max="${MAX_SPEED}" step="1" value="${DEFAULT_SPEED}" aria-valuetext="${DEFAULT_SPEED} generations per second">
-                <output class="lab-out mono" id="lab-speed-out" for="lab-speed">${DEFAULT_SPEED}/s</output>
-              </span>
-            </div>
+          <div class="lab-field lab-field--buttons" role="group" aria-label="Run controls">
+            <button type="button" class="btn btn--ghost lab-btn" id="lab-play" aria-pressed="true">Pause</button>
+            <button type="button" class="btn btn--ghost lab-btn" id="lab-step">Step</button>
+            <button type="button" class="btn btn--ghost lab-btn" id="lab-clear">Clear</button>
+            <button type="button" class="btn btn--ghost lab-btn" id="lab-random">Seed</button>
           </div>
-          <div class="lab-field" role="group" aria-label="Board">
-            <span class="lab-label">Board</span>
-            <div class="lab-field--buttons">
-              <button type="button" class="btn btn--ghost lab-btn" id="lab-random">Random seed</button>
-              <button type="button" class="btn btn--ghost lab-btn" id="lab-clear">Clear</button>
-            </div>
+
+          <div class="lab-field lab-field--speed">
+            <label class="lab-label mono" for="lab-speed">Speed</label>
+            <span class="lab-field__row">
+              <input class="lab-range" id="lab-speed" type="range" min="${MIN_SPEED}" max="${MAX_SPEED}" step="1" value="${DEFAULT_SPEED}" aria-valuetext="${DEFAULT_SPEED} generations per second">
+              <output class="lab-out mono" id="lab-speed-out" for="lab-speed">${DEFAULT_SPEED}/s</output>
+            </span>
           </div>
 
           <div class="lab-field lab-field--gen">

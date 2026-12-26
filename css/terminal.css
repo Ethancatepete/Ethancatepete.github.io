@@ -50,6 +50,7 @@
 }
 #terminal h2 {
   padding-block: .9rem;
+  border-bottom: 2px solid var(--violet);
   color: var(--violet);
   font: 600 .83rem var(--font-mono);
 }

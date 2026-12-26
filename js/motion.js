@@ -170,10 +170,13 @@ function initSectionNavigation(reduceQuery) {
   }
 
   const dialog = document.getElementById('note-reader');
+  for (const link of document.querySelectorAll('.ctf-index a[data-note]')) {
+    link.href = `./reader.html?note=${link.dataset.note}`;
+  }
   function openNote(note, animate) {
     const frame = document.createElement('iframe');
     frame.title = 'Notebook PDF reader';
-    frame.src = `${note.href}&v=single-crt`;
+    frame.src = `${note.href}&v=refine`;
     dialog.replaceChildren(frame);
     dialog.onclose = () => {
       dialog.querySelector('.archive-flight')?.remove();

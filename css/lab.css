@@ -51,7 +51,7 @@ html[data-theme="light"] #lab {
 
 #lab .lab-ui {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: end;
   gap: var(--s-3) var(--lab-pad);
   padding: var(--lab-pad);
@@ -103,9 +103,17 @@ html[data-theme="light"] #lab {
   border-color: var(--fg-muted);
 }
 
+#lab .lab-playback {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s-3);
+  border-inline: 1px solid var(--line);
+  padding-inline: var(--lab-pad);
+}
 #lab .lab-field--buttons {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: auto auto;
   gap: var(--s-2);
 }
 
@@ -207,7 +215,7 @@ html[data-theme="light"] #lab {
 }
 
 #lab .lab-field--gen {
-  align-items: flex-end;
+  align-items: center;
   white-space: nowrap;
 }
 
@@ -300,44 +308,16 @@ html[data-theme="light"] #lab {
 
 /* -------------------------------------------------------------- responsive */
 
-@container (min-width: 38rem) and (max-width: 58rem) {
-  #lab .lab-ui {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  #lab .lab-field--buttons,
-  #lab .lab-field--speed {
-    grid-column: span 2;
-  }
+@container (max-width: 66rem) {
+  #lab .lab-ui { grid-template-columns: minmax(0, 1fr) auto; }
+  #lab .lab-playback { grid-column: 1 / -1; padding: var(--s-3) 0; border-inline: 0; border-block: 1px solid var(--line); }
+  #lab .lab-field--gen { grid-column: 2; grid-row: 1; }
 }
-
-@container (max-width: 38rem) {
-  #lab .lab-ui {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  #lab .lab-field--speed {
-    grid-column: auto;
-  }
-
-  #lab .lab-field:first-child,
-  #lab .lab-field--buttons {
-    grid-column: 1 / -1;
-  }
-
-  #lab .lab-select {
-    width: 100%;
-  }
-
-  #lab .lab-btn {
-    padding-inline: var(--s-1);
-  }
-}
-
-@container (max-width: 18rem) {
-  #lab .lab-field--buttons {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@container (max-width: 32rem) {
+  #lab .lab-playback { grid-template-columns: minmax(0, 1fr); }
+  #lab .lab-field:first-child { grid-column: 1 / -1; }
+  #lab .lab-field--gen { grid-row: 3; }
+  #lab .lab-btn { padding-inline: var(--s-1); }
 }
 
 @media (max-width: 720px) {

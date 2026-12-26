@@ -1,6 +1,3 @@
-import { site } from '../data.js';
-import { emphasize } from '../emphasis.js';
-
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
   node.className = className;
@@ -10,59 +7,25 @@ function el(tag, className, ...children) {
 
 const number = n => String(n).padStart(2, '0');
 
-function renderProject(project, index) {
-  const [name, subtitle] = project.name.split(' — ');
-  const title = el('h3', '', name);
-  title.id = `project-${project.id}`;
-  const source = project.link ? el('a', '', 'GitHub ↗') : el('span', '', 'Local');
-  if (project.link) {
-    source.href = project.link;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    source.setAttribute('aria-label', `${name} on GitHub (opens in a new tab)`);
-  }
-  const meta = el('p', 'project-meta mono');
-  if (project.featured) meta.append(el('strong', '', 'Featured'), ' · ');
-  meta.append(project.dates, el('span', 'project-status', project.status));
-  const article = el('article', 'project-card',
-    el('header', '', el('span', 'project-number mono', number(index + 1)), title, source),
-    meta,
-  );
-  article.setAttribute('aria-labelledby', title.id);
-  if (subtitle) article.append(el('p', 'project-subtitle', subtitle));
-  article.append(
-    el('p', 'project-description', ...emphasize(project.description)),
-    el('p', 'project-description', ...emphasize(project.detail)),
-  );
-  const stack = el('ul', 'project-stack');
-  stack.setAttribute('aria-label', 'Technology stack');
-  for (const tech of project.stack) stack.append(el('li', '', tech));
-  article.append(stack);
-  return article;
-}
-
 export function init() {
   const root = document.getElementById('projects');
-  const cards = site.projects.map(renderProject);
-  const deck = el('div', 'project-deck', ...cards);
+  const deck = root.querySelector('.project-deck');
+  const cards = [...deck.children];
   deck.tabIndex = 0;
   deck.setAttribute('role', 'region');
-  deck.setAttribute('aria-label', 'Project carousel. Scroll, swipe or use arrow keys to browse.');
-  const previous = el('button', '', '←');
-  const next = el('button', '', '→');
+  deck.setAttribute('aria-label', 'Project carousel. Swipe sideways or use left and right arrows.');
+  const previous = el('button', 'previous');
+  const next = el('button', 'next');
+  for (const button of [previous, next]) {
+    button.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>';
+  }
   previous.setAttribute('aria-label', 'Previous project');
   next.setAttribute('aria-label', 'Next project');
   const position = el('span', 'mono');
   position.setAttribute('aria-live', 'polite');
-  const title = el('h2', 'h2', 'Things I’ve built');
-  title.id = 'projects-title';
-  root.setAttribute('aria-labelledby', title.id);
-  root.replaceChildren(el('div', 'wrap selected-projects',
-    el('p', 'kicker', `${root.dataset.index} — Selected work`),
-    el('div', 'project-heading', title, el('div', 'deck-controls', position, previous, next)),
-    deck,
-    el('p', 'deck-hint mono', 'Scroll or swipe to rotate · ← →'),
-  ));
+  root.querySelector('.project-heading').append(el('div', 'deck-controls', position, previous, next));
+  deck.after(el('p', 'deck-hint mono', 'Swipe sideways or use the arrows'));
+  deck.classList.add('carousel');
 
   let active = 0;
   function show(index) {
@@ -83,21 +46,13 @@ export function init() {
   function move(step) { show(active + step); }
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  function canAdvance(step) {
-    const card = cards[active];
-    return cards[active + step] && (step > 0
-      ? card.scrollTop + card.clientHeight >= card.scrollHeight - 1
-      : card.scrollTop <= 1);
-  }
-
-  // Accumulate trackpad deltas while letting long cards and page edges scroll normally.
   let distance = 0;
   let lastWheel = 0;
   let lockedUntil = 0;
   deck.addEventListener('wheel', event => {
     if (event.ctrlKey || !event.cancelable) return;
-    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-    const delta = horizontal ? event.deltaX : event.deltaY;
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    const delta = event.deltaX;
     if (!delta) return;
     const step = Math.sign(delta);
     const now = performance.now();
@@ -105,7 +60,7 @@ export function init() {
       event.preventDefault();
       return;
     }
-    if (horizontal ? !cards[active + step] : !canAdvance(step)) return;
+    if (!cards[active + step]) return;
     event.preventDefault();
     if (now - lastWheel > 160 || Math.sign(distance) !== step) distance = 0;
     lastWheel = now;
@@ -117,17 +72,8 @@ export function init() {
   }, { passive: false });
   deck.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step || !cards[active + step]) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (!canAdvance(step)) {
-        if (event.target === deck) {
-          event.preventDefault();
-          cards[active].scrollBy({ top: step * 80 });
-        }
-        return;
-      }
-    }
     event.preventDefault();
     move(step);
   });

@@ -3,7 +3,7 @@
 // Owns theme state: dark by default, overridden only by a stored choice
 // in localStorage["ec-theme"]. The OS colour-scheme preference is ignored.
 
-import { site } from './data.js';
+import { site } from './data.js?v=9af8043';
 import { initTerminal } from './terminal.js';
 
 const THEME_KEY = 'ec-theme';

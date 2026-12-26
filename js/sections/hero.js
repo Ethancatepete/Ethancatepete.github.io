@@ -1,4 +1,4 @@
-import { site } from '../data.js?v=signature';
+import { site } from '../data.js?v=9af8043';
 
 const toolkit = [
   ['Python', 'Rust', 'TypeScript', 'Go', 'JavaScript'],

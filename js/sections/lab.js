@@ -1,4 +1,4 @@
-import { site } from '../data.js';
+import { site } from '../data.js?v=9af8043';
 
 const CYOU_FALLBACK = 'https://github.com/Ethancatepete/CYOU';
 

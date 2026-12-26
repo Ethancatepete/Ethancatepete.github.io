@@ -1,4 +1,4 @@
-import { site } from '../data.js';
+import { site } from '../data.js?v=9af8043';
 import { emphasize } from '../emphasis.js';
 
 function el(tag, className, ...children) {

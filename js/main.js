@@ -1,9 +1,9 @@
 import { initRain } from './rain.js';
-import { init as initHero } from './sections/hero.js?v=github-tile';
-import { init as initProjects } from './sections/projects.js';
-import { init as initDossier } from './sections/dossier.js';
-import { init as initLab } from './sections/lab.js';
-import { init as initShell } from './shell.js';
+import { init as initHero } from './sections/hero.js?v=classic-c574bcf';
+import { init as initProjects } from './sections/projects.js?v=classic-c574bcf';
+import { init as initDossier } from './sections/dossier.js?v=classic-c574bcf';
+import { init as initLab } from './sections/lab.js?v=classic-c574bcf';
+import { init as initShell } from './shell.js?v=classic-c574bcf';
 import { initMotion } from './motion.js?v=orbit-crt';
 
 const steps = [
